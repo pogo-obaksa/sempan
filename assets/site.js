@@ -117,19 +117,28 @@
     el.textContent = C.meta.asOfLabel;
   });
 
-  /* 홈 계산기 필터 */
+  /* 홈 계산기 필터 & 검색 */
   var filters = document.querySelectorAll('.filter[data-filter]');
   var rows = document.querySelectorAll('.calc-row[data-cat]');
+  var searchInput = document.getElementById('calc-search');
+  var calcEmpty = document.getElementById('calc-empty');
+  var currentFilter = 'all';
   if (filters.length && rows.length) {
     var applyFilter = function (key, btn) {
+      currentFilter = key || 'all';
       filters.forEach(function (b) { b.setAttribute('aria-selected', String(b === btn)); });
+      var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      var visible = 0;
       rows.forEach(function (row) {
-        var show = key === 'all' || row.getAttribute('data-cat') === key;
+        var catMatch = currentFilter === 'all' || row.getAttribute('data-cat') === currentFilter;
+        var textMatch = !q || row.textContent.toLowerCase().indexOf(q) !== -1;
+        var show = catMatch && textMatch;
         row.hidden = !show;
+        if (show) visible++;
       });
+      if (calcEmpty) calcEmpty.hidden = visible > 0;
       var live = document.getElementById('filter-status');
-      if (live) {
-        var visible = document.querySelectorAll('.calc-row[data-cat]:not([hidden])').length;
+      if (live && btn) {
         live.textContent = btn.textContent.replace(/\s+/g, ' ').trim() + ' ' + visible + '종 표시';
       }
     };
@@ -139,6 +148,12 @@
         track('filter_click', { page: pageSlug, filter: btn.getAttribute('data-filter') });
       });
     });
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        var activeBtn = document.querySelector('.filter[aria-selected="true"]') || filters[0];
+        applyFilter(currentFilter, activeBtn);
+      });
+    }
 
     /* 상단 내비게이션의 카테고리 링크(#f-tax 등)로 들어온 경우 해당 필터를 켭니다. */
     var applyHash = function () {
@@ -149,6 +164,17 @@
     };
     applyHash();
     window.addEventListener('hashchange', applyHash);
+  }
+
+  /* 모바일 2026 기준 요약표 접기/펼치기 */
+  var factsheetMore = document.getElementById('factsheet-more');
+  if (factsheetMore) {
+    var factsheet = factsheetMore.closest('.factsheet');
+    factsheetMore.addEventListener('click', function () {
+      var expanded = factsheet.classList.toggle('is-expanded');
+      factsheetMore.setAttribute('aria-expanded', String(expanded));
+      factsheetMore.textContent = expanded ? '기준표 접기 ▴' : '나머지 기준 4개 더 보기 ▾';
+    });
   }
 
   /* 모바일 하단 고정 요약 바 — 클릭하면 결과 명세서로 이동 */

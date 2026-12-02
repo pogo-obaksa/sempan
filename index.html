@@ -29,7 +29,7 @@
 <meta property="og:url" content="https://pogo-obaksa.github.io/sempan/">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261202">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -164,6 +164,7 @@
           </div>
         </dl>
         <p class="factsheet-foot">법령·고시가 개정되면 이 값들을 먼저 갱신하고, 15종 계산기의 산출식에 그대로 반영합니다.</p>
+        <button class="factsheet-more" type="button" id="factsheet-more" aria-expanded="false">나머지 기준 4개 더 보기 ▾</button>
       </aside>
     </section>
 
@@ -174,6 +175,10 @@
           <p class="section-desc">부동산·세무·출산육아·근로금융 15종. 같은 기준과 같은 검수 절차로 산출식·출처를 관리합니다.</p>
         </div>
         <span class="section-count">15종 운영 중</span>
+      </div>
+
+      <div class="calc-search-wrap">
+        <input id="calc-search" class="calc-search-input" type="search" placeholder="계산기 검색 (예: 전월세, 퇴직금, 육아휴직, 주휴수당)" aria-label="계산기 검색" autocomplete="off">
       </div>
 
       <div class="filters" role="tablist" aria-label="카테고리 필터">
@@ -338,6 +343,7 @@
         </article>
 
       </div>
+      <p id="calc-empty" class="calc-empty" hidden>일치하는 계산기가 없습니다. 다른 키워드로 검색해 보세요.</p>
     </section>
 
     <section class="method" id="method" aria-label="계산 방식">
@@ -406,6 +412,6 @@
 </footer>
 
 <script src="data/constants-2026.js"></script>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261202"></script>
 </body>
 </html>
