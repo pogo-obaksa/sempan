@@ -187,7 +187,8 @@ input,
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 0;
+  padding-top: 10px;
+  padding-bottom: 10px;
   flex-wrap: wrap;
 }
 
@@ -2091,7 +2092,7 @@ table.data {
   .header-nav { gap: 0; }
   .header-nav .nav-link { display: none; }
   .asof { margin-left: 0; padding: 5px 10px; font-size: 11px; }
-  .notice-in { padding: 9px 0; row-gap: 4px; font-size: 12px; }
+  .notice-in { padding-top: 10px; padding-bottom: 10px; row-gap: 6px; font-size: 12.5px; line-height: 1.5; }
   .notice-link { margin-left: 0; }
   .masthead { padding: 30px 0 24px; }
   .factsheet dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2102,9 +2103,9 @@ table.data {
   .fact { padding: 13px 15px 14px; }
   .fact .v { font-size: 15px; }
   .masthead-lede { font-size: 14px; }
-  .quick { margin-top: 20px; gap: 7px; }
-  .quick-label { width: 100%; margin-bottom: 2px; }
-  .quick-chip { font-size: 12.5px; padding: 7px 12px; }
+  .quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; gap: 8px; }
+  .quick-label { grid-column: 1 / -1; width: auto; margin-bottom: 2px; }
+  .quick-chip { justify-content: space-between; font-size: 12.5px; padding: 9px 13px; }
   .masthead-title { font-size: 31px; letter-spacing: -0.04em; }
   .section-head { flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 22px; }
   .section-title { font-size: 20px; }
