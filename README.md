@@ -17,7 +17,7 @@ web/life-calc/
 │  ├─ move-in-budget.html      04 이사 · 입주 필요 현금
 │  ├─ subscription-score.html  05 청약 가점 · 특별공급 자가진단
 │  ├─ newborn-loan.html        11 신생아 특례대출 자격 · 금리
-│  └─ home-loan-compare.html   16 내 집 마련 대출 통합 비교 (신생아 특례·생애최초 디딤돌·보금자리론·주담대, 2026.12.25 기준)
+│  └─ home-loan-compare.html   16 내 집 마련 대출 통합 비교 (신생아 특례·생애최초 디딤돌·보금자리론·주담대 · 원리금균등/원금균등/체증식 · 우대금리 체크·직접 입력 · 신생아 특례 1~5년/6년차 전환 2구간, 2026.12.25 기준)
 ├─ [연말정산·세금 4종]
 │  ├─ card-ratio.html          02 신용카드 · 체크카드 황금비율
 │  ├─ dependent-deduction.html 06 맞벌이 부양가족 몰아주기

@@ -417,6 +417,16 @@ window.LIFECALC = {
       ltvFirstLocal: 0.80,          // 생애최초 80% (수도권·규제지역 70%)
       dti: 0.60,
       floor: 1.2,
+      prefCap: 0.5,                 // 우대금리(B) 합산 상한 %p (최종 하한 1.2%)
+      specialMonths: 60,            // 특례금리(A) 기본 적용 60개월(5년)
+      specialExtendYears: 5,        // 추가 출산 1명당 5년 연장
+      specialMaxYears: 20,          // 최장 20년 (2026.10.19~)
+      afterThreshold: 85000000,     // 전환금리 A1/A2 기준(대출접수일 부부합산 소득)
+      afterA1Add: 0.75,             // A1 = 특례금리 + 0.75%p (2026.11.26 기준 · 신혼부부 디딤돌 최저 2.55% − 특례 최저 1.80%)
+      afterA2Rate: 4.77,            // A2 = 한은 예금은행 주담대 vs 은행연합회 최저 중 작은 값 (2026년 11월 접수분 공시)
+      afterA2FloorMaxA1: 4.90,      // 8,500만 초과~1.3억 하한: 8,500만 이하 전환 후 최고금리(4.15% + 0.75%p)
+      afterA2UpperThreshold: 130000000,
+      afterA2UpperAdd: 0.2,         // 1.3억 초과~2억 하한: 특례금리 + 0.2%p
       maturities: [10, 15, 20, 30],
       /* 부부합산 연소득 구간별 [10년, 15년, 20년, 30년] 특례금리(A) */
       rateTable: [
@@ -449,6 +459,7 @@ window.LIFECALC = {
       cap: { general: 200000000, first: 240000000, newlywed: 320000000, single: 150000000, singleFirst: 200000000 },
       ltv: 0.70, ltvFirst: 0.80, dti: 0.60,
       floor: 1.5, floorFirstNewlywed: 1.2,
+      prefCap: 0.5, prefCapMulti: 0.7, // 우대금리 합산 상한(다자녀가구 0.7%p)
       maturities: [10, 15, 20, 30],
       /* 일반 디딤돌 [10년, 15년, 20년, 30년] */
       rateTable: [
@@ -482,7 +493,7 @@ window.LIFECALC = {
       regulatedAdd: 0.2,            // 규제지역 가산 %p
       maturities: [10, 15, 20, 30, 40, 50],
       rates: { '10': 5.00, '15': 5.10, '20': 5.15, '30': 5.20, '40': 5.25, '50': 5.30 },
-      prefCap: 1.0,                 // 우대금리 합산 상한 %p
+      prefCap: 1.0,                 // 우대금리 합산 상한 %p (전자약정 0.1%p는 한도 밖 별도)
       prefNewlywed: 0.3, prefNewborn: 0.2, prefLowYoung: 0.1, prefEcontract: 0.1,
       prefMulti2: 0.5, prefMulti3: 0.7
     },
@@ -505,7 +516,12 @@ window.LIFECALC = {
 
     sources: {
       nhufNewborn: 'https://nhuf.molit.go.kr/FP/FP05/FP0501/FP0501.jsp',
+      nhufNewbornInfo: 'https://nhuf.molit.go.kr/FP/FP05/FP0503/FP05030801.jsp',
+      nhufNewbornAfter: 'https://nhuf.molit.go.kr/FP/FP05/FP0503/FP05030808.jsp',
       nhufDidimdol: 'https://nhuf.molit.go.kr/FP/FP05/FP0503/FP0503010101.jsp',
+      hfMonthly: 'https://www.hf.go.kr/ko/sub01/sub01_06_03.do',
+      kakaoBogeum: 'https://www.kakaobank.com/products/hf_mortgage',
+      hanaBogeum: 'https://www.kebhana.com/cont/mall/mall08/mall0802/mall080202/1420310_115196.jsp',
       nhuf: 'https://nhuf.molit.go.kr/',
       enhuf: 'https://enhuf.molit.go.kr/',
       hf: 'https://www.hf.go.kr/ko/sub01/sub01_01_01.do',
