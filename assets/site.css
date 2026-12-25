@@ -423,7 +423,7 @@ input,
   background: var(--card);
   color: var(--ink);
   font-family: inherit;
-  font-size: 14.5px;
+  font-size: 16px;
   transition: border-color .15s, box-shadow .15s;
 }
 
@@ -838,7 +838,7 @@ input,
 }
 
 .field select {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 550;
   padding-right: 36px;
 }
@@ -1623,7 +1623,7 @@ input,
     box-shadow: var(--sh-brand);
   }
 
-  body.has-mbar { padding-bottom: 80px; }
+  body.has-mbar { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
   .compare3 { grid-template-columns: minmax(0, 1fr); }
   .checklist li { grid-template-columns: 48px minmax(0, 1fr); }
   .checklist .mark { grid-column: 2; justify-self: start; margin-top: -2px; }
@@ -2765,3 +2765,376 @@ table.data.example tbody tr.is-note td { color: var(--ghost); }
   .hl-limit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hl-limit-card { box-shadow: none; }
 }
+
+/* ==========================================================================
+   모바일 UX · 터치 44px · <select> 칩 UI (2026.12.25)
+   ========================================================================== */
+
+/* ---------- 1) 공통 터치 영역 44px ---------- */
+
+.chip,
+.btn,
+.mbar-go,
+.quick-chip,
+.filter,
+.factsheet-more,
+.segmented button,
+.mini-tabs button,
+.fold > summary,
+.faq summary {
+  min-height: 44px;
+}
+
+.chip,
+.btn,
+.mbar-go,
+.segmented button,
+.mini-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.filter { align-items: center; }
+.fold > summary { align-items: center; }
+.fold > summary::after { top: 50%; transform: translateY(-50%); }
+
+.check-row { min-height: 44px; align-items: center; }
+.pref-checks .check-row { align-items: flex-start; padding: 7px 0; }
+
+/* ---------- 2) 네이티브 <select> 숨김 (JS 호환·접근성 유지) ---------- */
+
+.pref-row select { font-size: 16px; }
+
+.chip-select { position: relative; min-width: 0; }
+
+.chip-select select.chip-native,
+.pref-row select.chip-native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  font-size: 16px !important;
+}
+
+/* ---------- 3) 칩(세그먼트) 선택 UI ---------- */
+
+.chip-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 92px), 1fr));
+  gap: 6px;
+}
+
+.chip-group.is-stack { grid-template-columns: minmax(0, 1fr); }
+
+.chip-opt {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.chip-opt:hover {
+  border-color: var(--brand-line);
+  background: var(--brand-tint);
+  color: var(--brand-deep);
+}
+
+.chip-opt[aria-checked="true"] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: var(--sh-brand);
+}
+
+.chip-opt[aria-checked="true"]:hover {
+  background: var(--brand-deep);
+  border-color: var(--brand-deep);
+  color: #fff;
+}
+
+.chip-opt:disabled {
+  opacity: 0.5;
+  cursor: default;
+  box-shadow: none;
+}
+
+.chip-select.is-disabled .chip-trigger {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ---------- 4) 옵션이 많은 항목: 인페이지 선택 패널 (선택 즉시 자동 닫힘) ---------- */
+
+.chip-select.is-panel { display: block; }
+
+.chip-trigger {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.chip-trigger-label { min-width: 0; }
+
+.chip-caret {
+  flex: none;
+  font-size: 11px;
+  color: var(--faint);
+  transition: transform 0.15s ease;
+}
+
+.chip-select.is-open .chip-trigger {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.chip-select.is-open .chip-caret { transform: rotate(180deg); }
+
+.chip-panel {
+  margin-top: 6px;
+  padding: 4px;
+  display: grid;
+  gap: 4px;
+  background: var(--card);
+  border: 1px solid var(--brand-line);
+  border-radius: var(--r);
+  box-shadow: var(--sh-1);
+  max-height: 320px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chip-panel[hidden] { display: none; }
+
+.chip-panel .chip-opt {
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 44px;
+  padding: 9px 10px;
+  border-color: transparent;
+  border-radius: var(--r-sm);
+  background: var(--card-2);
+  font-size: 13.5px;
+  font-weight: 550;
+}
+
+.chip-panel .chip-opt[aria-checked="true"] {
+  background: var(--brand-tint-2);
+  border-color: var(--brand-line);
+  color: var(--brand-deep);
+  font-weight: 700;
+  box-shadow: none;
+}
+
+/* ---------- 5) home-loan-compare 우대금리 항목 (label → chip-select) ---------- */
+
+.hl-pref-body .pref-row {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+}
+
+.pref-row .pref-field {
+  display: block;
+  min-width: 0;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--faint);
+}
+
+.pref-field-label {
+  display: block;
+  margin-bottom: 4px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.pref-field .chip-select.is-panel .chip-trigger {
+  background: var(--card-2);
+  border-color: var(--line);
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.pref-field .chip-select.is-panel .chip-panel { background: var(--card); }
+
+/* ---------- 6) 긴 표 가로 스크롤 힌트 (모바일) ---------- */
+
+.table-scroll-hint {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  font-weight: 550;
+  color: var(--faint);
+  text-align: center;
+}
+
+.table-scroll-hint[hidden] { display: none; }
+
+@media (min-width: 761px) {
+  .table-scroll-hint { display: none !important; }
+}
+
+/* ---------- 7) 하단 고정 바·스크롤 ---------- */
+
+@media (max-width: 760px) {
+  body.has-mbar { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+  .site-footer { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .chip-group { grid-template-columns: repeat(auto-fit, minmax(min(100%, 86px), 1fr)); }
+  .chip-opt { padding: 8px 8px; }
+  .chip-panel .chip-opt { padding: 9px 10px; }
+  .pref-row .pref-field { font-size: 11.5px; }
+}
+
+.total,
+.report { scroll-margin-top: 76px; }
+
+@media print {
+  .chip-select .chip-group,
+  .chip-select .chip-trigger,
+  .chip-select .chip-panel,
+  .table-scroll-hint { display: none !important; }
+}
+
+/* ==========================================================================
+   히어로 소개 축소 · 자세히 보기 · 문단 시인성 (2026.12.25 추가)
+   ========================================================================== */
+
+/* 모바일: 1~2줄 요약 + 접힌 '자세히 보기' / 데스크톱: 원문 소개를 그대로 펼침 */
+.lede-more { margin: 6px 0 0; }
+.lede-more > summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 0 2px;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--brand-deep);
+}
+.lede-more > summary::-webkit-details-marker { display: none; }
+.lede-more > summary::after { content: "▾"; font-size: 10px; color: var(--faint); }
+.lede-more[open] > summary::after { content: "▴"; }
+.lede-more > p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.72;
+  color: var(--muted);
+  max-width: 68ch;
+  word-break: keep-all;
+}
+.lede-more > p + p { margin-top: 6px; }
+.lede-more > p a { color: var(--brand-deep); text-decoration: underline; text-underline-offset: 2px; }
+
+@media (min-width: 761px) {
+  .lede-short { display: none; }
+  .lede-more { margin: 0; }
+  .lede-more > summary { display: none; }
+  /* 데스크톱에서는 나눈 조각을 한 문단처럼 이어 흐르게 해 원래 소개문 느낌 유지 */
+  .lede-more > p { display: inline; margin: 0; font-size: 14.5px; line-height: 1.7; }
+  .lede-more > p + p { margin-top: 0; }
+  .lede-more.masthead-lede-more > p { font-size: 15.5px; max-width: 520px; }
+}
+
+.masthead-lede-more > p {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 520px;
+  word-break: keep-all;
+}
+.masthead-lede-more > p + p { margin-top: 6px; }
+
+/* 모바일 배지 다이어트: 핵심 3개만 한 화면에 */
+@media (max-width: 760px) {
+  .page-head .badges {
+    gap: 5px;
+    margin-top: 12px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .page-head .badges::-webkit-scrollbar { display: none; }
+  .page-head .badges .badge { flex: none; font-size: 11px; padding: 4px 9px; }
+  .page-head .badges .badge:nth-child(n+4) { display: none; }
+  .page-head { padding: 8px 0 18px; }
+  .crumbs { padding-top: 14px; }
+  .masthead { padding: 28px 0 22px; }
+  .masthead-lede { font-size: 13.5px; }
+}
+
+/* 분리한 문단 조각(FAQ 답변 · 도움말 · 면책) 안쪽 여백 */
+.faq .a > p { margin: 0; }
+.faq .a > p + p { margin-top: 7px; }
+.help > p { margin: 0; font-size: inherit; line-height: inherit; color: inherit; }
+.help > p + p { margin-top: 4px; }
+.disclaimer-body { min-width: 0; }
+.disclaimer-body > p { margin: 0; }
+.disclaimer-body > p + p { margin-top: 4px; }
+
+/* 본문 문단 공통 타이포그래피 (2줄 내외 분리 + keep-all) */
+.detail-body > p,
+.faq .a,
+.doc p,
+.formula-box,
+.hl-limit-callout p {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.detail-body > p { line-height: 1.78; }
+.faq .a { line-height: 1.78; }

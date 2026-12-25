@@ -29,7 +29,7 @@
 <meta property="og:url" content="https://pogo-obaksa.github.io/sempan/jeonwolse.html">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261225-4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -93,7 +93,13 @@
 
     <div class="page-head">
       <h1>전월세 전환율 · 5% 갱신 상한</h1>
-      <p class="lede">전세를 반전세로 돌리거나 갱신 계약에서 월세를 올릴 때, 임대인이 요구할 수 있는 상한을 먼저 확인합니다. 법정 전환율과 시장 전환율, 금융기관 심사 기준을 나란히 놓고 봅니다.</p>
+      <p class="lede lede-short">전세→반전세 전환과 갱신 계약의 법정 월세 상한을 계산합니다.</p>
+      <details class="lede-more" open>
+        <summary>자세히 보기</summary>
+          <p class="lede-detail">전세를 반전세로 돌리거나 갱신 계약에서 월세를 올릴 때,</p>
+          <p class="lede-detail">임대인이 요구할 수 있는 상한을 먼저 확인합니다.</p>
+          <p class="lede-detail">법정 전환율과 시장 전환율, 금융기관 심사 기준을 나란히 놓고 봅니다.</p>
+      </details>
       <div class="badges">
         <span class="badge is-law">주택임대차보호법 §7의2</span>
         <span class="badge is-law">시행령 §9조</span>
@@ -276,7 +282,9 @@
             <ol class="steps" id="steps"></ol>
           </details>
           <h2 class="q">법정 전월세전환율 5.25%는 어떤 기준으로 정해지나요?</h2>
-          <p>주택임대차보호법 제7조의2와 시행령 제9조는 <strong>한국은행 기준금리에 연 2.0%p를 더한 비율</strong>과 <strong>연 10%</strong> 중 낮은 비율을 상한으로 정합니다. 2026.11.26 기준금리 3.25%에 2.0%p를 더한 5.25%가 상한이고, 기준금리가 내려가면 이 값도 함께 내려갑니다.</p>
+          <p>주택임대차보호법 제7조의2와 시행령 제9조는 <strong>한국은행 기준금리에 연 2.0%p를 더한 비율</strong>과 <strong>연 10%</strong> 중 낮은 비율을 상한으로 정합니다.</p>
+          <p>2026.11.26 기준금리 3.25%에 2.0%p를 더한 5.25%가 상한이고,</p>
+          <p>기준금리가 내려가면 이 값도 함께 내려갑니다.</p>
         </div>
       </div>
 
@@ -329,7 +337,9 @@
           <!-- EXAMPLE:END -->
           <p class="help">임대인이 이 금액을 넘겨 요구하더라도 초과분은 효력이 없습니다. 실제 시세는 시장 전환율(기본 6.5%)과 비교해 판단하세요.</p>
           <h2 class="q">계약갱신 때는 보증금과 월세를 합쳐 5%까지만 올릴 수 있나요?</h2>
-          <p>맞습니다. 갱신을 요구할 때 보증금과 차임은 각각 5%를 넘지 않아야 하고, 보증금을 올린 뒤 남은 여지를 월세로 돌리는 경우에도 두 증액분을 합쳐 5%를 넘을 수 없습니다. 계산 조건에서 <strong>갱신 5% 상한</strong>을 고르면 보증금 증액분을 반영한 월세 상한까지 함께 계산합니다.</p>
+          <p>맞습니다. 갱신을 요구할 때 보증금과 차임은 각각 5%를 넘지 않아야 하고,</p>
+          <p>보증금을 올린 뒤 남은 여지를 월세로 돌리는 경우에도 두 증액분을 합쳐 5%를 넘을 수 없습니다.</p>
+          <p>계산 조건에서 <strong>갱신 5% 상한</strong>을 고르면 보증금 증액분을 반영한 월세 상한까지 함께 계산합니다.</p>
         </div>
       </div>
 
@@ -354,7 +364,10 @@
               <tbody id="compare-body"></tbody>
             </table>
           </div>
-          <p class="help" style="margin-top:12px" id="compare-note">금융기관 심사 기준은 상품·기관 고시에 따라 달라지며, 대출 심사에는 시세·담보·보증 조건이 함께 반영됩니다.</p>
+          <div class="help" style="margin-top:12px" id="compare-note">
+            <p>금융기관 심사 기준은 상품·기관 고시에 따라 달라지며,</p>
+            <p>대출 심사에는 시세·담보·보증 조건이 함께 반영됩니다.</p>
+          </div>
         </div>
       </div>
 
@@ -363,14 +376,17 @@
         <div class="detail-label">법령 · 출처</div>
         <div class="detail-body">
           <h3>근거 조문과 확인 지점</h3>
-          <p>법정 전환율은 <strong>주택임대차보호법 제7조의2</strong>가 정한 산식과 <strong>같은 법 시행령 제9조</strong>의 가산 이율로 결정됩니다. 계약갱신 청구 시 증액 한도는 <strong>같은 법 제7조 제2항</strong>이 5%로 제한하고, 보증금과 차임을 서로 전환하는 경우의 계산은 제7조의2를 따릅니다.</p>
+          <p>법정 전환율은 <strong>주택임대차보호법 제7조의2</strong>가 정한 산식과 <strong>같은 법 시행령 제9조</strong>의 가산 이율로 결정됩니다.</p>
+          <p>계약갱신 청구 시 증액 한도는 <strong>같은 법 제7조 제2항</strong>이 5%로 제한하고,</p>
+          <p>보증금과 차임을 서로 전환하는 경우의 계산은 제7조의2를 따릅니다.</p>
           <ul class="sources">
             <li><span class="src-name">주택임대차보호법 제7조의2 · 시행령 제9조 (전월세전환율)</span><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터</a></li>
             <li><span class="src-name">주택임대차보호법 제7조 제2항 (계약갱신 5% 상한)</span><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터</a></li>
             <li><span class="src-name">한국은행 기준금리 3.25% (2026.11.26 공표)</span><a href="https://www.bok.or.kr/portal/singl/baseRate/list.do?menuNo=200643" target="_blank" rel="noopener">한국은행</a></li>
             <li><span class="src-name">전세자금대출 보증 심사 기준 (HF·HUG)</span><a href="https://www.hf.go.kr/" target="_blank" rel="noopener">HF</a></li>
           </ul>
-          <p style="margin-top:16px">적용 대상은 <strong>주거용 건물의 전부 또는 일부</strong>를 임차하는 경우입니다. 상가·오피스 등 상가건물임대차에는 상가건물임대차보호법의 환산보증금 기준이 따로 적용되므로 이 계산기의 결과를 쓸 수 없습니다.</p>
+          <p style="margin-top:16px">적용 대상은 <strong>주거용 건물의 전부 또는 일부</strong>를 임차하는 경우입니다.</p>
+          <p>상가·오피스 등 상가건물임대차에는 상가건물임대차보호법의 환산보증금 기준이 따로 적용되므로 이 계산기의 결과를 쓸 수 없습니다.</p>
         </div>
       </div>
 
@@ -382,23 +398,45 @@
           <div class="faq">
             <details open>
               <summary><span class="q">Q1</span>법정 전환율 5.25%는 어떻게 나온 값인가요?</summary>
-              <p class="a">주택임대차보호법 제7조의2와 시행령 제9조에 따라 <strong>한국은행 기준금리에 2.0%p를 더한 비율</strong>과 <strong>연 10%</strong> 중 낮은 비율을 씁니다. 2026.11.26 기준금리 3.25%이므로 3.25% + 2.0%p = 5.25%가 상한입니다. 기준금리가 바뀌면 이 값도 자동으로 따라 바뀝니다.</p>
+              <div class="a">
+                <p>주택임대차보호법 제7조의2와 시행령 제9조에 따라 <strong>한국은행 기준금리에 2.0%p를 더한 비율</strong>과 <strong>연 10%</strong> 중 낮은 비율을 씁니다.</p>
+                <p>2026.11.26 기준금리 3.25%이므로 3.25% + 2.0%p = 5.25%가 상한입니다.</p>
+                <p>기준금리가 바뀌면 이 값도 자동으로 따라 바뀝니다.</p>
+              </div>
             </details>
             <details>
               <summary><span class="q">Q2</span>임대인이 법정 전환율보다 높은 월세를 요구하면 어떻게 되나요?</summary>
-              <p class="a">법정 전환율을 초과하는 부분은 효력이 없습니다. 계약서에 적힌 산정 근거와 적용 기준금리를 확인하고, 초과 요구를 받았다면 계약 전에 조정을 요구하는 것이 좋습니다. 협의가 되지 않으면 <strong>주택임대차분쟁조정위원회</strong>에 조정을 신청할 수 있습니다.</p>
+              <div class="a">
+                <p>법정 전환율을 초과하는 부분은 효력이 없습니다.</p>
+                <p>계약서에 적힌 산정 근거와 적용 기준금리를 확인하고,</p>
+                <p>초과 요구를 받았다면 계약 전에 조정을 요구하는 것이 좋습니다.</p>
+                <p>협의가 되지 않으면 <strong>주택임대차분쟁조정위원회</strong>에 조정을 신청할 수 있습니다.</p>
+              </div>
             </details>
             <details>
               <summary><span class="q">Q3</span>계약갱신 5% 상한은 보증금과 월세에 각각 적용되나요?</summary>
-              <p class="a">갱신을 요구할 때 <strong>보증금과 차임은 각각 5%를 넘지 않아야</strong> 하고, 보증금 인상분을 월세로 전환하는 경우에도 증액분을 합쳐 5%를 초과할 수 없습니다. 이 계산기는 두 기준을 함께 적용해 월세 상한을 냅니다.</p>
+              <div class="a">
+                <p>갱신을 요구할 때 <strong>보증금과 차임은 각각 5%를 넘지 않아야</strong> 하고,</p>
+                <p>보증금 인상분을 월세로 전환하는 경우에도 증액분을 합쳐 5%를 초과할 수 없습니다.</p>
+                <p>이 계산기는 두 기준을 함께 적용해 월세 상한을 냅니다.</p>
+              </div>
             </details>
             <details>
               <summary><span class="q">Q4</span>전세를 반전세로 바꾸는 것도 5% 상한이 적용되나요?</summary>
-              <p class="a"><strong>계약갱신청구권을 행사해 조건을 바꾸는 경우</strong>에는 5% 상한이 적용됩니다. 반면 기간 만료 후 새 계약을 맺는 경우에는 5% 상한이 아니라 <strong>법정 전환율(5.25%)</strong>이 월세 산정의 기준이 됩니다. 어느 쪽인지에 따라 결과가 크게 달라지므로 계약 형태를 먼저 확인하세요.</p>
+              <div class="a">
+                <p><strong>계약갱신청구권을 행사해 조건을 바꾸는 경우</strong>에는 5% 상한이 적용됩니다.</p>
+                <p>반면 기간 만료 후 새 계약을 맺는 경우에는 5% 상한이 아니라 <strong>법정 전환율(5.25%)</strong>이 월세 산정의 기준이 됩니다.</p>
+                <p>어느 쪽인지에 따라 결과가 크게 달라지므로 계약 형태를 먼저 확인하세요.</p>
+              </div>
             </details>
             <details>
               <summary><span class="q">Q5</span>반전세를 전세로 돌릴 때 환산보증금은 어떻게 계산하나요?</summary>
-              <p class="a">보증금에 <strong>월세 × 12 ÷ 전환율</strong>을 더합니다. 법정 전환율 5.25%라면 월세 50만원은 1억 1,428만원으로 환산됩니다. 흔히 쓰는 ‘월세 × 100’은 상가건물임대차 관행이며, 주거용 임대차에서는 전환율 환산이 기준입니다.</p>
+              <div class="a">
+                <p>보증금에 <strong>월세 × 12 ÷ 전환율</strong>을 더합니다.</p>
+                <p>법정 전환율 5.25%라면 월세 50만원은 1억 1,428만원으로 환산됩니다.</p>
+                <p>흔히 쓰는 ‘월세 × 100’은 상가건물임대차 관행이며,</p>
+                <p>주거용 임대차에서는 전환율 환산이 기준입니다.</p>
+              </div>
             </details>
           </div>
         </div>
@@ -406,7 +444,11 @@
 
       <div class="disclaimer" style="border-top:1px solid var(--line); margin-top:8px">
         <span class="disclaimer-mark">모의 계산</span>
-        <p>이 계산기는 2026.11.26 기준금리와 공개된 법령을 바탕으로 한 참고값입니다. 실제 계약의 효력은 계약서 문구, 갱신 유형, 임차 목적물의 성격에 따라 달라질 수 있으므로 계약 전 법령 원문과 전문가 상담을 함께 확인하십시오.</p>
+        <div class="disclaimer-body">
+          <p>이 계산기는 2026.11.26 기준금리와 공개된 법령을 바탕으로 한 참고값입니다.</p>
+          <p>실제 계약의 효력은 계약서 문구, 갱신 유형,</p>
+          <p>임차 목적물의 성격에 따라 달라질 수 있으므로 계약 전 법령 원문과 전문가 상담을 함께 확인하십시오.</p>
+        </div>
       </div>
     </section>
 
@@ -464,7 +506,7 @@
 </footer>
 
 <script src="data/constants-2026.js"></script>
-<script src="assets/site.js"></script>
-<script src="assets/jeonwolse.js"></script>
+<script src="assets/site.js?v=20261225-4"></script>
+<script src="assets/jeonwolse.js?v=20261225-4"></script>
 </body>
 </html>

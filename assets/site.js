@@ -394,4 +394,375 @@
     calcPanel.addEventListener('input', scheduleRun, true);
     calcPanel.addEventListener('change', scheduleRun, true);
   }
+
+  /* ---------- 네이티브 <select> → 터치 1회 선택 칩 UI ----------
+   * 안드로이드·iOS 시스템 피커(이전/다음/완료)를 띄우지 않도록 모든 <select>를
+   * 버튼형 칩(radiogroup) 또는 인페이지 선택 패널(선택 즉시 자동 닫힘)로 바꿉니다.
+   * 기존 <select>는 DOM에 그대로 두고(시각적으로만 숨김) 칩을 누르면 selectedIndex를
+   * 바꾸고 change 이벤트를 보내므로 기존 계산 로직·프리셋·이어받기가 그대로 동작합니다.
+   */
+  (function enhanceNativeSelects() {
+    var selects = Array.prototype.slice.call(document.querySelectorAll('select'));
+    if (!selects.length) return;
+    var uid = 0;
+
+    function nextId(prefix) {
+      uid += 1;
+      return prefix + '-' + uid;
+    }
+
+    function optionTexts(sel) {
+      return Array.prototype.map.call(sel.options, function (o) {
+        return String(o.textContent || o.label || o.value || '').replace(/\s+/g, ' ').trim();
+      });
+    }
+
+    function isMobile() {
+      return !!(window.matchMedia && window.matchMedia('(max-width: 760px)').matches);
+    }
+
+    selects.forEach(function (sel) {
+      if (sel.getAttribute('data-chip-enhanced')) return;
+      sel.setAttribute('data-chip-enhanced', '1');
+
+      /* <label>텍스트 <select></select></label> 구조(우대금리 항목)는
+       * 라벨 클릭이 네이티브 피커를 여는 일이 없도록 div 구조로 바꿉니다. */
+      var host = null;
+      var labelEl = null;
+      if (sel.parentElement && sel.parentElement.tagName === 'LABEL') {
+        var lab = sel.parentElement;
+        var text = '';
+        Array.prototype.forEach.call(lab.childNodes, function (n) {
+          if (n === sel) return;
+          text += n.textContent || '';
+        });
+        host = document.createElement('div');
+        host.className = 'pref-field';
+        labelEl = document.createElement('span');
+        labelEl.className = 'pref-field-label';
+        labelEl.id = nextId('chip-lbl');
+        labelEl.textContent = text.replace(/\s+/g, ' ').trim();
+        host.appendChild(labelEl);
+        lab.parentNode.insertBefore(host, lab);
+        lab.parentNode.removeChild(lab);
+      } else if (sel.id) {
+        labelEl = document.querySelector('label[for="' + sel.id + '"]');
+        if (labelEl) {
+          if (!labelEl.id) labelEl.id = nextId('chip-lbl');
+          /* 라벨을 눌러도 숨긴 select가 활성화(시스템 피커)되지 않게 합니다. */
+          labelEl.addEventListener('click', function (e) {
+            if (e.target && e.target.closest && e.target.closest('select, input, button, a')) return;
+            e.preventDefault();
+          });
+        }
+      }
+      var labelId = labelEl && labelEl.id ? labelEl.id : '';
+
+      /* 래퍼 구성: 숨긴 select + 칩 UI */
+      var wrapper = document.createElement('div');
+      wrapper.className = 'chip-select';
+      if (sel.id) wrapper.setAttribute('data-for', sel.id);
+      if (host) {
+        host.appendChild(wrapper);
+        wrapper.appendChild(sel);
+      } else {
+        sel.parentNode.insertBefore(wrapper, sel);
+        wrapper.appendChild(sel);
+      }
+      sel.classList.add('chip-native');
+      sel.setAttribute('tabindex', '-1');
+      sel.setAttribute('aria-hidden', 'true');
+
+      var mode = 'chips';
+      var buttons = [];
+      var labels = [];
+      var trigger = null;
+      var triggerLabel = null;
+      var panelEl = null;
+      var uiNodes = [];
+
+      function closePanel() {
+        if (!panelEl) return;
+        wrapper.classList.remove('is-open');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        panelEl.hidden = true;
+      }
+
+      function closeOthers() {
+        Array.prototype.forEach.call(document.querySelectorAll('.chip-select.is-open'), function (w) {
+          if (w === wrapper) return;
+          w.classList.remove('is-open');
+          var t = w.querySelector('.chip-trigger');
+          if (t) t.setAttribute('aria-expanded', 'false');
+          var p = w.querySelector('.chip-panel');
+          if (p) p.hidden = true;
+        });
+      }
+
+      function sync() {
+        var idx = sel.selectedIndex;
+        var dis = !!sel.disabled;
+        wrapper.classList.toggle('is-disabled', dis);
+        if (mode === 'panel') {
+          if (trigger) trigger.disabled = dis;
+          if (triggerLabel) triggerLabel.textContent = idx >= 0 ? (labels[idx] || '') : '';
+          if (dis) closePanel();
+        }
+        buttons.forEach(function (b, i) {
+          b.setAttribute('aria-checked', String(i === idx));
+          if (mode === 'chips') b.disabled = dis;
+        });
+      }
+
+      function flowToNextField() {
+        if (!isMobile()) return;
+        if (wrapper.closest('.pref-block')) return;
+        var field = wrapper.closest('.field');
+        if (!field) return;
+        window.requestAnimationFrame(function () {
+          var next = field.nextElementSibling;
+          while (next && ((!next.matches || !next.matches('.field, .field-row')) || next.hidden)) {
+            next = next.nextElementSibling;
+          }
+          if (!next) return;
+          var r = next.getBoundingClientRect();
+          var limit = window.innerHeight - (document.body.classList.contains('has-mbar') ? 84 : 12);
+          if (r.bottom > limit || r.top < 60) {
+            try { next.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+            catch (e) { next.scrollIntoView(); }
+          }
+        });
+      }
+
+      function pick(i, fromPanel, keyClick) {
+        if (sel.disabled) return;
+        var changed = sel.selectedIndex !== i;
+        sel.selectedIndex = i;
+        sync();
+        if (changed) {
+          try { sel.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+        }
+        if (mode === 'panel') {
+          closePanel();
+          if (keyClick && trigger) trigger.focus();
+        }
+        flowToNextField();
+      }
+
+      function wireKeys(container) {
+        container.addEventListener('keydown', function (e) {
+          var k = e.key;
+          if (k !== 'ArrowRight' && k !== 'ArrowDown' && k !== 'ArrowLeft' && k !== 'ArrowUp' && k !== 'Home' && k !== 'End') return;
+          var list = buttons.filter(function (b) { return !b.disabled; });
+          if (!list.length) return;
+          var cur = list.indexOf(document.activeElement);
+          var next = cur;
+          if (k === 'Home') next = 0;
+          else if (k === 'End') next = list.length - 1;
+          else if (k === 'ArrowRight' || k === 'ArrowDown') next = (cur + 1) % list.length;
+          else next = (cur - 1 + list.length) % list.length;
+          e.preventDefault();
+          var target = list[next];
+          target.focus();
+          target.click();
+        });
+      }
+
+      function openPanel(keyOpen) {
+        if (sel.disabled) return;
+        closeOthers();
+        wrapper.classList.add('is-open');
+        if (trigger) trigger.setAttribute('aria-expanded', 'true');
+        panelEl.hidden = false;
+        if (keyOpen) {
+          var active = buttons[sel.selectedIndex] || buttons.filter(function (b) { return !b.disabled; })[0];
+          if (active) active.focus();
+        }
+        window.requestAnimationFrame(function () {
+          var r = panelEl.getBoundingClientRect();
+          var limit = window.innerHeight - (document.body.classList.contains('has-mbar') ? 84 : 16);
+          if (r.bottom > limit) {
+            try { panelEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+            catch (e) {}
+          }
+        });
+      }
+
+      function makeOption(text, i, fromPanel) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip-opt';
+        b.setAttribute('role', 'radio');
+        b.setAttribute('data-index', String(i));
+        b.textContent = text;
+        b.addEventListener('click', function (ev) {
+          pick(i, fromPanel, ev.detail === 0);
+        });
+        return b;
+      }
+
+      function build() {
+        labels = optionTexts(sel);
+        var n = labels.length;
+        var maxLen = 0;
+        labels.forEach(function (t) { if (t.length > maxLen) maxLen = t.length; });
+        var inPref = !!(wrapper.closest && wrapper.closest('.pref-row'));
+        mode = (n > 0 && (inPref || (n >= 7 && maxLen > 9))) ? 'panel' : 'chips';
+        wrapper.classList.toggle('is-panel', mode === 'panel');
+        wrapper.classList.remove('is-open');
+
+        uiNodes.forEach(function (node) { if (node.parentNode) node.parentNode.removeChild(node); });
+        uiNodes = [];
+        buttons = [];
+        trigger = null;
+        triggerLabel = null;
+        panelEl = null;
+
+        if (mode === 'chips') {
+          var group = document.createElement('div');
+          group.className = 'chip-group' + (maxLen > 14 ? ' is-stack' : '');
+          group.setAttribute('role', 'radiogroup');
+          if (labelId) group.setAttribute('aria-labelledby', labelId);
+          labels.forEach(function (t, i) {
+            var b = makeOption(t, i, false);
+            group.appendChild(b);
+            buttons.push(b);
+          });
+          wireKeys(group);
+          wrapper.appendChild(group);
+          uiNodes.push(group);
+        } else {
+          trigger = document.createElement('button');
+          trigger.type = 'button';
+          trigger.className = 'chip-trigger';
+          trigger.setAttribute('aria-haspopup', 'true');
+          trigger.setAttribute('aria-expanded', 'false');
+          if (labelId) trigger.setAttribute('aria-labelledby', labelId + ' ' + trigger.id);
+          triggerLabel = document.createElement('span');
+          triggerLabel.className = 'chip-trigger-label';
+          var caret = document.createElement('span');
+          caret.className = 'chip-caret';
+          caret.setAttribute('aria-hidden', 'true');
+          caret.textContent = '▾';
+          trigger.appendChild(triggerLabel);
+          trigger.appendChild(caret);
+
+          panelEl = document.createElement('div');
+          panelEl.className = 'chip-panel';
+          panelEl.id = nextId('chip-panel');
+          panelEl.hidden = true;
+          panelEl.setAttribute('role', 'radiogroup');
+          if (labelId) panelEl.setAttribute('aria-labelledby', labelId);
+          trigger.setAttribute('aria-controls', panelEl.id);
+          trigger.addEventListener('click', function (ev) {
+            if (wrapper.classList.contains('is-open')) closePanel();
+            else openPanel(ev.detail === 0);
+          });
+
+          labels.forEach(function (t, i) {
+            var b = makeOption(t, i, true);
+            panelEl.appendChild(b);
+            buttons.push(b);
+          });
+          wireKeys(panelEl);
+          wrapper.appendChild(trigger);
+          wrapper.appendChild(panelEl);
+          uiNodes.push(trigger, panelEl);
+        }
+        sync();
+      }
+
+      /* 기존 코드가 select.value = ... 로 값을 바꿔도 칩 선택 표시를 맞춥니다. */
+      try {
+        var valueDesc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+        if (valueDesc && valueDesc.get && valueDesc.set) {
+          Object.defineProperty(sel, 'value', {
+            configurable: true,
+            get: function () { return valueDesc.get.call(sel); },
+            set: function (v) { valueDesc.set.call(sel, v); sync(); }
+          });
+        }
+      } catch (e) { /* value 래핑이 안 되면 change 이벤트 동기화로 동작합니다. */ }
+
+      sel.addEventListener('change', sync);
+      if (window.MutationObserver) {
+        new MutationObserver(function () { sync(); }).observe(sel, { attributes: true, attributeFilter: ['disabled', 'hidden'] });
+        new MutationObserver(function () { build(); }).observe(sel, { childList: true });
+      }
+
+      build();
+    });
+
+    /* 바깥을 누르거나 Esc를 누르면 열린 선택 패널을 닫습니다. */
+    document.addEventListener('click', function (e) {
+      Array.prototype.forEach.call(document.querySelectorAll('.chip-select.is-open'), function (w) {
+        if (w.contains(e.target)) return;
+        w.classList.remove('is-open');
+        var t = w.querySelector('.chip-trigger');
+        if (t) t.setAttribute('aria-expanded', 'false');
+        var p = w.querySelector('.chip-panel');
+        if (p) p.hidden = true;
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      Array.prototype.forEach.call(document.querySelectorAll('.chip-select.is-open'), function (w) {
+        var t = w.querySelector('.chip-trigger');
+        w.classList.remove('is-open');
+        if (t) {
+          t.setAttribute('aria-expanded', 'false');
+          t.focus();
+        }
+        var p = w.querySelector('.chip-panel');
+        if (p) p.hidden = true;
+      });
+    });
+  })();
+
+  /* ---------- 히어로 소개 접기 ----------
+   * 모바일(<=760px)에서는 1~2줄 요약만 보이고 원문은 '자세히 보기'로 접힙니다.
+   * 데스크톱에서는 원문 소개를 그대로 펼쳐 보여줍니다. */
+  (function setupLedeMore() {
+    var list = Array.prototype.slice.call(document.querySelectorAll('.lede-more'));
+    if (!list.length) return;
+    var mq = window.matchMedia ? window.matchMedia('(max-width: 760px)') : null;
+    var apply = function () {
+      var mobile = mq ? mq.matches : window.innerWidth <= 760;
+      list.forEach(function (d) { d.open = !mobile; });
+    };
+    apply();
+    if (mq) {
+      if (mq.addEventListener) mq.addEventListener('change', apply);
+      else if (mq.addListener) mq.addListener(apply);
+    } else {
+      window.addEventListener('resize', apply);
+    }
+  })();
+
+  /* ---------- 긴 표 모바일 가로 스크롤 힌트 ---------- */
+  function markTableScrollHints() {
+    Array.prototype.forEach.call(document.querySelectorAll('.table-wrap'), function (wrap) {
+      var hint = wrap.previousElementSibling;
+      if (!hint || !hint.classList || !hint.classList.contains('table-scroll-hint')) {
+        hint = document.createElement('p');
+        hint.className = 'table-scroll-hint';
+        hint.setAttribute('aria-hidden', 'true');
+        hint.textContent = '← 좌우로 밀어서 전체 항목 보기 →';
+        wrap.parentNode.insertBefore(hint, wrap);
+      }
+      hint.hidden = !(wrap.scrollWidth > wrap.clientWidth + 4);
+    });
+  }
+  markTableScrollHints();
+  window.addEventListener('load', markTableScrollHints);
+  window.setTimeout(markTableScrollHints, 500);
+  window.setTimeout(markTableScrollHints, 1500);
+  var hintTimer = null;
+  var queueHints = function () {
+    window.clearTimeout(hintTimer);
+    hintTimer = window.setTimeout(markTableScrollHints, 250);
+  };
+  window.addEventListener('resize', queueHints);
+  document.addEventListener('change', queueHints, true);
+  document.addEventListener('input', queueHints, true);
 })();

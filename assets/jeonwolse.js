@@ -233,10 +233,11 @@
 
     var note = $('compare-note');
     if (note) {
-      note.textContent = (Math.abs(market - L.loanReviewRate) < 0.001
-        ? '입력한 시장 전환율이 HF·HUG 전세자금대출 심사 참고치(' + L.loanReviewRate + '%)와 같습니다. '
+      note.innerHTML = (Math.abs(market - L.loanReviewRate) < 0.001
+        ? '<p>입력한 시장 전환율이 HF·HUG 전세자금대출 심사 참고치(' + L.loanReviewRate + '%)와 같습니다.</p>'
         : '') +
-        '금융기관 심사 기준은 상품·기관 고시에 따라 달라지며, 대출 심사에는 시세·담보·보증 조건이 함께 반영됩니다.';
+        '<p>금융기관 심사 기준은 상품·기관 고시에 따라 달라지며,</p>' +
+        '<p>대출 심사에는 시세·담보·보증 조건이 함께 반영됩니다.</p>';
     }
   }
 

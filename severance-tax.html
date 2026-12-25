@@ -29,7 +29,7 @@
 <meta property="og:url" content="https://pogo-obaksa.github.io/sempan/severance-tax.html">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261225-4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -128,7 +128,12 @@
 
     <div class="page-head">
       <h1>퇴직금 · 퇴직소득세 실수령</h1>
-      <p class="lede">재직일수와 월 평균급여로 법정 퇴직금을 구하고, 근속연수공제·환산급여공제와 기본세율을 적용해 퇴직소득세와 지방소득세를 뺀 실수령액을 계산합니다.</p>
+      <p class="lede lede-short">재직일수와 월 평균급여로 법정 퇴직금과 세후 실수령액을 계산합니다.</p>
+      <details class="lede-more" open>
+        <summary>자세히 보기</summary>
+          <p class="lede-detail">재직일수와 월 평균급여로 법정 퇴직금을 구하고,</p>
+          <p class="lede-detail">근속연수공제·환산급여공제와 기본세율을 적용해 퇴직소득세와 지방소득세를 뺀 실수령액을 계산합니다.</p>
+      </details>
       <div class="badges">
         <span class="badge is-law">근로자퇴직급여보장법 §8</span>
         <span class="badge is-law">소득세법 §48</span>
@@ -294,7 +299,8 @@
         <div class="detail-label" id="d1">산출 근거</div>
         <div class="detail-body">
           <h3>퇴직금과 퇴직소득세를 순서대로 계산합니다</h3>
-          <p>퇴직금은 1일 평균임금 × 30일 × 근속연수로 구하고, 세금은 근속연수공제와 환산급여공제를 뺀 과세표준에 기본세율을 적용한 뒤 12개월로 환산했다가 다시 근속연수로 곱합니다.</p>
+          <p>퇴직금은 1일 평균임금 × 30일 × 근속연수로 구하고,</p>
+          <p>세금은 근속연수공제와 환산급여공제를 뺀 과세표준에 기본세율을 적용한 뒤 12개월로 환산했다가 다시 근속연수로 곱합니다.</p>
           <div class="formula-box">
             <span class="cap">퇴직소득세</span>
             ((환산급여 − 환산급여공제) × 기본세율 − 누진공제) ÷ 12 × 근속연수 × 1.1 (지방소득세 포함)
@@ -304,7 +310,9 @@
             <ol class="steps" id="steps"></ol>
           </details>
           <h2 class="q">퇴직소득세는 왜 근로소득세보다 적게 나오나요?</h2>
-          <p>퇴직소득은 여러 해에 걸쳐 쌓인 소득이라 <strong>근속연수공제</strong>와 <strong>환산급여공제</strong>를 먼저 빼고, 1년치로 환산한 금액에 누진세율을 적용한 뒤 다시 근속연수를 곱합니다. 그래서 같은 금액의 근로소득보다 세부담이 낮게 나옵니다.</p>
+          <p>퇴직소득은 여러 해에 걸쳐 쌓인 소득이라 <strong>근속연수공제</strong>와 <strong>환산급여공제</strong>를 먼저 빼고,</p>
+          <p>1년치로 환산한 금액에 누진세율을 적용한 뒤 다시 근속연수를 곱합니다.</p>
+          <p>그래서 같은 금액의 근로소득보다 세부담이 낮게 나옵니다.</p>
         </div>
       </div>
 
@@ -355,7 +363,9 @@
           <!-- EXAMPLE:END -->
           <p class="help">재직 1년 미만은 법정 퇴직금 대상이 아닙니다. 임원은 정관·주주총회 결의로 정한 한도가 따로 적용될 수 있습니다.</p>
           <h2 class="q">근속연수공제는 어떻게 계산되나요?</h2>
-          <p>5년 이하는 1년당 100만원, 5년 초과~10년은 500만원에 1년당 200만원, 10년 초과~20년은 1,500만원에 1년당 250만원, 20년 초과는 4,000만원에 1년당 300만원을 더합니다(2023년 상향 기준).</p>
+          <p>5년 이하는 1년당 100만원, 5년 초과~10년은 500만원에 1년당 200만원,</p>
+          <p>10년 초과~20년은 1,500만원에 1년당 250만원,</p>
+          <p>20년 초과는 4,000만원에 1년당 300만원을 더합니다(2023년 상향 기준).</p>
         </div>
       </div>
 
@@ -416,23 +426,43 @@
           <div class="faq">
             <details open>
               <summary><span class="q">Q1</span>퇴직금을 받을 수 있는 조건은?</summary>
-              <p class="a">1년 이상 계속 근로하고, 4주 평균 주 15시간 이상 일한 근로자에게 퇴직금이 발생합니다. 수습기간도 계속 근로로 봅니다. 1년 미만이면 법정 퇴직금은 없고, 회사 규정에 따라 다를 수 있습니다.</p>
+              <div class="a">
+                <p>1년 이상 계속 근로하고, 4주 평균 주 15시간 이상 일한 근로자에게 퇴직금이 발생합니다.</p>
+                <p>수습기간도 계속 근로로 봅니다.</p>
+                <p>1년 미만이면 법정 퇴직금은 없고, 회사 규정에 따라 다를 수 있습니다.</p>
+              </div>
             </details>
             <details>
               <summary><span class="q">Q2</span>1일 평균임금은 어떻게 구하나요?</summary>
-              <p class="a">퇴직 전 3개월 임금총액을 그 기간의 총일수로 나눈 값입니다. 이 계산기는 월 평균급여를 30.4167일(365÷12)로 나눠 근사합니다. 상여금·연차수당이 있으면 3개월분에 포함해 계산해야 정확합니다.</p>
+              <div class="a">
+                <p>퇴직 전 3개월 임금총액을 그 기간의 총일수로 나눈 값입니다.</p>
+                <p>이 계산기는 월 평균급여를 30.4167일(365÷12)로 나눠 근사합니다.</p>
+                <p>상여금·연차수당이 있으면 3개월분에 포함해 계산해야 정확합니다.</p>
+              </div>
             </details>
             <details>
               <summary><span class="q">Q3</span>퇴직소득세가 근로소득세보다 적은 이유는?</summary>
-              <p class="a">근속연수공제와 환산급여공제를 먼저 빼고, 남은 금액을 12개월로 환산해 기본세율을 적용한 뒤 다시 근속연수로 나누기 때문입니다. 오래 일할수록 공제가 커져 세 부담이 줄어듭니다.</p>
+              <div class="a">
+                <p>근속연수공제와 환산급여공제를 먼저 빼고,</p>
+                <p>남은 금액을 12개월로 환산해 기본세율을 적용한 뒤 다시 근속연수로 나누기 때문입니다.</p>
+                <p>오래 일할수록 공제가 커져 세 부담이 줄어듭니다.</p>
+              </div>
             </details>
             <details>
               <summary><span class="q">Q4</span>IRP로 받으면 세금이 달라지나요?</summary>
-              <p class="a">퇴직금을 IRP 계좌로 받으면 당장 과세되지 않고, 연금으로 수령할 때 연금소득세(3~5%)로 낮아질 수 있습니다. 중도 인출하거나 연금 외로 받으면 퇴직소득세가 부과됩니다.</p>
+              <div class="a">
+                <p>퇴직금을 IRP 계좌로 받으면 당장 과세되지 않고,</p>
+                <p>연금으로 수령할 때 연금소득세(3~5%)로 낮아질 수 있습니다.</p>
+                <p>중도 인출하거나 연금 외로 받으면 퇴직소득세가 부과됩니다.</p>
+              </div>
             </details>
             <details>
               <summary><span class="q">Q5</span>퇴직금 중간정산이 가능한가요?</summary>
-              <p class="a">무주택자 주택구입, 전세보증금, 6개월 이상 요양 등 법정 사유가 있을 때만 가능합니다. 2012년 이후 중간정산은 사유별로 1회로 제한되고, 정산하면 그 이후 기간으로 퇴직금을 다시 계산합니다.</p>
+              <div class="a">
+                <p>무주택자 주택구입, 전세보증금, 6개월 이상 요양 등 법정 사유가 있을 때만 가능합니다.</p>
+                <p>2012년 이후 중간정산은 사유별로 1회로 제한되고,</p>
+                <p>정산하면 그 이후 기간으로 퇴직금을 다시 계산합니다.</p>
+              </div>
             </details>
           </div>
         </div>
@@ -440,7 +470,11 @@
 
       <div class="disclaimer" style="border-top:1px solid var(--line); margin-top:8px">
         <span class="disclaimer-mark">모의 계산</span>
-        <p>이 계산기는 법정 퇴직금과 퇴직소득세를 단순화해 산출한 참고값입니다. 실제 퇴직금은 평균임금 산정(3개월 임금총액)과 취업규칙에 따라, 세액은 연금 수령 방식에 따라 달라질 수 있습니다.</p>
+        <div class="disclaimer-body">
+          <p>이 계산기는 법정 퇴직금과 퇴직소득세를 단순화해 산출한 참고값입니다.</p>
+          <p>실제 퇴직금은 평균임금 산정(3개월 임금총액)과 취업규칙에 따라,</p>
+          <p>세액은 연금 수령 방식에 따라 달라질 수 있습니다.</p>
+        </div>
       </div>
     </section>
   </div>
@@ -497,7 +531,7 @@
   </div>
 </footer>
 <script src="data/constants-2026.js"></script>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261225-4"></script>
 <script src="assets/calc-kit.js"></script>
 <script src="assets/severance-tax.js"></script>
 </body>

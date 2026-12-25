@@ -29,7 +29,7 @@
 <meta property="og:url" content="https://pogo-obaksa.github.io/sempan/parental-leave.html">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261225-4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -128,7 +128,13 @@
 
     <div class="page-head">
       <h1>2026 육아휴직 급여 · 6+6</h1>
-      <p class="lede">육아휴직 급여는 통상임금의 80~100%에 상한과 하한을 적용한 금액입니다. 휴직 개월 수에 따라 상한이 250만→200만→160만원으로 내려가고, 6+6 부모육아휴직제는 부모 각각 첫 6개월 상한을 450만원까지 올려줍니다.</p>
+      <p class="lede lede-short">통상임금과 휴직 개월 수로 육아휴직 급여 월별 수령액을 계산합니다.</p>
+      <details class="lede-more" open>
+        <summary>자세히 보기</summary>
+          <p class="lede-detail">육아휴직 급여는 통상임금의 80~100%에 상한과 하한을 적용한 금액입니다.</p>
+          <p class="lede-detail">휴직 개월 수에 따라 상한이 250만→200만→160만원으로 내려가고,</p>
+          <p class="lede-detail">6+6 부모육아휴직제는 부모 각각 첫 6개월 상한을 450만원까지 올려줍니다.</p>
+      </details>
       <div class="badges">
         <span class="badge is-law">고용보험법 시행령 §95</span>
         <span class="badge">사후지급금 폐지 (2025.1.1~)</span>
@@ -252,7 +258,9 @@
         <div class="detail-label" id="d1">산출 근거</div>
         <div class="detail-body">
           <h3>단계별 계산</h3>
-          <p>개월 차에 따라 지급률과 상한을 먼저 정하고, 통상임금에 지급률을 곱한 금액과 상한 중 작은 값을 씁니다. 그 값이 70만원보다 작으면 하한 70만원을 적용합니다.</p>
+          <p>개월 차에 따라 지급률과 상한을 먼저 정하고,</p>
+          <p>통상임금에 지급률을 곱한 금액과 상한 중 작은 값을 씁니다.</p>
+          <p>그 값이 70만원보다 작으면 하한 70만원을 적용합니다.</p>
           <div class="formula-box">
             <span class="cap">월 급여</span>
             max(70만원, min(통상임금 × 지급률, 해당 월 상한))
@@ -262,7 +270,9 @@
             <ol class="steps" id="steps"></ol>
           </details>
           <h2 class="q">육아휴직 급여는 6개월이 지나면 왜 줄어드나요?</h2>
-          <p>1~6개월은 통상임금의 100%를 지급하되 상한(1~3개월 250만원, 4~6개월 200만원)을 두고, 7개월부터는 80%에 상한 160만원이 적용됩니다. 산정액이 70만원보다 낮으면 하한 70만원으로 올려 지급합니다.</p>
+          <p>1~6개월은 통상임금의 100%를 지급하되 상한(1~3개월 250만원, 4~6개월 200만원)을 두고,</p>
+          <p>7개월부터는 80%에 상한 160만원이 적용됩니다.</p>
+          <p>산정액이 70만원보다 낮으면 하한 70만원으로 올려 지급합니다.</p>
         </div>
       </div>
 
@@ -271,7 +281,9 @@
         <div class="detail-label">실전 예시</div>
         <div class="detail-body">
           <h2 class="q">통상임금 180만·220만·350만 원이면 육아휴직 12개월 총액은 얼마인가요?</h2>
-          <p>같은 12개월이라도 통상임금이 상한을 넘는지에 따라 총액이 달라집니다. 아래는 상한에 걸리는 구간과 그렇지 않은 구간을 나란히 놓은 예입니다. 2025년 1월 1일 이후 휴직분은 사후지급금 없이 매달 전액 지급됩니다.</p>
+          <p>같은 12개월이라도 통상임금이 상한을 넘는지에 따라 총액이 달라집니다.</p>
+          <p>아래는 상한에 걸리는 구간과 그렇지 않은 구간을 나란히 놓은 예입니다.</p>
+          <p>2025년 1월 1일 이후 휴직분은 사후지급금 없이 매달 전액 지급됩니다.</p>
           <!-- EXAMPLE:START -->
           <div class="table-wrap">
             <table class="data example">
@@ -321,7 +333,9 @@
           <!-- EXAMPLE:END -->
           <p class="help">6+6은 자녀 생후 18개월 안에 부모가 함께 써야 하고, 상한은 부모 각각에게 적용됩니다.</p>
           <h2 class="q">6+6 부모육아휴직제는 부부가 꼭 같이 써야 하나요?</h2>
-          <p>부모가 모두 육아휴직을 써야 6+6 상한(250·250·300·350·400·450만원)이 적용됩니다. 한 사람만 쓰면 일반 육아휴직 상한이 적용되고, 7개월째부터는 6+6도 일반 기준으로 돌아갑니다.</p>
+          <p>부모가 모두 육아휴직을 써야 6+6 상한(250·250·300·350·400·450만원)이 적용됩니다.</p>
+          <p>한 사람만 쓰면 일반 육아휴직 상한이 적용되고,</p>
+          <p>7개월째부터는 6+6도 일반 기준으로 돌아갑니다.</p>
         </div>
       </div>
 
@@ -389,7 +403,9 @@
             <li><span class="src-name">부모 함께 육아휴직제(6+6) 안내</span><a href="https://www.work24.go.kr/" target="_blank" rel="noopener">고용노동부</a></li>
             <li><span class="src-name">남녀고용평등법 §19 (육아휴직)</span><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터</a></li>
           </ul>
-          <p style="margin-top:16px">육아휴직 급여를 받으려면 휴직 개시일 기준 고용보험 피보험 단위기간이 180일 이상이어야 하고, 같은 자녀에 대해 30일 이상 휴직해야 합니다. 2025년 1월 1일 이후 휴직분은 사후지급금 제도가 폐지되어 매달 전액 지급됩니다.</p>
+          <p style="margin-top:16px">육아휴직 급여를 받으려면 휴직 개시일 기준 고용보험 피보험 단위기간이 180일 이상이어야 하고,</p>
+          <p>같은 자녀에 대해 30일 이상 휴직해야 합니다.</p>
+          <p>2025년 1월 1일 이후 휴직분은 사후지급금 제도가 폐지되어 매달 전액 지급됩니다.</p>
         </div>
       </div>
 
@@ -400,23 +416,40 @@
           <div class="faq">
             <details open>
               <summary><span class="q">Q1</span>사후지급금이 없어졌다는데, 복직하지 않아도 되나요?</summary>
-              <p class="a">2025년 1월 1일 이후 휴직분부터 <strong>사후지급금 제도가 폐지</strong>되어 급여의 25%를 떼어 두지 않습니다. 휴직 중에 받은 급여는 그대로 최종 수령액이 되고, 복직 후 근무 조건과 무관합니다.</p>
+              <div class="a">
+                <p>2025년 1월 1일 이후 휴직분부터 <strong>사후지급금 제도가 폐지</strong>되어 급여의 25%를 떼어 두지 않습니다.</p>
+                <p>휴직 중에 받은 급여는 그대로 최종 수령액이 되고, 복직 후 근무 조건과 무관합니다.</p>
+              </div>
             </details>
             <details>
               <summary><span class="q">Q2</span>6+6은 부부가 동시에 휴직해야 하나요?</summary>
-              <p class="a">아닙니다. 자녀가 생후 18개월 안일 때 부모가 <strong>동시 또는 순차적으로</strong> 육아휴직을 쓰면 적용됩니다. 부모 각각의 첫 6개월 상한이 250·250·300·350·400·450만원으로 올라가고, 7개월째부터는 일반 기준으로 돌아갑니다.</p>
+              <div class="a">
+                <p>아닙니다. 자녀가 생후 18개월 안일 때 부모가 <strong>동시 또는 순차적으로</strong> 육아휴직을 쓰면 적용됩니다.</p>
+                <p>부모 각각의 첫 6개월 상한이 250·250·300·350·400·450만원으로 올라가고,</p>
+                <p>7개월째부터는 일반 기준으로 돌아갑니다.</p>
+              </div>
             </details>
             <details>
               <summary><span class="q">Q3</span>한부모는 얼마나 더 받나요?</summary>
-              <p class="a">한부모가족지원법상 한부모는 <strong>첫 3개월 상한이 300만원</strong>으로 일반(250만원)보다 50만원 높습니다. 4개월째부터는 일반과 같은 200만원, 7개월 이후 160만원 상한이 적용됩니다.</p>
+              <div class="a">
+                <p>한부모가족지원법상 한부모는 <strong>첫 3개월 상한이 300만원</strong>으로 일반(250만원)보다 50만원 높습니다.</p>
+                <p>4개월째부터는 일반과 같은 200만원, 7개월 이후 160만원 상한이 적용됩니다.</p>
+              </div>
             </details>
             <details>
               <summary><span class="q">Q4</span>통상임금은 어떻게 정하나요?</summary>
-              <p class="a">기본급과 매달 정기적·일률적으로 지급하기로 정한 수당을 기준으로 합니다. 2024년 말 대법원 판결로 '고정성' 요건이 폐기되어, 정기상여금 등도 통상임금에 포함될 수 있습니다. 회사 규정과 급여명세서를 확인하세요.</p>
+              <div class="a">
+                <p>기본급과 매달 정기적·일률적으로 지급하기로 정한 수당을 기준으로 합니다.</p>
+                <p>2024년 말 대법원 판결로 '고정성' 요건이 폐기되어,</p>
+                <p>정기상여금 등도 통상임금에 포함될 수 있습니다. 회사 규정과 급여명세서를 확인하세요.</p>
+              </div>
             </details>
             <details>
               <summary><span class="q">Q5</span>12개월을 넘겨 1년 6개월을 쓰면 급여는?</summary>
-              <p class="a">13개월째부터도 <strong>7개월 이후와 같은 기준</strong>(통상임금 80%, 월 160만원 상한, 70만원 하한)이 이어집니다. 이 계산기는 12개월까지만 표시하지만, 연장 6개월분도 같은 방식으로 계산하면 됩니다.</p>
+              <div class="a">
+                <p>13개월째부터도 <strong>7개월 이후와 같은 기준</strong>(통상임금 80%, 월 160만원 상한, 70만원 하한)이 이어집니다.</p>
+                <p>이 계산기는 12개월까지만 표시하지만, 연장 6개월분도 같은 방식으로 계산하면 됩니다.</p>
+              </div>
             </details>
           </div>
         </div>
@@ -424,7 +457,10 @@
 
       <div class="disclaimer" style="border-top:1px solid var(--line); margin-top:8px">
         <span class="disclaimer-mark">모의 계산</span>
-        <p>이 계산기는 2026년 고용보험법 시행령과 입력한 통상임금으로 산출한 참고값입니다. 실제 지급액은 고용센터의 통상임금·피보험기간 심사와 휴직 일수에 따라 달라질 수 있습니다.</p>
+        <div class="disclaimer-body">
+          <p>이 계산기는 2026년 고용보험법 시행령과 입력한 통상임금으로 산출한 참고값입니다.</p>
+          <p>실제 지급액은 고용센터의 통상임금·피보험기간 심사와 휴직 일수에 따라 달라질 수 있습니다.</p>
+        </div>
       </div>
     </section>
   </div>
@@ -480,7 +516,7 @@
 </footer>
 
 <script src="data/constants-2026.js"></script>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261225-4"></script>
 <script src="assets/calc-kit.js"></script>
 <script src="assets/parental-leave.js"></script>
 </body>
