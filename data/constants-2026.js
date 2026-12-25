@@ -504,8 +504,8 @@ window.LIFECALC = {
     },
 
     sources: {
-      nhufNewborn: 'http://nhuf.molit.go.kr/FP/FP05/FP0501/FP0501.jsp',
-      nhufDidimdol: 'http://nhuf.molit.go.kr/FP/FP05/FP0503/FP0503010101.jsp',
+      nhufNewborn: 'https://nhuf.molit.go.kr/FP/FP05/FP0501/FP0501.jsp',
+      nhufDidimdol: 'https://nhuf.molit.go.kr/FP/FP05/FP0503/FP0503010101.jsp',
       nhuf: 'https://nhuf.molit.go.kr/',
       enhuf: 'https://enhuf.molit.go.kr/',
       hf: 'https://www.hf.go.kr/ko/sub01/sub01_01_01.do',
