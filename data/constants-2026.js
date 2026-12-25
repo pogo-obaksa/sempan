@@ -476,6 +476,11 @@ window.LIFECALC = {
         { upTo: 85000000,  rates: [3.60, 3.70, 3.80, 3.85] }
       ],
       oneIncomeAdd: 0.30,           // 신혼 1인 소득 특례 가산 (%p)
+      /* 금리방식 가산(%p) — 2026.10.19 고시 · KB국민은행/하나은행 공시(2026.11.26 기준)
+       * 변동금리(표 기본금리) 0 · 5년 단위 변동 +0.1 · 10년 고정 후 변동 +0.2 · 만기까지 고정 +0.3
+       * 대출기간 10년에 '10년 고정 후 변동'을 고르면 만기까지 고정으로 보아 +0.3%p.
+       * 체증식 분할상환 선택 시 고정금리만 가능하므로 만기까지 고정(+0.3%p)을 적용. */
+      rateTypeAdd: { variable: 0, five: 0.1, ten: 0.2, fixed: 0.3 },
       prefFirst: 0.2,               // 생애최초 우대 (최대 5년, 중복 불가)
       prefNewlywed: 0.2             // 신혼 우대 (최대 5년, 중복 불가)
     },
@@ -529,7 +534,10 @@ window.LIFECALC = {
       kbNewborn: 'https://obank.kbstar.com/quics?cc=b032425%3Ab033525&isNew=Y&page=C020709&prcode=LN40001049',
       kbDidimdol: 'https://obank1.kbstar.com/quics?page=C109465',
       kfb: 'https://www.kfb.or.kr/',
-      fsc: 'https://www.fsc.go.kr/'
+      fsc: 'https://www.fsc.go.kr/',
+      ecos: 'https://ecos.bok.or.kr/',
+      finlife: 'https://finlife.fss.or.kr/',
+      law: 'https://www.law.go.kr/'
     }
   },
 

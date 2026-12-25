@@ -443,6 +443,9 @@
       dsrStressPct: meta.dsrStressPct != null ? meta.dsrStressPct : null,
       limitText: meta.limitText || '',
       rateFormula: meta.rateFormula || '',
+      rateType: meta.rateType || null,
+      rateTypeAdd: meta.rateTypeAdd != null ? meta.rateTypeAdd : null,
+      rateTypeForced: !!meta.rateTypeForced,
       recommended: false,
       lowestRate: false
     };
@@ -484,7 +487,7 @@
 
     var yearsIdx = N.maturities.indexOf(years);
     var rate = lookupRate(N.rateTable, ctx.income, yearsIdx);
-    if (ctx.region === 'local') rate -= K.localCut;
+    if (ctx.localCut) rate -= K.localCut;
     rate = Math.max(N.floor, r2(rate));          /* 특례금리 A (지방 인하 반영) */
 
     /* 우대금리(B): 중복 가능, 최대 0.5%p, 최저 연 1.2% */
@@ -524,7 +527,7 @@
     }
 
     notes.push('특례금리(A) 5년 적용 후 6년차부터 대출접수일 기준 전환금리(' + switchLabel + ') — 추가 출산 1명당 5년 연장(최장 20년, 2026.10.19~)');
-    notes.push('우대금리(B) 중복 가능 · 최대 ' + N.prefCap.toFixed(1) + '%p · 최종 하한 연 1.2% · 지방 소재 주택 기본금리 0.2%p 인하 반영');
+    notes.push('우대금리(B) 중복 가능 · 최대 ' + N.prefCap.toFixed(1) + '%p · 최종 하한 연 1.2%' + (ctx.localCut ? ' · 지방 소재 주택 기본금리 0.20%p 인하 반영' : ''));
     notes.push('최종 적용 금리방식(고정/변동 주기)은 대출 실행 약정서에서 확인');
 
     var limitText = '상품 한도 ' + korean(N.loanCap) + ' · LTV ' + Math.round(ltv * 100) + '% × 집값 ' + korean(ctx.price)
@@ -549,7 +552,7 @@
       ltvLimit: ltvLimit, dtiLimit: dtiLimit, priceCap: N.priceLimit, maxLoan: maxLoan,
       repayMethod: repay.method, repayFallback: repay.fallback, repayBadge: repay.badge, repayReason: repay.reason,
       limitText: limitText,
-      rateFormula: '소득구간·만기 특례금리 ' + rate.toFixed(2) + '%' + (ctx.region === 'local' ? ' (지방 −0.2%p)' : '')
+      rateFormula: '소득구간·만기 특례금리 ' + rate.toFixed(2) + '%' + (ctx.localCut ? ' (지방 −0.20%p)' : '')
     });
   }
 
@@ -624,16 +627,31 @@
     if (ctx.price <= 0) warnings.push('주택가격을 입력하세요');
 
     /* 금리 */
-    var rate;
+    /* 체증식 분할상환은 고정금리만 선택 가능(공식) → 만기까지 고정(+0.30%p) 자동 적용 */
+    var repay = repayDecision(ctx, 'first');
+    var grFixed = repay.method === 'gr';
+    var rateType = grFixed ? 'fixed' : ctx.rateType;
+    var rateTypeAdd = 0;
+    if (rateType === 'five') rateTypeAdd = D.rateTypeAdd.five;
+    else if (rateType === 'ten') rateTypeAdd = (years === 10) ? D.rateTypeAdd.fixed : D.rateTypeAdd.ten;
+    else if (rateType === 'fixed') rateTypeAdd = D.rateTypeAdd.fixed;
+    var rateTypeLabel = rateType === 'five' ? '5년 단위 변동 +0.10%p'
+      : (rateType === 'ten' ? (years === 10 ? '10년 만기 · 10년 고정 후 변동 → 만기까지 고정 +0.30%p' : '10년 고정 후 변동 +0.20%p')
+        : (rateType === 'fixed' ? '만기까지 고정 +0.30%p' : '변동금리(가산 없음)'));
+
+    var lookupBase;
     if (oneIncome) {
       /* 신혼 1인 소득 특례: 만기별 최고 금리 + 0.3%p */
       var top = D.rateTableFirstNewlywed[D.rateTableFirstNewlywed.length - 1].rates;
-      rate = top[yearsIdx] + D.oneIncomeAdd;
+      lookupBase = top[yearsIdx] + D.oneIncomeAdd;
     } else {
-      rate = lookupRate(rateTable, ctx.income, yearsIdx);
+      lookupBase = lookupRate(rateTable, ctx.income, yearsIdx);
     }
-    if (ctx.region === 'local') rate -= K.localCut;
-    rate = Math.max(floor, r2(rate));
+    var formulaAdj = '';
+    var baseAfterCut = lookupBase;
+    if (ctx.localCut) { baseAfterCut -= K.localCut; formulaAdj += ' − 지방 0.20%p'; }
+    if (rateTypeAdd) formulaAdj += ' + 금리방식 ' + rateTypeAdd.toFixed(2) + '%p';
+    var rate = Math.max(floor, r2(baseAfterCut + rateTypeAdd));
 
     var prefApplied = Math.min(pref, rate - floor);
     var prefBestRate = r2(Math.max(floor, rate - prefApplied));
@@ -643,7 +661,6 @@
     var prefInfo = applyPreference(rate, ctx.pref.didimdol + ctx.pref.direct, ctx.pref.didimdolCap, prefFloor);
     var effRate = prefInfo.applied > 0 ? prefInfo.rate : rate;
 
-    var repay = repayDecision(ctx, 'first');
     if (repay.fallback) warnings.push(repay.reason);
     if (repay.method === 'gr') notes.push('체증식 분할상환: ' + repay.reason + ' · 초회차 납입액이 가장 적고 매월 일정액씩 늘어납니다');
 
@@ -658,15 +675,16 @@
     if (mode === 'firstNewlywed') notes.push('생애최초신혼 디딤돌은 일반 생애최초 디딤돌보다 기본금리가 0.30%p 낮습니다');
     if (mode === 'general' && !ctx.isNewlywed && !ctx.isSingle) notes.push('2자녀 이상 가구는 소득 7,000만·집값 6억·한도 3.2억으로 완화됩니다');
     notes.push(mode === 'general' ? '거치 1년 또는 비거치 · 우대금리는 수탁은행 서류 심사로 확정' : '거치 1년 또는 비거치 · 우대금리는 최대 5년 적용, 수탁은행 심사로 확정');
-    notes.push('우대금리 상한 0.5%p(다자녀가구 0.7%p) · 하한 연 ' + prefFloor.toFixed(1) + '% · 지방 소재 0.2%p 인하는 기본금리에 반영');
-    notes.push('체증식은 접수일 현재 만 40세 미만 근로소득자 + 고정금리 선택 시 가능 · 실행 후 상환방식 변경 불가');
+    notes.push('우대금리 상한 0.5%p(다자녀가구 0.7%p) · 하한 연 ' + prefFloor.toFixed(1) + '%' + (ctx.localCut ? ' · 지방 소재 0.20%p 인하는 기본금리에 반영' : ''));
+    notes.push('체증식은 접수일 현재 만 40세 미만 근로소득자만 가능(고정금리 자동 적용) · 실행 후 상환방식 변경 불가 · 금리방식 ' + rateTypeLabel);
 
     var limitText = '상품 한도 ' + korean(cap) + ' · LTV ' + Math.round(ltv * 100) + '% × 집값 ' + korean(ctx.price)
       + ' = ' + korean(ltvLimit) + ' · DTI 60% 상환능력 ' + korean(floorMan(dtiLimit));
 
     var rateNote = '기본금리 연 ' + rate.toFixed(2) + '%'
+      + ' · 금리방식 ' + rateTypeLabel + (grFixed ? ' (체증식은 고정금리만)' : '')
       + (pref ? ' · ' + prefName + ' 반영 시 연 ' + prefBestRate.toFixed(2) + '%' : '')
-      + (ctx.region === 'local' ? ' · 지방 −0.2%p 반영' : '');
+      + (ctx.localCut ? ' · 지방 −0.20%p 반영' : '');
     if (prefInfo.applied > 0) {
       rateNote += ' · 우대 −' + prefInfo.applied.toFixed(2) + '%p 반영 시 연 ' + effRate.toFixed(2) + '%'
         + (prefInfo.floorHit ? ' (하한 연 ' + prefFloor.toFixed(1) + '%)' : '');
@@ -683,12 +701,13 @@
       rate: rate, effRate: effRate,
       stages: [{ rate: effRate, months: months }],
       rateNote: rateNote, prefBestRate: prefBestRate, prefInfo: prefInfo,
+      rateType: rateType, rateTypeAdd: rateTypeAdd, rateTypeForced: grFixed,
       years: years, termNote: termNote, ltv: ltv, capProduct: cap,
       ltvLimit: ltvLimit, dtiLimit: dtiLimit, priceCap: priceLimit, maxLoan: maxLoan,
       repayMethod: repay.method, repayFallback: repay.fallback, repayBadge: repay.badge, repayReason: repay.reason,
       limitText: limitText,
-      rateFormula: modeLabel + ' · ' + (oneIncome ? '만기별 최고금리 + 0.3%p' : '소득구간·만기 기본금리') + ' ' + rate.toFixed(2) + '%'
-        + (ctx.region === 'local' ? ' (지방 −0.2%p)' : '')
+      rateFormula: modeLabel + ' · ' + (oneIncome ? '만기별 최고금리 + 0.30%p' : '소득구간·만기 기본금리') + ' ' + r2(lookupBase).toFixed(2) + '%'
+        + formulaAdj + (formulaAdj ? ' = ' + rate.toFixed(2) + '%' : '')
     });
   }
 
@@ -902,6 +921,11 @@
     var isSingle = house === 'single';
     var prefRaw = raw.pref || {};
     var repay = raw.repay === 'pr' ? 'pr' : (raw.repay === 'gr' ? 'gr' : 'ep');
+    var region = raw.region === 'local' ? 'local' : 'metro';
+    /* 지방 소재(서울·인천·경기 외) 기본금리 0.20%p 인하 — region 이 local 일 때만, 체크박스로 끌 수 있음(기본 적용) */
+    var localCut = region === 'local' && (raw.localCut == null ? true : !!raw.localCut);
+    /* 금리방식 가산 — 내집마련 디딤돌에만 적용(신생아 특례·보금자리론·시중은행은 미적용) */
+    var rateType = ['variable', 'five', 'ten', 'fixed'].indexOf(raw.rateType) !== -1 ? raw.rateType : 'variable';
     return {
       house: house,
       isSingle: isSingle,
@@ -911,13 +935,15 @@
       spouseIncome: isSingle ? 0 : nonNeg(raw.spouseIncome),
       firstHome: !!raw.firstHome,
       price: nonNeg(raw.price),
-      region: raw.region === 'local' ? 'local' : 'metro',
-      regulated: raw.region === 'local' ? false : !!raw.regulated,
+      region: region,
+      localCut: localCut,
+      regulated: region === 'local' ? false : !!raw.regulated,
       area: nonNeg(raw.area),
       loan: nonNeg(raw.loan),
       years: [10, 15, 20, 30, 40, 50].indexOf(Number(raw.years)) !== -1 ? Number(raw.years) : 30,
       repay: repay,
       under40: !!raw.under40,
+      rateType: rateType,
       pref: {
         didimdol: nonNeg(prefRaw.didimdol),
         newborn: nonNeg(prefRaw.newborn),

@@ -2636,3 +2636,132 @@ table.data.example tbody tr.is-note td { color: var(--ghost); }
   .hl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hl-card { box-shadow: none; }
 }
+
+/* ---------- 금리방식·지방 인하·실전 한도 카드·우대 상한 (2026.12.25 2차 추가) ---------- */
+
+.hl-limit-guide { margin-top: 30px; }
+.hl-limit-guide .section-head { padding-top: 0; }
+.hl-limit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.hl-limit-card {
+  min-width: 0;
+  padding: 15px 15px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-1);
+}
+.hl-limit-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--brand);
+}
+.hl-limit-card h3 {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.hl-limit-card ul {
+  margin: 8px 0 0;
+  padding: 0 0 0 14px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.hl-limit-card li { margin: 3px 0; }
+.hl-limit-card li b { color: var(--ink-2); font-weight: 700; }
+.hl-limit-eq {
+  margin: 8px 0 0;
+  padding: 7px 9px;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--brand-deep);
+  background: var(--brand-tint);
+  border: 1px solid var(--brand-line);
+  border-radius: var(--r-sm);
+  word-break: keep-all;
+}
+.hl-limit-formula {
+  margin-top: 12px;
+  padding: 12px 14px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.6;
+  color: var(--ink-2);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.hl-limit-formula .cap {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  color: var(--brand-deep);
+}
+.hl-limit-callout {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--warn-tint);
+  border: 1px solid var(--warn-line);
+  border-radius: var(--r);
+}
+.hl-limit-callout strong { display: block; font-size: 12px; font-weight: 750; color: #7C4A0A; }
+.hl-limit-callout p {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: #7C4A0A;
+  word-break: keep-all;
+}
+.hl-pref-caps {
+  margin: 10px 0 12px;
+  padding: 10px 12px;
+  background: var(--brand-tint);
+  border: 1px solid var(--brand-line);
+  border-radius: var(--r-sm);
+}
+.hl-pref-caps p { margin: 0 0 4px; font-size: 12px; color: var(--brand-deep); }
+.hl-pref-caps ul {
+  margin: 0;
+  padding: 0 0 0 14px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  word-break: keep-all;
+}
+.hl-pref-caps li { margin: 2px 0; }
+
+@media (max-width: 1080px) {
+  .hl-limit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .hl-limit-guide { margin-top: 24px; }
+  .hl-limit-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .hl-limit-card { padding: 14px; }
+}
+@media print {
+  .hl-limit-guide { break-inside: avoid; }
+  .hl-limit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hl-limit-card { box-shadow: none; }
+}

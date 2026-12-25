@@ -19,6 +19,8 @@
     birth: '2년 내 출산'
   };
   var REPAY_LABEL = { ep: '원리금균등', pr: '원금균등', gr: '체증식 분할상환' };
+  var RATE_TYPE_LABEL = { variable: '변동금리', five: '5년 단위 변동', ten: '10년 고정 후 변동', fixed: '만기까지 고정' };
+  var rateTypeHelpDefault = '';
 
   function wonOf(id) {
     /* 입력 단위: 만원 → 원 */
@@ -87,6 +89,9 @@
 
   function readInput() {
     var house = $('hl-house').value;
+    var region = $('hl-region').value;
+    var rateSel = $('hl-ratetype');
+    var localCutEl = $('hl-local-cut');
     return {
       house: house,
       birthNewlywed: $('hl-birth-newlywed').checked,
@@ -94,13 +99,15 @@
       spouseIncome: house === 'single' ? 0 : wonOf('hl-spouse'),
       firstHome: $('hl-first').value === 'yes',
       price: wonOf('hl-price'),
-      region: $('hl-region').value,
+      region: region,
+      localCut: localCutEl ? localCutEl.checked : region === 'local',
       regulated: $('hl-regulated').checked,
       area: numOf('hl-area'),
       loan: wonOf('hl-loan'),
       years: parseInt($('hl-years').value, 10) || 30,
       repay: $('hl-repay').value,
       under40: $('hl-under40').checked,
+      rateType: rateSel ? rateSel.value : 'variable',
       pref: readPref(),
       assetOver: $('hl-asset-over').checked,
       bankRate: numOf('hl-bank-rate') || H.bank.defaultRate
@@ -263,6 +270,23 @@
     if (regField) regField.hidden = ctx.region !== 'metro';
     $('hl-regulated').disabled = ctx.region !== 'metro';
 
+    /* 지방 소재 인하 체크박스: 비수도권일 때만 표시 */
+    var localCutField = $('hl-local-cut-field');
+    if (localCutField) localCutField.hidden = ctx.region !== 'local';
+
+    /* 금리방식: 체증식(정책대출) 선택 시 만기까지 고정(고정금리) 자동 */
+    var rateSel = $('hl-ratetype');
+    if (rateSel) {
+      var forceFixed = ctx.repay === 'gr' && ctx.under40;
+      rateSel.disabled = forceFixed;
+      var rateHelp = $('hl-ratetype-help');
+      if (rateHelp) {
+        rateHelp.innerHTML = forceFixed
+          ? '<strong>체증식 분할상환은 고정금리만 선택할 수 있어 만기까지 고정(+0.30%p)</strong>이 내집마련 디딤돌에 자동 적용됩니다. 신생아 특례 디딤돌은 특례기간 고정금리, 아낌e-보금자리론은 만기까지 고정금리입니다.'
+          : rateTypeHelpDefault;
+      }
+    }
+
     $('hl-income-out').textContent = '부부합산 연소득 ' + S.korean(ctx.income) + (ctx.isDual ? ' (맞벌이)' : ' (외벌이)');
     var prefOut = $('hl-pref-out');
     if (prefOut) prefOut.textContent = prefSummary(res);
@@ -276,7 +300,7 @@
     rows += K.row('가구 형태', HOUSE_LABEL[ctx.house] + (ctx.house === 'birth' && ctx.isNewlywed ? ' · 신혼(7년 이내)' : ''), { unit: false });
     rows += K.row('부부합산 연소득', S.korean(ctx.income) + (ctx.isDual ? ' · 맞벌이' : ' · 외벌이'), { unit: false });
     rows += K.row('생애최초 주택구입', ctx.firstHome ? '예' : '아니오', { unit: false, sub: true });
-    rows += K.row('주택가격 · 지역', S.korean(ctx.price) + ' · ' + (ctx.region === 'metro' ? '수도권' : '비수도권'), { unit: false });
+    rows += K.row('주택가격 · 지역', S.korean(ctx.price) + ' · ' + (ctx.region === 'metro' ? '수도권' : '비수도권') + (ctx.localCut ? ' (지방 −0.20%p 적용)' : ''), { unit: false });
     rows += K.row('전용면적', HL.comma(ctx.area) + '㎡', { unit: false, sub: true });
     rows += K.row('희망 대출 · 만기 · 상환', S.korean(ctx.loan) + ' · ' + ctx.years + '년 · ' + (ctx.repay === 'gr' && rec && rec.repayFallback ? '체증식(미지원→원리금균등)' : REPAY_LABEL[ctx.repay]), { unit: false, sub: true });
     rows += '<div class="dashed" style="margin:6px 0"></div>';
@@ -284,6 +308,9 @@
     if (rec) {
       rows += K.row('추천 상품', '<strong>' + rec.name + '</strong>' + (rec.short !== rec.name ? ' <small>(' + rec.short + ')</small>' : ''), { unit: false });
       rows += K.row(rec.key === 'newborn' ? '기본 특례금리 (1~5년)' : '기본금리', rec.rateText, { unit: false });
+      if (rec.rateType) {
+        rows += K.row('금리방식', RATE_TYPE_LABEL[rec.rateType] + ' +' + Number(rec.rateTypeAdd || 0).toFixed(2) + '%p' + (rec.rateTypeForced ? ' (체증식 → 고정 자동)' : ''), { unit: false, sub: true });
+      }
       if (rec.prefInfo && rec.prefInfo.applied > 0) {
         rows += K.row('우대금리', '−' + pct(rec.prefInfo.applied) + '%p' + (rec.prefInfo.floorHit ? ' (하한 적용)' : '') + ' → 적용금리 ' + rec.effRateText, { unit: false });
       }
@@ -434,11 +461,12 @@
       var copyLines = [
         '[내 집 마련 대출 비교 · ' + H.asOfLabel + ' 기준]',
         HOUSE_LABEL[ctx.house] + (ctx.isNewlywed ? '·신혼' : '') + ' · 부부합산 소득 ' + S.won(ctx.income),
-        '주택가격 ' + S.won(ctx.price) + ' · 전용 ' + HL.comma(ctx.area) + '㎡ · ' + (ctx.region === 'metro' ? '수도권' : '비수도권'),
+        '주택가격 ' + S.won(ctx.price) + ' · 전용 ' + HL.comma(ctx.area) + '㎡ · ' + (ctx.region === 'metro' ? '수도권' : '비수도권') + (ctx.localCut ? ' (지방 −0.20%p 적용)' : ''),
         '희망 대출 ' + S.won(ctx.loan) + ' · ' + ctx.years + '년 · ' + (ctx.repay === 'gr' && rec.repayFallback ? '체증식(미지원→원리금균등)' : REPAY_LABEL[ctx.repay]),
         '추천: ' + rec.name + (rec.short !== rec.name ? ' (' + rec.short + ')' : '') + ' · 연 ' + rec.effRate.toFixed(2) + '%'
           + (rec.prefInfo && rec.prefInfo.applied > 0 ? ' (우대 ' + pct(rec.prefInfo.applied) + '%p 반영)' : '')
-          + (rec.switchInfo ? ' → 6년차 연 ' + rec.switchInfo.effRate.toFixed(2) + '% (' + rec.switchInfo.label + ')' : ''),
+          + (rec.switchInfo ? ' → 6년차 연 ' + rec.switchInfo.effRate.toFixed(2) + '% (' + rec.switchInfo.label + ')' : '')
+          + (rec.rateType ? ' · 금리방식 ' + RATE_TYPE_LABEL[rec.rateType] + ' +' + Number(rec.rateTypeAdd || 0).toFixed(2) + '%p' + (rec.rateTypeForced ? '(체증식→고정 자동)' : '') : ''),
         '예상 한도 ' + S.won(rec.maxLoan) + ' · 적용 ' + S.won(rec.applied) + (rec.shortfall > 0 ? ' (부족 ' + S.won(rec.shortfall) + ')' : '')
       ];
       if (rec.repayMethod === 'gr') {
@@ -469,9 +497,21 @@
 
   K.bindMoney(['hl-self', 'hl-spouse', 'hl-price', 'hl-loan'], render);
 
-  ['hl-house', 'hl-first', 'hl-region', 'hl-years', 'hl-repay'].forEach(function (id) {
+  ['hl-house', 'hl-first', 'hl-years', 'hl-repay'].forEach(function (id) {
     $(id).addEventListener('change', render);
   });
+  var regionEl = $('hl-region');
+  var localCutEl = $('hl-local-cut');
+  if (regionEl) {
+    regionEl.addEventListener('change', function () {
+      if (localCutEl) localCutEl.checked = this.value === 'local';
+      render();
+    });
+  }
+  if (localCutEl) localCutEl.addEventListener('change', render);
+  var rateTypeEl = $('hl-ratetype');
+  if (rateTypeEl) rateTypeEl.addEventListener('change', render);
+  if ($('hl-ratetype-help')) rateTypeHelpDefault = $('hl-ratetype-help').innerHTML;
   ['hl-birth-newlywed', 'hl-regulated', 'hl-asset-over', 'hl-under40'].forEach(function (id) {
     $(id).addEventListener('change', render);
   });
