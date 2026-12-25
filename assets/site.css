@@ -1563,6 +1563,8 @@ input,
 .mbar { display: none; }
 
 @media (max-width: 760px) {
+  /* 하단 고정 바 — 안드로이드 인앱 브라우저처럼 env(safe-area-inset-bottom)=0이어도
+     최소 20px 하단 여유를 두고, 상단 구분선·그림자·불투명 배경으로 본문과 분리한다. */
   .mbar {
     display: block;
     position: fixed;
@@ -1570,20 +1572,21 @@ input,
     right: 0;
     bottom: 0;
     z-index: 55;
-    background: rgba(255, 255, 255, 0.94);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    border-top: 1px solid var(--line);
-    box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
-    padding-bottom: env(safe-area-inset-bottom, 0);
+    background: var(--card);
+    border-top: 1px solid var(--line-strong);
+    box-shadow: 0 -6px 18px rgba(15, 23, 42, 0.08);
+    padding-top: 12px;
+    padding-bottom: 20px; /* max() 미지원 브라우저 폴백 */
+    padding-bottom: max(20px, calc(12px + env(safe-area-inset-bottom, 0px)));
   }
 
-  .mbar-in {
+  /* 세로 여백은 .mbar가 가진다. (뒤쪽 .wrap { padding: 0 18px } 규칙을 이기도록 선택자 강화) */
+  .mbar .mbar-in {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding-top: 10px;
-    padding-bottom: 10px;
+    padding-top: 0;
+    padding-bottom: 0;
   }
 
   .mbar-k { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
@@ -1623,7 +1626,8 @@ input,
     box-shadow: var(--sh-brand);
   }
 
-  body.has-mbar { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+  /* 실제 바 높이(약 79px: 테두리 1 + 12 + 내용 46 + 하단 20) + 24px 이상 = 112px (여유 32.6px). */
+  body.has-mbar { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
   .compare3 { grid-template-columns: minmax(0, 1fr); }
   .checklist li { grid-template-columns: 48px minmax(0, 1fr); }
   .checklist .mark { grid-column: 2; justify-self: start; margin-top: -2px; }
@@ -3027,7 +3031,7 @@ table.data.example tbody tr.is-note td { color: var(--ghost); }
 /* ---------- 7) 하단 고정 바·스크롤 ---------- */
 
 @media (max-width: 760px) {
-  body.has-mbar { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+  body.has-mbar { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
   .site-footer { padding-bottom: env(safe-area-inset-bottom, 0px); }
   .chip-group { grid-template-columns: repeat(auto-fit, minmax(min(100%, 86px), 1fr)); }
   .chip-opt { padding: 8px 8px; }
