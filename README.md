@@ -1,22 +1,23 @@
-# 셈판 — 세무·주거 계산노트 (15종 · 운영 중)
+# 셈판 — 세무·주거 계산노트 (16종 · 운영 중)
 
-한국 부동산·연말정산·출산육아·근로금융 틈새 계산기 사이트입니다. 계산기 **15종**, 정책 페이지 3종, SEO 파일, **원클릭 예시 프리셋·연관 계산기 추천·입력값 자동 이어받기**까지 갖춘 정적 사이트입니다.
+한국 부동산·연말정산·출산육아·근로금융 틈새 계산기 사이트입니다. 계산기 **16종**, 정책 페이지 3종, SEO 파일, **원클릭 예시 프리셋·연관 계산기 추천·입력값 자동 이어받기**까지 갖춘 정적 사이트입니다.
 
 - **운영 주소**: https://pogo-obaksa.github.io/sempan/
 - **배포 저장소**: `pogo-obaksa/sempan` (GitHub Pages, `main` 브랜치 `/`)
-- 기준일: **2026.11.26** · 2026년 귀속·2026년 고시 기준
+- 기준일: **2026.11.26** · 2026년 귀속·2026년 고시 기준 (내 집 마련 대출 비교는 2026.12.25 기준)
 
 ## 구성
 
 ```
 web/life-calc/
-├─ index.html                  홈 — 15종 디렉터리, 4개 카테고리 필터, 기준 요약
-├─ [부동산·임대차 5종]
+├─ index.html                  홈 — 16종 디렉터리, 4개 카테고리 필터, 기준 요약
+├─ [부동산·임대차 6종]
 │  ├─ jeonwolse.html           01 전월세 전환율 · 5% 갱신 상한
 │  ├─ jeonse-vs-wolse.html     03 전세 vs 반전세 손익 비교
 │  ├─ move-in-budget.html      04 이사 · 입주 필요 현금
 │  ├─ subscription-score.html  05 청약 가점 · 특별공급 자가진단
-│  └─ newborn-loan.html        11 신생아 특례대출 자격 · 금리
+│  ├─ newborn-loan.html        11 신생아 특례대출 자격 · 금리
+│  └─ home-loan-compare.html   16 내 집 마련 대출 통합 비교 (신생아 특례·생애최초 디딤돌·보금자리론·주담대, 2026.12.25 기준)
 ├─ [연말정산·세금 4종]
 │  ├─ card-ratio.html          02 신용카드 · 체크카드 황금비율
 │  ├─ dependent-deduction.html 06 맞벌이 부양가족 몰아주기
@@ -31,13 +32,13 @@ web/life-calc/
 │  ├─ severance-tax.html       14 퇴직금 · 퇴직소득세 실수령
 │  └─ loan-repayment.html      15 대출 상환방식(원리금균등·원금균등·만기일시) 총이자
 ├─ privacy.html · terms.html · disclaimer.html   정책 3종 (문의 redfilm24@gmail.com)
-├─ sitemap.xml                 계산기 15 + 정책 3 + 홈 = 19 URL
+├─ sitemap.xml                 계산기 16 + 정책 3 + 홈 = 20 URL
 ├─ robots.txt                  /sempan/ 허용 · preview·tools 차단 · 사이트맵 위치
 ├─ data/constants-2026.js      기준금리·세율·요율·최저임금·상한 (전 페이지 공유)
 ├─ assets/site.css             디자인 시스템 — 쿨 라이트 캔버스(#F6F8FB)·순백 카드(radius 18~24px)·코발트 포인트(#2563EB)·영수증형 결과 카드·필 컨트롤·모바일 바·정책 문서
 ├─ assets/site.js              숫자 포맷, 홈 필터(해시 연동), 모바일 바, 예시 프리셋, 복사, 입력값 이어받기
 ├─ assets/calc-kit.js          새 계산기 공용 렌더링 (행·단계·판정·합계)
-├─ assets/<slug>.js            계산기별 로직 15종
+├─ assets/<slug>.js            계산기별 로직 16종
 ├─ tools/run-verify.sh         /sempan/ 서브경로로 로컬 서버 기동 → 검증 → 종료
 ├─ tools/verify.py             Playwright 전수 검증·스크린샷 (400여 개 체크)
 ├─ tools/examples.py           실전 예시표 생성(gen)·검산(check) — 표 숫자를 페이지 JS로 다시 계산해 대조

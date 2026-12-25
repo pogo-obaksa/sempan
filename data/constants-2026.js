@@ -393,6 +393,130 @@ window.LIFECALC = {
     }
   },
 
+  /* 내 집 마련 대출 통합 비교 — 기준일 2026.12.25
+   * 출처: 주택도시기금(신생아 특례 디딤돌 2026.11.26 고시, 내집마련 디딤돌 2026.10.19 고시),
+   *       한국주택금융공사 아낌e-보금자리론 2026.12.02 공시,
+   *       5대 시중은행 주담대 금리 공시(2026.12.24 기준 보도 기준).
+   */
+  homeLoan: {
+    asOf: '2026-12-25',
+    asOfLabel: '2026.12.25',
+    assetLimit: 511000000,          // 2026년도 순자산 기준 (소득 4분위 평균)
+    localCut: 0.2,                  // 지방(서울·인천·경기 외) 소재 주택 기본금리 인하 (%p)
+
+    /* 신생아 특례 디딤돌대출 (구입자금) — 2026.11.26 고시, 특례금리(A) 5년 */
+    newborn: {
+      incomeSingle: 130000000,      // 외벌이 1억 3,000만
+      incomeDual: 200000000,        // 맞벌이 2억 (각 1.3억 이하)
+      incomeEach: 130000000,
+      priceLimit: 900000000,        // 주택가격 9억
+      loanCap: 400000000,           // 호당 최대 4억
+      areaLimit: 85,                // 전용 85㎡ (수도권 외 읍·면 100㎡)
+      areaLimitLocal: 100,
+      ltv: 0.70,
+      ltvFirstLocal: 0.80,          // 생애최초 80% (수도권·규제지역 70%)
+      dti: 0.60,
+      floor: 1.2,
+      maturities: [10, 15, 20, 30],
+      /* 부부합산 연소득 구간별 [10년, 15년, 20년, 30년] 특례금리(A) */
+      rateTable: [
+        { upTo: 20000000,  rates: [1.80, 1.90, 2.00, 2.05] },
+        { upTo: 40000000,  rates: [2.15, 2.25, 2.35, 2.40] },
+        { upTo: 60000000,  rates: [2.40, 2.50, 2.60, 2.65] },
+        { upTo: 85000000,  rates: [2.65, 2.75, 2.85, 2.90] },
+        { upTo: 100000000, rates: [2.90, 3.00, 3.10, 3.20] },
+        { upTo: 130000000, rates: [3.20, 3.30, 3.40, 3.50] },
+        { upTo: 150000000, rates: [3.50, 3.60, 3.70, 3.80] },
+        { upTo: 170000000, rates: [3.85, 3.95, 4.05, 4.15] },
+        { upTo: Infinity,   rates: [4.20, 4.30, 4.40, 4.50] }
+      ]
+    },
+
+    /* 내집마련 디딤돌대출 (일반·생애최초·생애최초신혼) — 2026.10.19 고시 */
+    didimdol: {
+      income: 60000000,             // 일반 6,000만
+      incomeFirst: 70000000,        // 생애최초·2자녀 이상 7,000만
+      incomeNewlywed: 85000000,     // 신혼 8,500만
+      incomeNewlywedOne: 60000000,  // 신혼 1인 소득 특례 6,000만 (2026.10.19~)
+      incomeMultiChild: 70000000,
+      priceLimit: 500000000,        // 일반·생애최초 5억
+      priceLimitNewlywed: 600000000,// 신혼·2자녀 이상 6억
+      priceLimitSingle: 300000000,  // 만 30세 이상 미혼 단독세대주 3억
+      areaLimit: 85,
+      areaLimitLocal: 100,
+      areaLimitSingle: 60,
+      areaLimitSingleLocal: 70,
+      cap: { general: 200000000, first: 240000000, newlywed: 320000000, single: 150000000, singleFirst: 200000000 },
+      ltv: 0.70, ltvFirst: 0.80, dti: 0.60,
+      floor: 1.5, floorFirstNewlywed: 1.2,
+      maturities: [10, 15, 20, 30],
+      /* 일반 디딤돌 [10년, 15년, 20년, 30년] */
+      rateTable: [
+        { upTo: 20000000,  rates: [2.85, 2.95, 3.05, 3.10] },
+        { upTo: 40000000,  rates: [3.20, 3.30, 3.40, 3.45] },
+        { upTo: 70000000,  rates: [3.55, 3.65, 3.75, 3.80] },
+        { upTo: 85000000,  rates: [3.90, 4.00, 4.10, 4.15] }
+      ],
+      /* 생애최초신혼 디딤돌 [10년, 15년, 20년, 30년] — 일반표보다 0.30%p 낮음 */
+      rateTableFirstNewlywed: [
+        { upTo: 20000000,  rates: [2.55, 2.65, 2.75, 2.80] },
+        { upTo: 40000000,  rates: [2.90, 3.00, 3.10, 3.15] },
+        { upTo: 70000000,  rates: [3.25, 3.35, 3.45, 3.50] },
+        { upTo: 85000000,  rates: [3.60, 3.70, 3.80, 3.85] }
+      ],
+      oneIncomeAdd: 0.30,           // 신혼 1인 소득 특례 가산 (%p)
+      prefFirst: 0.2,               // 생애최초 우대 (최대 5년, 중복 불가)
+      prefNewlywed: 0.2             // 신혼 우대 (최대 5년, 중복 불가)
+    },
+
+    /* 아낌e-보금자리론 — 2026.12.02 공시 (우대 전) */
+    bogeumjari: {
+      income: 70000000,
+      incomeNewlywed: 85000000,
+      incomeOneChild: 90000000,
+      incomeMultiChild: 100000000,
+      incomeOnePerson: 70000000,    // 신혼소득특례: 신청인 1인 7,000만 이하
+      priceLimit: 600000000,
+      cap: { general: 360000000, multiChild: 400000000, first: 420000000 },
+      ltv: 0.70, ltvEtc: 0.65, ltvFirst: 0.80, dti: 0.60,
+      regulatedAdd: 0.2,            // 규제지역 가산 %p
+      maturities: [10, 15, 20, 30, 40, 50],
+      rates: { '10': 5.00, '15': 5.10, '20': 5.15, '30': 5.20, '40': 5.25, '50': 5.30 },
+      prefCap: 1.0,                 // 우대금리 합산 상한 %p
+      prefNewlywed: 0.3, prefNewborn: 0.2, prefLowYoung: 0.1, prefEcontract: 0.1,
+      prefMulti2: 0.5, prefMulti3: 0.7
+    },
+
+    /* 일반 시중은행 주담대 (참고) — 2026.12.24 5대 은행 공시 범위 */
+    bank: {
+      defaultRate: 5.00,
+      refNote: '2026.12.24 5대 은행 변동 4.37~6.75% · 고정 4.23~6.18% / 2026.10 신규취급 평균 4.98~5.12%',
+      ltvMetro: 0.70, ltvMetroFirst: 0.70, ltvRegulated: 0.40, ltvRegulatedFirst: 0.70,
+      ltvLocal: 0.70, ltvLocalFirst: 0.80,
+      dsr: 0.40,
+      stressMetro: 3.0, stressLocal: 0.75,
+      priceCaps: [
+        { upTo: 1500000000, cap: 600000000 },
+        { upTo: 2500000000, cap: 400000000 },
+        { upTo: Infinity,   cap: 200000000 }
+      ],
+      maturities: [10, 15, 20, 30, 40, 50]
+    },
+
+    sources: {
+      nhufNewborn: 'http://nhuf.molit.go.kr/FP/FP05/FP0501/FP0501.jsp',
+      nhufDidimdol: 'http://nhuf.molit.go.kr/FP/FP05/FP0503/FP0503010101.jsp',
+      nhuf: 'https://nhuf.molit.go.kr/',
+      enhuf: 'https://enhuf.molit.go.kr/',
+      hf: 'https://www.hf.go.kr/ko/sub01/sub01_01_01.do',
+      hfMain: 'https://www.hf.go.kr/',
+      kbNewborn: 'https://obank.kbstar.com/quics?cc=b032425%3Ab033525&isNew=Y&page=C020709&prcode=LN40001049',
+      kbDidimdol: 'https://obank1.kbstar.com/quics?page=C109465',
+      kfb: 'https://www.kfb.or.kr/',
+      fsc: 'https://www.fsc.go.kr/'
+    }
+  },
+
   /* 계산기 라인업 (홈 디렉터리 공용) */
   calculators: [
     { id: 'jeonwolse', no: '01', cat: 'realty', title: '전월세 전환율 · 5% 갱신 상한',
@@ -439,6 +563,9 @@ window.LIFECALC = {
       meta: '근로자퇴직급여보장법 §8 · 소득세법 §48', href: 'severance-tax.html', ready: true },
     { id: 'loan-repayment', no: '15', cat: 'work', title: '대출 상환방식 총이자 비교',
       desc: '원리금균등·원금균등·만기일시의 첫 달 납입액과 총이자, 절감액을 나란히 비교합니다.',
-      meta: '거치기간 반영 · 연차별 잔액', href: 'loan-repayment.html', ready: true }
+      meta: '거치기간 반영 · 연차별 잔액', href: 'loan-repayment.html', ready: true },
+    { id: 'home-loan-compare', no: '16', cat: 'realty', title: '내 집 마련 대출 통합 비교',
+      desc: '연봉·집값·대출금액을 한 번만 넣으면 신생아 특례·생애최초 디딤돌·아낌e-보금자리론·시중은행 주담대를 나란히 비교합니다.',
+      meta: '주택도시기금 · HF · 2026.12.25 기준', href: 'home-loan-compare.html', ready: true }
   ]
 };

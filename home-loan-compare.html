@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- GA4:S -->
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FY7JKTCH7W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  /* 로컬 파일(file://)·로컬 검증 서버에서는 통계에 섞이지 않도록 전송을 끕니다. */
+  if (location.protocol === 'file:' ||
+      /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+    window['ga-disable-G-FY7JKTCH7W'] = true;
+  }
+  gtag('js', new Date());
+  gtag('config', 'G-FY7JKTCH7W');
+</script>
+<!-- GA4:E -->
+<title>내 집 마련 대출 통합 비교 계산기 — 신생아 특례·생애최초 디딤돌·보금자리론·주담대 한눈에 (2026.12.25) | 셈판</title>
+<meta name="description" content="연봉·배우자 연봉·집값·희망 대출금액을 한 번만 넣으면 신생아 특례 디딤돌, 생애최초(신혼) 디딤돌, 아낌e-보금자리론, 일반 시중은행 주담대 4개 상품의 자격·금리·예상 한도·월 납입액·총 이자·DSR 참고치를 나란히 비교합니다. 2026.12.25 기준 주택도시기금·HF 공식 금리 반영.">
+<meta name="theme-color" content="#F6F8FB">
+<link rel="canonical" href="https://pogo-obaksa.github.io/sempan/home-loan-compare.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="셈판">
+<meta property="og:title" content="내 집 마련 대출 통합 비교 — 신생아 특례·생애최초 디딤돌·보금자리론·주담대">
+<meta property="og:description" content="연봉과 집값만 넣으면 4대 주담대의 자격·금리·한도·월 납입액·총 이자를 영수증처럼 비교합니다. 2026.12.25 기준 공식 금리 반영.">
+<meta property="og:url" content="https://pogo-obaksa.github.io/sempan/home-loan-compare.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css?v=20261225-1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "내 집 마련 대출 통합 비교 계산기",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "url": "https://pogo-obaksa.github.io/sempan/home-loan-compare.html",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "연봉·집값·희망 대출금액을 한 번만 입력하면 신생아 특례 디딤돌·생애최초 디딤돌·아낌e-보금자리론·일반 시중은행 주담대의 자격, 예상 금리, 한도, 월 납입액, 총 이자, DSR 참고치를 나란히 비교합니다. 기준일 2026.12.25."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "신생아 특례 디딤돌과 생애최초 디딤돌을 함께 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 주택구입자금 대출은 한 세대·같은 주택에 중복으로 받을 수 없습니다. 신생아 특례 디딤돌은 2년 내 출산 가구에 소득 1.3억(맞벌이 2억)·집값 9억·한도 4억까지, 생애최초신혼 디딤돌은 생애최초 신혼에 소득 8,500만·집값 6억·한도 3.2억·더 낮은 금리표를 적용합니다. 계산기에서 두 상품의 금리·한도·월 납입액을 나란히 본 뒤 유리한 하나를 고르세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "소득 기준은 본인 소득인가요, 부부합산인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기혼자는 원칙적으로 부부합산 연소득을 봅니다. 신생아 특례 디딤돌은 부부합산 1억 3,000만원 이하, 부부 모두 소득이 있으면 합산 2억원 이하(각 1인 1억 3,000만원 이하)입니다. 내집마련 디딤돌은 일반 6,000만원, 생애최초 7,000만원, 신혼 8,500만원 이하이며, 아낌e-보금자리론은 일반 7,000만원, 신혼 8,500만원, 미성년 자녀 1명 9,000만원, 다자녀 1억원 이하입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "집값이 6억원을 넘으면 어떤 대출을 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "내집마련 디딤돌(일반 5억·신혼 6억)과 아낌e-보금자리론(6억)은 6억원을 넘으면 대상 주택이 아닙니다. 신생아 특례 디딤돌은 9억원 이하까지 가능하고, 일반 시중은행 주담대는 수도권·규제지역 무주택 LTV 40%·주택가격별 한도(15억 이하 6억·25억 이하 4억·초과 2억)와 DSR 40%를 적용합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "생애최초 LTV 80%는 아무 지역이나 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 생애최초(디딤돌·보금자리론) LTV 80%는 비수도권·비규제 지역에서만 적용되고 수도권·규제지역은 70%입니다. 일반 시중은행 주담대는 규제지역 무주택 40%(생애최초 70%), 수도권 비규제 70%, 지방 생애최초 80%입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "화면에 나온 금리·한도가 실제 승인 조건과 같나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 이 계산기는 2026.12.25 기준 공식 공시 기본금리(우대 전)와 공개된 요건으로 산출한 참고값입니다. 실제 금리·한도는 수탁은행·한국주택금융공사의 서류 심사, 신용도, 기존 대출, 방공제·선순위 채권에 따라 달라집니다. 우대금리는 별도 안내로만 표시하며 실제 적용 여부는 심사로 정해집니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="6" fill="#2563EB"/><path d="M6 5.8h8M6 9.2h8M6 12.6h4.6" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">셈판</span>
+        <span class="brand-sub">세무·주거 계산노트</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a class="nav-link" href="index.html">계산기 전체</a>
+      <a class="nav-link is-current" href="index.html#f-realty">부동산·임대차</a>
+      <a class="nav-link" href="index.html#f-tax">연말정산·세금</a>
+      <a class="nav-link" href="index.html#f-care">출산·육아</a>
+      <a class="nav-link" href="index.html#f-work">근로·생활금융</a>
+      <span class="asof"><span class="dot"></span><span>2026.12.25</span> 기준</span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="위치">
+      <a href="index.html">계산기</a><span class="sep">/</span>
+      <a href="index.html#f-realty">부동산·임대차</a><span class="sep">/</span>
+      <span>내 집 마련 대출 통합 비교</span>
+    </nav>
+
+    <div class="page-head">
+      <h1>내 집 마련 대출 통합 비교</h1>
+      <p class="lede">내 연봉과 배우자 연봉, 집값, 희망 대출금액을 <strong>한 번만</strong> 입력하면 신생아 특례 디딤돌 · 생애최초 디딤돌 · 아낌e-보금자리론 · 일반 시중은행 주담대를 나란히 놓고 자격·금리·예상 한도·월 납입액·총 이자를 영수증처럼 비교합니다. 더 자세한 자격은 <a href="newborn-loan.html">신생아 특례대출 자격·금리</a>, 상환방식별 이자는 <a href="loan-repayment.html">대출 상환방식 총이자 비교</a>에서 이어서 확인하세요.</p>
+      <div class="badges">
+        <span class="badge is-law">주택도시기금·HF 공시</span>
+        <span class="badge">4대 상품 비교</span>
+        <span class="badge">2026.12.25 기준</span>
+        <span class="badge">만원 단위 입력</span>
+      </div>
+    </div>
+
+    <div class="studio">
+      <section class="panel" aria-labelledby="input-title">
+        <div class="panel-head">
+          <h2 id="input-title">계산 조건</h2>
+          <span class="hint">금액은 만원 단위</span>
+        </div>
+        <div class="panel-body">
+          <div class="presets" role="group" aria-label="예시로 바로 계산해 보기">
+            <span class="presets-label">예시</span>
+            <button class="chip" type="button" aria-pressed="false" data-preset='{"#hl-house": "birth", "#hl-birth-newlywed": true, "#hl-self": "5000", "#hl-spouse": "3000", "#hl-first": "yes", "#hl-price": "50000", "#hl-region": "metro", "#hl-regulated": false, "#hl-area": "84", "#hl-loan": "30000", "#hl-years": "30", "#hl-repay": "ep", "#hl-asset-over": false, "#hl-bank-rate": "5"}'>신생아 특례·생애최초</button>
+            <button class="chip" type="button" aria-pressed="false" data-preset='{"#hl-house": "newlywed", "#hl-birth-newlywed": false, "#hl-self": "9500", "#hl-spouse": "7500", "#hl-first": "yes", "#hl-price": "60000", "#hl-region": "metro", "#hl-regulated": false, "#hl-area": "84", "#hl-loan": "30000", "#hl-years": "30", "#hl-repay": "ep", "#hl-asset-over": false, "#hl-bank-rate": "5"}'>맞벌이 고소득</button>
+            <button class="chip" type="button" aria-pressed="false" data-preset='{"#hl-house": "single", "#hl-birth-newlywed": false, "#hl-self": "5000", "#hl-spouse": "0", "#hl-first": "yes", "#hl-price": "30000", "#hl-region": "metro", "#hl-regulated": false, "#hl-area": "60", "#hl-loan": "20000", "#hl-years": "30", "#hl-repay": "ep", "#hl-asset-over": false, "#hl-bank-rate": "5"}'>단독 미혼 3억</button>
+          </div>
+
+          <div class="field-group">
+            <p class="group-label"><span>가구·소득</span><span>연봉은 세전</span></p>
+
+            <div class="field">
+              <label for="hl-house">가구 형태</label>
+              <select id="hl-house">
+                <option value="birth" selected>2년 내 출산 (신생아 특례 대상)</option>
+                <option value="newlywed">신혼 (혼인 7년 이내)</option>
+                <option value="married">일반 기혼</option>
+                <option value="single">미혼 단독 (1인)</option>
+              </select>
+              <p class="help">‘2년 내 출산’은 신생아 특례 디딤돌 판정에 쓰입니다. 신혼 요건까지 함께 보려면 아래 ‘신혼에도 해당’을 체크하세요.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="hl-self">본인 연봉</label>
+                <div class="input-wrap">
+                  <input id="hl-self" type="text" inputmode="numeric" value="5,000" autocomplete="off">
+                  <span class="unit">만원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="hl-spouse">배우자 연봉</label>
+                <div class="input-wrap">
+                  <input id="hl-spouse" type="text" inputmode="numeric" value="3,000" autocomplete="off">
+                  <span class="unit">만원</span>
+                </div>
+              </div>
+            </div>
+            <p class="hl-income-out" id="hl-income-out">부부합산 연소득 8,000만원 (맞벌이)</p>
+
+            <div class="field" id="hl-birth-newlywed-field">
+              <label class="check-row" for="hl-birth-newlywed">
+                <input type="checkbox" id="hl-birth-newlywed" checked>
+                <span>혼인 7년 이내 신혼에도 해당<small>생애최초신혼 디딤돌·보금자리론 신혼 우대·신생아 특례를 함께 판정합니다.</small></span>
+              </label>
+            </div>
+
+            <div class="field">
+              <label for="hl-first">생애최초 주택구입</label>
+              <select id="hl-first">
+                <option value="yes" selected>예 — 본인·배우자 과거 주택 소유 이력 없음</option>
+                <option value="no">아니오 — 일반 무주택 (또는 유주택)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <p class="group-label"><span>주택·대출 조건</span><span>집값·면적·금액</span></p>
+
+            <div class="field">
+              <label for="hl-price">주택 가격</label>
+              <div class="input-wrap">
+                <input id="hl-price" type="text" inputmode="numeric" value="50,000" autocomplete="off">
+                <span class="unit">만원</span>
+              </div>
+              <p class="help">매매가·담보평가액 기준. 디딤돌(생애최초 5억·신혼 6억), 보금자리론 6억, 신생아 특례 9억.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="hl-region">지역</label>
+                <select id="hl-region">
+                  <option value="metro" selected>수도권 (서울·인천·경기)</option>
+                  <option value="local">비수도권 (지방 −0.2%p)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="hl-area">전용면적</label>
+                <div class="input-wrap">
+                  <input id="hl-area" type="text" inputmode="numeric" value="84" autocomplete="off">
+                  <span class="unit">㎡</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field" id="hl-regulated-field">
+              <label class="check-row" for="hl-regulated">
+                <input type="checkbox" id="hl-regulated">
+                <span>수도권 규제지역(서울 전역·경기 15곳)<small>시중은행 주담대 무주택 LTV 40%·주택가격별 한도, 보금자리론 +0.2%p가 적용됩니다.</small></span>
+              </label>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="hl-loan">희망 대출 금액</label>
+                <div class="input-wrap">
+                  <input id="hl-loan" type="text" inputmode="numeric" value="30,000" autocomplete="off">
+                  <span class="unit">만원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="hl-years">희망 만기</label>
+                <select id="hl-years">
+                  <option value="10">10년</option>
+                  <option value="15">15년</option>
+                  <option value="20">20년</option>
+                  <option value="30" selected>30년</option>
+                  <option value="40">40년</option>
+                  <option value="50">50년</option>
+                </select>
+              </div>
+            </div>
+            <p class="help">디딤돌·신생아 특례는 최대 30년까지 가능해 40·50년을 고르면 30년으로 자동 적용됩니다. 보금자리론 40·50년은 연령 요건이 있습니다.</p>
+
+            <div class="field">
+              <label for="hl-repay">상환방식</label>
+              <select id="hl-repay">
+                <option value="ep" selected>원리금균등 (매달 같은 금액)</option>
+                <option value="pr">원금균등 (원금 균등 · 납입액 매달 감소)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <p class="group-label"><span>선택 조건</span><span>필요할 때만</span></p>
+
+            <div class="field">
+              <label class="check-row" for="hl-asset-over">
+                <input type="checkbox" id="hl-asset-over">
+                <span>부부합산 순자산 5억 1,100만원 초과<small>디딤돌·신생아 특례 디딤돌은 순자산 5.11억원 이하가 요건입니다(보금자리론·주담대는 미적용).</small></span>
+              </label>
+            </div>
+
+            <div class="field">
+              <label for="hl-bank-rate">일반 주담대 비교 금리</label>
+              <div class="input-wrap">
+                <input id="hl-bank-rate" type="text" inputmode="decimal" value="5.0" autocomplete="off">
+                <span class="unit">%</span>
+              </div>
+              <p class="help">기본값 연 5.00%는 참고치입니다. 2026.12.24 5대 은행 변동 4.37~6.75%·고정 4.23~6.18%, 10월 신규취급 평균 4.98~5.12%. 내가 받은 조건이 있으면 직접 고쳐 보세요.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <article class="report" aria-labelledby="report-title">
+        <div class="report-head">
+          <div>
+            <p class="report-kicker">계산 영수증</p>
+            <h2 class="report-title" id="report-title">내 집 마련 대출 비교 명세</h2>
+          </div>
+          <div class="report-meta">
+            <span class="receipt-badge">추천 1순위</span>
+            <b>2026.12.25 기준</b>
+            주택도시기금 · HF<br>시중은행 참고
+          </div>
+        </div>
+        <div class="dashed"></div>
+
+        <div class="rows" id="report-rows"></div>
+
+        <div class="total">
+          <div class="total-cap"><span id="total-cap">추천 월 납입액</span><span id="total-tag">—</span></div>
+          <p class="total-amount" id="total-amount">0<span class="won">원</span></p>
+          <p class="total-sub" id="total-sub"></p>
+        </div>
+
+        <div class="verdict" id="verdict"><span class="mark">적합</span><span id="verdict-text"></span></div>
+        <div class="report-note">추천은 자격을 충족하고 희망 대출액을 채우는 상품 가운데 기본금리(우대 전)가 가장 낮은 상품을 고릅니다. 실제 승인 조건은 기관 심사로 정해집니다.</div>
+        <div class="report-actions">
+          <button class="btn btn-primary" type="button" data-copy="copy-src">결과 복사</button>
+          <button class="btn" type="button" id="btn-print">인쇄</button>
+        </div>
+        <pre id="copy-src" class="sr-only"></pre>
+      </article>
+    </div>
+
+    <section class="hl-compare" id="compare" aria-labelledby="compare-title">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="compare-title">4대 상품 나란히 비교</h2>
+          <p class="section-desc">입력값을 바꾸면 카드·표가 즉시 다시 계산됩니다. <strong>추천</strong> 상품과 <strong>가장 낮은 기본금리</strong> 상품을 강조합니다.</p>
+        </div>
+        <span class="section-count">추천 1건 강조</span>
+      </div>
+
+      <div class="hl-grid" id="hl-cards"></div>
+
+      <div class="hl-table-block">
+        <h3 class="hl-table-title">한 표로 보기</h3>
+        <div class="table-wrap">
+          <table class="data hl-table">
+            <caption>4대 주담대 비교 요약 (기본금리 기준 · 우대 전)</caption>
+            <thead>
+              <tr>
+                <th scope="col">상품</th>
+                <th scope="col">자격</th>
+                <th scope="col" class="num">기본금리</th>
+                <th scope="col" class="num">예상 한도</th>
+                <th scope="col" class="num">월 납입액</th>
+                <th scope="col" class="num">총 이자</th>
+                <th scope="col" class="num">총 상환액</th>
+                <th scope="col" class="num">DSR 참고</th>
+              </tr>
+            </thead>
+            <tbody id="hl-table-body"></tbody>
+          </table>
+        </div>
+        <p class="help">표는 좌우로 밀어서 볼 수 있습니다. 한도는 상품 한도·LTV·DTI(또는 DSR)·주택가격별 상한 중 가장 작은 값이며, 선순위채권·방공제·기존 대출은 반영하지 않은 추정치입니다.</p>
+      </div>
+    </section>
+
+    <section class="related" aria-labelledby="related-h">
+      <div class="related-head">
+        <h2 class="related-title" id="related-h">함께 많이 계산하는 도구</h2>
+        <a class="related-sub" href="index.html">전체 16종 →</a>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="newborn-loan.html">
+          <span class="related-k">부동산·임대차</span>
+          <span class="related-name">신생아 특례대출 자격 · 금리</span>
+          <span class="related-desc">2년 내 출산 가구의 디딤돌·버팀목 자격과 소득별 금리표를 자세히 확인합니다.</span>
+          <span class="related-go">계산하기 →</span>
+        </a>
+        <a class="related-card" href="loan-repayment.html">
+          <span class="related-k">근로·생활금융</span>
+          <span class="related-name">대출 상환방식 총이자 비교</span>
+          <span class="related-desc">원리금균등·원금균등·만기일시의 총이자와 연차별 잔액을 비교합니다.</span>
+          <span class="related-go">계산하기 →</span>
+        </a>
+        <a class="related-card" href="move-in-budget.html">
+          <span class="related-k">부동산·임대차</span>
+          <span class="related-name">이사 · 입주 필요 현금</span>
+          <span class="related-desc">대출을 받아도 계약일에 필요한 중개보수·인지세·자기자금을 계산합니다.</span>
+          <span class="related-go">계산하기 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="detail" aria-labelledby="d1">
+      <div class="detail-block">
+        <div class="detail-label" id="d1">산출 근거</div>
+        <div class="detail-body">
+          <h3>한 번 입력하고, 네 상품을 같은 조건으로 계산합니다</h3>
+          <p>부부합산 연소득과 집값·지역·면적·희망 대출금액을 입력하면 각 상품의 공식 요건으로 자격을 먼저 판정하고, 통과 여부와 관계없이 같은 조건에서의 예상 금리·한도·월 납입액을 계산합니다. 정책대출 자격은 상품마다 소득·집값·순자산·면적 기준이 달라 카드별 사유 줄에 탈락·주의 이유를 표시합니다.</p>
+          <div class="formula-box">
+            <span class="cap">원리금균등 월 납입액 · 원금균등 첫 달 납입액</span>
+            원리금균등 = 대출원금 × 월이율 ÷ (1 − (1 + 월이율)<sup>−개월</sup>)<br>
+            원금균등 첫 달 = 대출원금 ÷ 개월 + 대출원금 × 월이율
+          </div>
+          <div class="formula-box">
+            <span class="cap">예상 한도 (가장 작은 값)</span>
+            min(상품 최대 한도, 주택가격 × LTV, 연소득 × DTI 60% 상환능력, [수도권·규제지역 주택가격별 상한], 매매가격)
+          </div>
+          <details class="fold" open>
+            <summary><span>적용 계산식 · 추천 상품 기준</span><span class="fold-hint">입력값이 식에 그대로 반영됩니다</span></summary>
+            <ol class="steps" id="steps"></ol>
+          </details>
+          <h2 class="q">금리·한도는 어떤 기준으로 계산하나요?</h2>
+          <p>2026.12.25 기준 공시된 <strong>기본금리(우대 전)</strong>와 공개된 요건으로 계산합니다. 신생아 특례 디딤돌은 2026.11.26 국토교통부 고시 특례금리(A)를, 내집마련 디딤돌은 2026.10.19 고시 기본금리를, 아낌e-보금자리론은 2026.12.02 한국주택금융공사 공시금리를 씁니다. 우대금리는 카드 안에 참고로만 적고 월 납입액은 기본금리로 보수적으로 산출해 과장되지 않게 했습니다.</p>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">실전 예시</div>
+        <div class="detail-body">
+          <h2 class="q">부부합산 8,000만원·집값 5억원·30년이면 어디가 가장 유리한가요?</h2>
+          <p>2년 내 출산·생애최초·신혼, 수도권, 전용 84㎡, 희망 대출 3억원, 원리금균등 30년, 일반 주담대 참고금리 연 5.00% 조건입니다. 이 조건에서는 <strong>신생아 특례 디딤돌</strong>이 연 2.90%로 가장 낮고, 월 납입액도 가장 적습니다.</p>
+          <div class="table-wrap">
+            <table class="data example">
+              <caption>4대 상품 비교 예시 (2026.12.25 기준 · 기본금리 · 원리금균등 30년)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">상품</th>
+                  <th scope="col" class="num">기본금리</th>
+                  <th scope="col" class="num">예상 한도</th>
+                  <th scope="col" class="num">월 납입액</th>
+                  <th scope="col" class="num">총 이자</th>
+                  <th scope="col" class="num">DSR 참고</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-key">
+                  <td>신생아 특례 디딤돌</td>
+                  <td class="num">연 2.90%</td>
+                  <td class="num">3억 5,000만<span class="u">원</span></td>
+                  <td class="num">1,248,690<span class="u">원</span></td>
+                  <td class="num">149,528,379<span class="u">원</span></td>
+                  <td class="num">18.7%</td>
+                </tr>
+                <tr>
+                  <td>생애최초신혼 디딤돌</td>
+                  <td class="num">연 3.85%</td>
+                  <td class="num">3억 2,000만<span class="u">원</span></td>
+                  <td class="num">1,406,425<span class="u">원</span></td>
+                  <td class="num">206,312,891<span class="u">원</span></td>
+                  <td class="num">21.1%</td>
+                </tr>
+                <tr>
+                  <td>생애최초 보금자리론</td>
+                  <td class="num">연 5.20%</td>
+                  <td class="num">3억 5,000만<span class="u">원</span></td>
+                  <td class="num">1,647,333<span class="u">원</span></td>
+                  <td class="num">293,039,751<span class="u">원</span></td>
+                  <td class="num">24.7%</td>
+                </tr>
+                <tr>
+                  <td>시중은행 주담대(5.00%)</td>
+                  <td class="num">연 5.00%</td>
+                  <td class="num">3억 5,000만<span class="u">원</span></td>
+                  <td class="num">1,610,465<span class="u">원</span></td>
+                  <td class="num">279,767,353<span class="u">원</span></td>
+                  <td class="num">24.2%</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr><td colspan="6">신생아 특례 디딤돌이 보금자리론보다 월 납입액이 약 39만 8,600원 적고, 30년 총 이자도 약 1억 4,351만원 적습니다. 우대금리는 반영하지 않은 기본금리 기준입니다.</td></tr>
+              </tfoot>
+            </table>
+          </div>
+          <p class="help">소득 구간·만기·지역·생애최초·신혼 여부에 따라 금리와 한도가 달라집니다. 계산 조건을 바꾸면 맨 위 비교 카드가 같은 방식으로 다시 계산됩니다.</p>
+          <h2 class="q">집값이 6억원을 넘으면 어떻게 되나요?</h2>
+          <p>내집마련 디딤돌(5억~6억)과 보금자리론(6억)은 대상에서 빠지고, 신생아 특례 디딤돌(9억 이하)과 시중은행 주담대만 남습니다. 이때 시중은행 주담대는 수도권·규제지역 무주택이면 LTV 40%와 DSR 40%(스트레스 +3.0%p)가 함께 걸려 예상 한도가 크게 줄 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">상품별 요건</div>
+        <div class="detail-body">
+          <h3>4대 상품 공식 요건 한 표</h3>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>2026.12.25 기준 · 주택구입자금</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">소득 (부부합산)</th>
+                  <th scope="col">주택가격</th>
+                  <th scope="col">한도 · LTV</th>
+                  <th scope="col">금리 (기본)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>신생아 특례 디딤돌</td>
+                  <td>1억 3,000만<br>맞벌이 2억 (각 1.3억)</td>
+                  <td>9억 이하 · 85㎡ 이하<br>(비수도권 읍·면 100㎡)</td>
+                  <td>최대 4억 · LTV 70%(생애최초 지방 80%)</td>
+                  <td>1.80~4.50%<br>지방 −0.2%p</td>
+                </tr>
+                <tr>
+                  <td>생애최초 디딤돌</td>
+                  <td>7,000만<br>(신혼 생애최초 8,500만)</td>
+                  <td>5억 이하<br>(신혼 6억)</td>
+                  <td>2.4억(신혼 3.2억·미혼단독 2억) · LTV 80%(수도권·규제지역 70%)</td>
+                  <td>2.85~4.15%<br>생애최초신혼 2.55~3.85%</td>
+                </tr>
+                <tr>
+                  <td>일반 디딤돌</td>
+                  <td>6,000만<br>(신혼 8,500만·2자녀 7,000만)</td>
+                  <td>5억 이하<br>(신혼·2자녀 6억)</td>
+                  <td>2억(신혼·2자녀 3.2억·미혼단독 1.5억) · LTV 70%</td>
+                  <td>2.85~4.15%</td>
+                </tr>
+                <tr>
+                  <td>아낌e-보금자리론</td>
+                  <td>7,000만<br>(신혼 8,500만·1자녀 9,000만·다자녀 1억)</td>
+                  <td>6억 이하 · 면적 제한 없음</td>
+                  <td>3.6억(생애최초 4.2억·다자녀 4억) · LTV 70%(생애최초 지방 80%)</td>
+                  <td>5.00~5.30%<br>규제지역 +0.2%p</td>
+                </tr>
+                <tr>
+                  <td>일반 시중은행 주담대</td>
+                  <td>별도 소득 상한 없음<br>(DSR 40% 심사)</td>
+                  <td>제한 없음<br>(규제지역 가격별 상한)</td>
+                  <td>LTV 70%(규제지역 무주택 40%·생애최초 70%) · DSR 40%</td>
+                  <td>참고 4.23~6.75%<br>(2026.12.24 5대 은행)</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr><td colspan="5">신생아 특례·디딤돌은 전 세대원 무주택, 부부합산 순자산 5억 1,100만원 이하가 공통 요건입니다. 보금자리론·주담대는 순자산·면적 기준이 없습니다.</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">공식 금리표</div>
+        <div class="detail-body">
+          <h3>2026년 12월 공시 금리</h3>
+
+          <h2 class="q">신생아 특례 디딤돌 특례금리(A) — 2026.11.26 고시</h2>
+          <div class="table-wrap">
+            <table class="data example">
+              <caption>부부합산 연소득·만기별 특례금리 (연 %, 5년 적용 · 지방 −0.2%p)</caption>
+              <thead>
+                <tr><th scope="col">부부합산 연소득</th><th scope="col" class="num">10년</th><th scope="col" class="num">15년</th><th scope="col" class="num">20년</th><th scope="col" class="num">30년</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2,000만 이하</td><td class="num">1.80</td><td class="num">1.90</td><td class="num">2.00</td><td class="num">2.05</td></tr>
+                <tr><td>4,000만 이하</td><td class="num">2.15</td><td class="num">2.25</td><td class="num">2.35</td><td class="num">2.40</td></tr>
+                <tr><td>6,000만 이하</td><td class="num">2.40</td><td class="num">2.50</td><td class="num">2.60</td><td class="num">2.65</td></tr>
+                <tr><td>8,500만 이하</td><td class="num">2.65</td><td class="num">2.75</td><td class="num">2.85</td><td class="num">2.90</td></tr>
+                <tr><td>1억 이하</td><td class="num">2.90</td><td class="num">3.00</td><td class="num">3.10</td><td class="num">3.20</td></tr>
+                <tr><td>1억 3,000만 이하</td><td class="num">3.20</td><td class="num">3.30</td><td class="num">3.40</td><td class="num">3.50</td></tr>
+                <tr><td>맞벌이 1억 5,000만 이하</td><td class="num">3.50</td><td class="num">3.60</td><td class="num">3.70</td><td class="num">3.80</td></tr>
+                <tr><td>맞벌이 1억 7,000만 이하</td><td class="num">3.85</td><td class="num">3.95</td><td class="num">4.05</td><td class="num">4.15</td></tr>
+                <tr><td>맞벌이 2억 이하</td><td class="num">4.20</td><td class="num">4.30</td><td class="num">4.40</td><td class="num">4.50</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><td colspan="5">특례금리 5년 적용 후 특례종료금리(A1·A2)로 전환. 추가 출산 자녀 1명당 5년 연장(최장 20년).</td></tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <h2 class="q">내집마련 디딤돌 — 일반·생애최초신혼 기본금리 (2026.10.19 고시)</h2>
+          <div class="table-wrap">
+            <table class="data example">
+              <caption>부부합산 연소득·만기별 기본금리 (연 %, 지방 −0.2%p)</caption>
+              <thead>
+                <tr><th scope="col">부부합산 연소득</th><th scope="col" class="num">10년</th><th scope="col" class="num">15년</th><th scope="col" class="num">20년</th><th scope="col" class="num">30년</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2,000만 이하 (일반·생애최초)</td><td class="num">2.85</td><td class="num">2.95</td><td class="num">3.05</td><td class="num">3.10</td></tr>
+                <tr><td>4,000만 이하 (일반·생애최초)</td><td class="num">3.20</td><td class="num">3.30</td><td class="num">3.40</td><td class="num">3.45</td></tr>
+                <tr><td>7,000만 이하 (일반·생애최초)</td><td class="num">3.55</td><td class="num">3.65</td><td class="num">3.75</td><td class="num">3.80</td></tr>
+                <tr><td>8,500만 이하 (신혼·2자녀)</td><td class="num">3.90</td><td class="num">4.00</td><td class="num">4.10</td><td class="num">4.15</td></tr>
+                <tr class="is-key"><td>생애최초신혼 2,000만 이하</td><td class="num">2.55</td><td class="num">2.65</td><td class="num">2.75</td><td class="num">2.80</td></tr>
+                <tr><td>생애최초신혼 4,000만 이하</td><td class="num">2.90</td><td class="num">3.00</td><td class="num">3.10</td><td class="num">3.15</td></tr>
+                <tr><td>생애최초신혼 7,000만 이하</td><td class="num">3.25</td><td class="num">3.35</td><td class="num">3.45</td><td class="num">3.50</td></tr>
+                <tr><td>생애최초신혼 8,500만 이하</td><td class="num">3.60</td><td class="num">3.70</td><td class="num">3.80</td><td class="num">3.85</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><td colspan="5">우대금리: 생애최초·신혼 각 0.2%p(최대 5년, 중복 불가), 자녀 수별 0.3~0.7%p 등. 우대 반영 후 하한은 일반 1.5%·생애최초신혼 1.2%.</td></tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <h2 class="q">아낌e-보금자리론 — 2026.12.02 공시</h2>
+          <div class="table-wrap">
+            <table class="data example">
+              <caption>만기별 고시금리 (연 %, 우대 전 · 아낌e)</caption>
+              <thead>
+                <tr><th scope="col" class="num">10년</th><th scope="col" class="num">15년</th><th scope="col" class="num">20년</th><th scope="col" class="num">30년</th><th scope="col" class="num">40년</th><th scope="col" class="num">50년</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="num">5.00</td><td class="num">5.10</td><td class="num">5.15</td><td class="num">5.20</td><td class="num">5.25</td><td class="num">5.30</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><td colspan="6">규제지역 담보주택은 +0.2%p. 우대금리는 합산 최대 1.0%p(신혼 0.3%p·신생아 0.2%p·다자녀 0.5~0.7%p 등, 전자약정 0.1%p 별도)로 최저 연 4.00(10년)~4.30%(50년).</td></tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <p class="help">위 표는 공식 공시를 옮긴 것이며, 기금 운용계획·월별 공시에 따라 바뀔 수 있습니다. 기준일 2026.12.25.</p>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">출처</div>
+        <div class="detail-body">
+          <h3>공식 고시·안내 원문 (2026.12.25 확인)</h3>
+          <p>계산 기준이 되는 고시와 기관 안내 페이지입니다. 신청 전에는 이 목록의 원문에서 그 시점의 금리·요건을 다시 확인하세요.</p>
+          <ul class="sources">
+            <li><span class="src-name">주택도시기금 신생아 특례 디딤돌대출 안내 (2026.11.26 고시)</span><a href="http://nhuf.molit.go.kr/FP/FP05/FP0501/FP0501.jsp" target="_blank" rel="noopener">원문 보기</a></li>
+            <li><span class="src-name">주택도시기금 내집마련 디딤돌대출 안내 (2026.10.19 고시)</span><a href="http://nhuf.molit.go.kr/FP/FP05/FP0503/FP0503010101.jsp" target="_blank" rel="noopener">원문 보기</a></li>
+            <li><span class="src-name">주택도시기금 포털 (기금 대출 안내)</span><a href="https://nhuf.molit.go.kr/" target="_blank" rel="noopener">원문 보기</a></li>
+            <li><span class="src-name">기금e든든 (자산심사·대출 한도 조회)</span><a href="https://enhuf.molit.go.kr/" target="_blank" rel="noopener">원문 보기</a></li>
+            <li><span class="src-name">한국주택금융공사 아낌e-보금자리론 상품안내 (2026.12.02 공시)</span><a href="https://www.hf.go.kr/ko/sub01/sub01_01_01.do" target="_blank" rel="noopener">원문 보기</a></li>
+            <li><span class="src-name">KB국민은행 신생아 특례 디딤돌대출 공시 (2026.11.26~2027.12.31)</span><a href="https://obank.kbstar.com/quics?cc=b032425%3Ab033525&isNew=Y&page=C020709&prcode=LN40001049" target="_blank" rel="noopener">원문 보기</a></li>
+            <li><span class="src-name">KB국민은행 내집마련디딤돌대출 공시 (2026.10.19~2027.09.30)</span><a href="https://obank1.kbstar.com/quics?page=C109465" target="_blank" rel="noopener">원문 보기</a></li>
+            <li><span class="src-name">은행연합회 소비자포털 (주택담보대출 금리 공시)</span><a href="https://www.kfb.or.kr/" target="_blank" rel="noopener">원문 보기</a></li>
+            <li><span class="src-name">금융위원회 (스트레스 DSR·LTV 규제)</span><a href="https://www.fsc.go.kr/" target="_blank" rel="noopener">원문 보기</a></li>
+          </ul>
+          <p class="help">일반 시중은행 주담대 참고 범위(변동 4.37~6.75%·고정 4.23~6.18%)는 2026.12.24 5대 은행 공시 보도 기준이며, 10월 신규취급 평균(4.98~5.12%)과 함께 기본값 5.00%의 근거로 삼았습니다. 가지급·우대 조건은 은행별로 다릅니다.</p>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">자주 묻는 질문</div>
+        <div class="detail-body">
+          <h3>계산 전에 확인하는 5가지</h3>
+          <div class="faq">
+            <details open>
+              <summary><span class="q">Q1</span>신생아 특례 디딤돌과 생애최초 디딤돌을 함께 받을 수 있나요?</summary>
+              <p class="a">아니요. 주택구입자금 대출은 한 세대·같은 주택에 중복으로 받을 수 없습니다. 신생아 특례 디딤돌은 2년 내 출산 가구에 소득 1.3억(맞벌이 2억)·집값 9억·한도 4억까지, 생애최초신혼 디딤돌은 생애최초 신혼에 소득 8,500만·집값 6억·한도 3.2억·더 낮은 금리표를 적용합니다. 계산기에서 두 상품의 금리·한도·월 납입액을 나란히 본 뒤 유리한 하나를 고르세요.</p>
+            </details>
+            <details>
+              <summary><span class="q">Q2</span>소득 기준은 본인 소득인가요, 부부합산인가요?</summary>
+              <p class="a">기혼자는 원칙적으로 부부합산 연소득을 봅니다. 신생아 특례 디딤돌은 부부합산 1억 3,000만원 이하, 부부 모두 소득이 있으면 합산 2억원 이하(각 1인 1억 3,000만원 이하)입니다. 내집마련 디딤돌은 일반 6,000만원, 생애최초 7,000만원, 신혼 8,500만원 이하이며, 아낌e-보금자리론은 일반 7,000만원, 신혼 8,500만원, 미성년 자녀 1명 9,000만원, 다자녀 1억원 이하입니다.</p>
+            </details>
+            <details>
+              <summary><span class="q">Q3</span>집값이 6억원을 넘으면 어떤 대출을 받을 수 있나요?</summary>
+              <p class="a">내집마련 디딤돌(일반 5억·신혼 6억)과 아낌e-보금자리론(6억)은 6억원을 넘으면 대상 주택이 아닙니다. 신생아 특례 디딤돌은 9억원 이하까지 가능하고, 일반 시중은행 주담대는 수도권·규제지역 무주택 LTV 40%·주택가격별 한도(15억 이하 6억·25억 이하 4억·초과 2억)와 DSR 40%를 적용합니다.</p>
+            </details>
+            <details>
+              <summary><span class="q">Q4</span>생애최초 LTV 80%는 아무 지역이나 적용되나요?</summary>
+              <p class="a">아니요. 생애최초(디딤돌·보금자리론) LTV 80%는 비수도권·비규제 지역에서만 적용되고 수도권·규제지역은 70%입니다. 일반 시중은행 주담대는 규제지역 무주택 40%(생애최초 70%), 수도권 비규제 70%, 지방 생애최초 80%입니다.</p>
+            </details>
+            <details>
+              <summary><span class="q">Q5</span>화면에 나온 금리·한도가 실제 승인 조건과 같나요?</summary>
+              <p class="a">아니요. 이 계산기는 2026.12.25 기준 공식 공시 기본금리(우대 전)와 공개된 요건으로 산출한 참고값입니다. 실제 금리·한도는 수탁은행·한국주택금융공사의 서류 심사, 신용도, 기존 대출, 방공제·선순위 채권에 따라 달라집니다. 우대금리는 별도 안내로만 표시하며 실제 적용 여부는 심사로 정해집니다.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer" style="border-top:1px solid var(--line); margin-top:8px">
+        <span class="disclaimer-mark">모의 계산</span>
+        <p>이 계산기는 2026.12.25 기준 주택도시기금·한국주택금융공사 공시와 시중은행 금리 참고치로 산출한 참고값입니다. 실제 자격·금리·한도·월 납입액은 수탁은행·한국주택금융공사의 심사, 신용도, 기존 대출, 방공제·선순위 채권, 기금 운용계획 변경에 따라 달라질 수 있습니다.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="mbar" id="mbar" data-target=".total" role="region" aria-label="모바일 결과 요약">
+  <div class="wrap mbar-in">
+    <div class="mbar-k">
+      <span class="mbar-label" id="mbar-label">추천 월 납입액</span>
+      <span class="mbar-v" id="mbar-v">0원</span>
+    </div>
+    <button class="mbar-go" type="button">명세서 보기 <span aria-hidden="true">↓</span></button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-in">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="6" fill="#2563EB"/><path d="M6 5.8h8M6 9.2h8M6 12.6h4.6" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span class="brand-text"><span class="brand-name">셈판</span><span class="brand-sub">세무·주거 계산노트</span></span>
+        </a>
+        <p class="footer-note">법령과 고시를 기준으로 산출 과정을 공개하는 실무형 계산 노트. 2026년 귀속·대출 기준 2026.12.25로 관리합니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4>계산기</h4>
+        <a href="home-loan-compare.html">내 집 마련 대출 통합 비교</a>
+        <a href="newborn-loan.html">신생아 특례대출</a>
+        <a href="loan-repayment.html">대출 상환방식</a>
+        <a href="move-in-budget.html">이사 · 입주 필요 현금</a>
+        <a href="subscription-score.html">청약 가점 · 특공</a>
+        <a href="index.html">전체 16종 보기</a>
+      </div>
+      <div class="footer-col">
+        <h4>정책·안내</h4>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="terms.html">이용약관</a>
+        <a href="disclaimer.html">모의 계산 면책</a>
+        <a href="sitemap.xml">사이트맵</a>
+      </div>
+      <div class="footer-col">
+        <h4>기준·출처</h4>
+        <a href="https://nhuf.molit.go.kr/" rel="noopener" target="_blank">주택도시기금</a>
+        <a href="https://www.hf.go.kr/" rel="noopener" target="_blank">한국주택금융공사</a>
+        <a href="https://www.kfb.or.kr/" rel="noopener" target="_blank">은행연합회</a>
+        <a href="https://www.fsc.go.kr/" rel="noopener" target="_blank">금융위원회</a>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <span class="disclaimer-mark">모의 계산</span>
+      <p><strong>본 사이트의 모든 계산 결과는 참고값입니다.</strong> 이용자가 입력한 값과 공개된 법령·고시를 기준으로 산출한 모의 계산이며, 실제 세액·대출 심사·법적 효력은 개별 소득, 계약 조건, 기관 심사에 따라 달라질 수 있습니다. 계약·신고·대출 실행 전에는 반드시 국가법령정보센터의 조문과 국세청·금융기관의 최신 기준을 확인하십시오. 본 사이트는 계산 결과의 활용으로 발생한 손해에 대해 법적 책임을 지지 않습니다.</p>
+    </div>
+    <div class="copyright">© 2026 셈판 · 세무·주거 계산노트 · 대출 기준일 2026.12.25</div>
+  </div>
+</footer>
+<script src="data/constants-2026.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/calc-kit.js"></script>
+<script src="assets/home-loan-calc.js"></script>
+<script src="assets/home-loan-compare.js"></script>
+</body>
+</html>
