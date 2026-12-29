@@ -392,8 +392,13 @@ input,
 }
 
 .factsheet-foot {
+  margin: 0;
   font-size: 11px;
+  line-height: 1.6;
   color: var(--faint);
+  padding: 12px 22px 14px;
+  background: var(--card-2);
+  border-top: 1px solid var(--line);
 }
 
 .factsheet-more {
@@ -438,11 +443,6 @@ input,
   padding: 36px 16px;
   color: var(--faint);
   font-size: 14px;
-}
-  line-height: 1.6;
-  padding: 12px 22px 14px;
-  background: var(--card-2);
-  border-top: 1px solid var(--line);
 }
 
 /* ---------- Directory ---------- */
@@ -3142,3 +3142,47 @@ table.data.example tbody tr.is-note td { color: var(--ghost); }
 }
 .detail-body > p { line-height: 1.78; }
 .faq .a { line-height: 1.78; }
+
+/* ==========================================================================
+   후순위 · 생활안정자금 대출 한도 계산기 (17번째 계산기, 2026.12.29)
+   ========================================================================== */
+
+.verdict.is-no {
+  background: #FEF2F2;
+  border-color: #FECACA;
+  color: #991B1B;
+}
+.verdict.is-no .mark { color: #B91C1C; }
+
+.receipt-badge.is-warn {
+  color: var(--warn);
+  background: var(--warn-tint);
+  border-color: var(--warn-line);
+}
+.receipt-badge.is-warn::before { background: var(--warn); }
+
+.receipt-badge.is-no {
+  color: #B91C1C;
+  background: #FEF2F2;
+  border-color: #FECACA;
+}
+.receipt-badge.is-no::before { background: #DC2626; }
+
+.al-compare-wrap { padding: 0 26px 12px; }
+.al-compare-wrap .compare2 { margin-top: 0; }
+.al-compare-wrap .compare2 .col.is-picked { box-shadow: inset 0 0 0 1.5px var(--brand); }
+.al-compare-wrap .compare2 .v { line-height: 1.3; }
+.al-compare-sub {
+  margin: 9px 0 0;
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--ghost);
+  word-break: keep-all;
+}
+.al-compare-wrap[hidden] { display: none; }
+
+@media (max-width: 760px) {
+  .al-compare-wrap { padding: 0 18px 12px; }
+  .al-compare-wrap .compare2 .v { font-size: 15px; }
+  #al-ltv-block[hidden] { display: none; }
+}

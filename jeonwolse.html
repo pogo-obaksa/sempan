@@ -23,15 +23,22 @@
 <title>전월세 전환율 계산기 · 2026 갱신 5% 상한 | 셈판</title>
 <meta name="description" content="2026.11.26 한국은행 기준금리 3.25% 기준 법정 전월세전환율 5.25%로 전세↔반전세 월세와 계약갱신 5% 증액 상한을 계산합니다. 산출식과 법령 출처 공개.">
 <meta name="theme-color" content="#F6F8FB">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="canonical" href="https://pogo-obaksa.github.io/sempan/jeonwolse.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="셈판">
 <meta property="og:title" content="전월세 전환율 · 갱신 5% 상한 계산기">
 <meta property="og:description" content="2026.11.26 한국은행 기준금리 3.25% 기준 법정 전월세전환율 5.25%로 전세↔반전세 월세와 계약갱신 5% 증액 상한을 계산합니다. 산출식과 법령 출처 공개.">
 <meta property="og:url" content="https://pogo-obaksa.github.io/sempan/jeonwolse.html">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://pogo-obaksa.github.io/sempan/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="셈판 — 세무·주거 계산노트">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="전월세 전환율 · 갱신 5% 상한 계산기">
+<meta name="twitter:description" content="2026.11.26 한국은행 기준금리 3.25% 기준 법정 전월세전환율 5.25%로 전세↔반전세 월세와 계약갱신 5% 증액 상한을 계산합니다. 산출식과 법령 출처 공개.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/site.css?v=20261225-4">
+<link rel="stylesheet" href="assets/site.css?v=20261229-1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -186,24 +193,24 @@
               </div>
             </div>
             <div class="field">
-              <label for="c-newdeposit">갱신 후 보증금 <span class="unit-hint">변경 없으면 그대로</span></label>
+              <label for="c-newdeposit">갱신 후 보증금 <span class="unit-hint">비우면 현재 보증금 그대로</span></label>
               <div class="input-wrap">
-                <input id="c-newdeposit" type="text" inputmode="numeric" value="200,000,000" autocomplete="off">
+                <input id="c-newdeposit" type="text" inputmode="numeric" value="200,000,000" placeholder="비우면 그대로" autocomplete="off">
                 <span class="unit">원</span>
               </div>
-              <p class="help">보증금·월세 각각 5% 이내. 보증금 인상분을 월세로 돌려도 합산 5%를 넘을 수 없습니다.</p>
+              <p class="help">비우면 현재 보증금을 그대로 둔 것으로 봅니다(0을 넣으면 보증금 전액을 월세로 전환). 보증금·월세 각각 5% 이내, 보증금 증액분과 월세 증액분을 합쳐 환산보증금 5%를 넘을 수 없습니다.</p>
             </div>
           </div>
 
-          <div class="field-group">
+          <div class="field-group" id="market-field">
             <p class="group-label"><span>비교 기준</span><span>선택 입력</span></p>
             <div class="field">
               <label for="market-rate">시장 전환율 <span class="unit-hint">기본 6.5%</span></label>
               <div class="input-wrap">
-                <input id="market-rate" type="text" inputmode="decimal" value="6.5" autocomplete="off">
+                <input id="market-rate" type="text" inputmode="decimal" value="6.5" placeholder="6.5" autocomplete="off">
                 <span class="unit">%</span>
               </div>
-              <p class="help">은행권 전세자금대출 심사 참고치를 기본값으로 두었습니다. 실제 시세는 지역·시점에 따라 다릅니다.</p>
+              <p class="help">은행권 전세자금대출 심사 참고치를 기본값으로 두었습니다. 비우면 6.5%로 계산하며, <strong>갱신 5% 상한</strong> 탭은 시장 전환율을 쓰지 않습니다.</p>
             </div>
           </div>
 
@@ -245,7 +252,7 @@
     <section class="related" aria-labelledby="related-h">
       <div class="related-head">
         <h2 class="related-title" id="related-h">함께 많이 계산하는 도구</h2>
-        <a class="related-sub" href="index.html">전체 15종 →</a>
+        <a class="related-sub" href="index.html">전체 17종 →</a>
       </div>
       <div class="related-grid">
           <a class="related-card" href="jeonse-vs-wolse.html">
@@ -483,7 +490,7 @@
         <a href="card-ratio.html">카드 소득공제 황금비율</a>
         <a href="jeonse-vs-wolse.html">전세 vs 반전세</a>
         <a href="move-in-budget.html">이사 · 입주 현금</a>
-        <a href="index.html">전체 15종 보기</a>
+        <a href="index.html">전체 17종 보기</a>
       </div>
       <div class="footer-col">
         <h4>정책·안내</h4>

@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google AdSense — 사이트 소유권 확인 · 광고 게재 (게시자 ID pub-2879207392914466) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2879207392914466" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- GA4:S -->
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FY7JKTCH7W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  /* 로컬 파일(file://)·로컬 검증 서버에서는 통계에 섞이지 않도록 전송을 끕니다. */
+  if (location.protocol === 'file:' ||
+      /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+    window['ga-disable-G-FY7JKTCH7W'] = true;
+  }
+  gtag('js', new Date());
+  gtag('config', 'G-FY7JKTCH7W');
+</script>
+<!-- GA4:E -->
+<title>후순위 · 생활안정자금 대출 한도 계산기 — 규제지역 1억 상한·LTV 40%/50%·방공제·DSR (2026.12.29) | 셈판</title>
+<meta name="description" content="기존 주택을 담보로 기존 주담대 뒤에 받는 후순위(생활안정자금 목적 주택담보대출) 예상 한도를 계산합니다. 담보평가액·선순위 채권최고액·전세보증금(방공제)·지역(서울·경기 규제지역 15곳 등)·보유 주택 수·LTV 40%/50%·수도권·규제지역 1억원 상한·DSR 40%(스트레스 금리 +3.0%p/+0.75%p)를 2026.12.29 공식 기준으로 반영합니다.">
+<meta name="theme-color" content="#F6F8FB">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="canonical" href="https://pogo-obaksa.github.io/sempan/sub-loan-limit.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="셈판">
+<meta property="og:title" content="후순위 · 생활안정자금 대출 한도 계산기 — 규제지역 1억 상한·LTV 40%/50%·방공제·DSR">
+<meta property="og:description" content="전세 세입자가 있는 집, 후순위 생활안정자금 대출이 될까요? 시세·선순위 채권최고액·전세보증금·지역·주택 수로 LTV 여유와 1억원 상한, DSR 40% 한도를 함께 계산합니다. 2026.12.29 기준.">
+<meta property="og:url" content="https://pogo-obaksa.github.io/sempan/sub-loan-limit.html">
+<meta property="og:image" content="https://pogo-obaksa.github.io/sempan/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="셈판 — 세무·주거 계산노트">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="후순위 · 생활안정자금 대출 한도 계산기 | 셈판">
+<meta name="twitter:description" content="시세·선순위 채권최고액·전세보증금·지역·주택 수로 후순위 생활안정자금 대출 한도를 계산합니다. 2026.12.29 기준.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css?v=20261229-1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "후순위 · 생활안정자금 대출 한도 계산기",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "url": "https://pogo-obaksa.github.io/sempan/sub-loan-limit.html",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "description": "담보주택 시세·선순위 채권최고액·임차보증금(방공제)·지역·주택 수·LTV·DSR을 반영해 후순위(생활안정자금 목적 주택담보대출) 예상 한도를 계산합니다. 기준일 2026.12.29."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "전세 세입자가 있는 집도 후순위 생활안정자금 대출이 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "제도상 가능하지만 LTV 여유에서 전세보증금을 빼기 때문에 한도가 크게 줄거나 0원이 될 수 있습니다. 예를 들어 광명시 시세 14억원·전세보증금 6.1억원·1주택이면 LTV 40% 기준 5억 6,000만원에서 6억 1,000만원을 빼 −5,000만원(0원), 은행업감독규정 원문 50% 기준 7억원에서 6억 1,000만원을 빼 9,000만원(1억원 상한 이내)입니다. 1금융권은 전세 세입자가 있는 후순위를 잘 취급하지 않는 경우가 많고, 임대차계약서·확정일자·대항력·보증금 잔액 등 세입자 확인 조사가 필요합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "수도권·규제지역에서 2주택 이상이면 왜 안 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2025.6.27 금융위원회 가계부채 관리 강화 방안에 따라 2025.6.28부터 수도권·규제지역 내 주택을 2채 이상 보유한 차주에 대해서는 해당 주택들을 담보로 한 생활안정자금 목적 주택담보대출 취급이 금지됩니다. 보유 주택 수는 수도권·규제지역 내 주택 기준이며 지방 소재 주택 수는 무관하지만, 금융회사에 따라 전국 보유 수로 심사하는 경우가 있어 기관 확인이 필요합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1억원 상한은 어느 지역에 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "담보주택이 수도권(서울·인천·경기) 또는 규제지역이면 1주택 최대 1억원, 해당 지역 내 2주택 이상이면 취급 금지입니다. 지방(비수도권, 규제지역 밖) 소재 주택을 담보로 하면 1억원 상한이 적용되지 않고 금융회사가 자율로 정합니다. 2025.10.15 대책의 주택가격별 한도(15억원 이하 6억·15억~25억원 4억·25억원 초과 2억원)는 주택구입 목적 주담대에만 적용되며 생활안정자금 목적 주담대에는 적용되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "규제지역 LTV는 40%인가요, 50%인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "두 자료가 서로 다른 숫자를 적고 있습니다. 은행업감독규정 별표6 제2호 가목은 담보인정비율을 70%(규제지역 50%) 이내로 정하며, 2025.10.15 대책 FAQ와 2026.8.13 금융 종합대책은 규제지역 주택담보대출 LTV 40%를 적용·유지한다고 밝힙니다. 규제지역 생활안정자금 목적 대출에 어느 비율이 적용되는지 FAQ가 직접 적지 않아, 이 계산기는 40%(10·15 강화 기준, 기본)와 50%(감독규정 원문)를 함께 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "DSR 40%와 스트레스 금리는 어떻게 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "총대출액(신청금액 포함)이 1억원을 초과하면 은행권은 DSR 40%, 2금융권은 DSR 50% 안에서 가계대출을 취급해야 합니다. 수도권·규제지역 주택담보대출은 스트레스 금리 +3.0%p, 지방은 +0.75%p를 더해 상환액을 계산합니다. 2025.6.28부터 수도권·규제지역 주택담보대출 만기는 30년 이내로 제한됩니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="6" fill="#2563EB"/><path d="M6 5.8h8M6 9.2h8M6 12.6h4.6" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">셈판</span>
+        <span class="brand-sub">세무·주거 계산노트</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a class="nav-link" href="index.html">계산기 전체</a>
+      <a class="nav-link is-current" href="index.html#f-realty">부동산·임대차</a>
+      <a class="nav-link" href="index.html#f-tax">연말정산·세금</a>
+      <a class="nav-link" href="index.html#f-care">출산·육아</a>
+      <a class="nav-link" href="index.html#f-work">근로·생활금융</a>
+      <span class="asof"><span class="dot"></span><span>2026.12.29</span> 기준</span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="위치">
+      <a href="index.html">계산기</a><span class="sep">/</span>
+      <a href="index.html#f-realty">부동산·임대차</a><span class="sep">/</span>
+      <span>후순위 · 생활안정자금 대출 한도</span>
+    </nav>
+
+    <div class="page-head">
+      <h1>후순위 · 생활안정자금 대출 한도</h1>
+      <p class="lede lede-short">기존 주택을 담보로 기존 주담대 뒤에 받는 후순위 대출 한도를 LTV·1억 상한·DSR로 계산합니다.</p>
+      <details class="lede-more" open>
+        <summary>자세히 보기</summary>
+          <p class="lede-detail">담보주택 시세와 선순위 채권최고액, 전세보증금(또는 소액임차보증금 방공제), 지역·보유 주택 수를 넣으면</p>
+          <p class="lede-detail">생활안정자금 목적 주택담보대출의 <strong>LTV 여유</strong>와 <strong>수도권·규제지역 1억원 상한</strong>,</p>
+          <p class="lede-detail"><strong>DSR 40%(스트레스 금리 +3.0%p/+0.75%p)</strong>를 차례로 적용한 예상 한도를 영수증처럼 보여 줍니다.</p>
+          <p class="lede-detail">규제지역 LTV는 감독규정 원문 <strong>50%</strong>와 10·15 대책 강화 기준 <strong>40%</strong>를 함께 계산합니다.</p>
+          <p class="lede-detail">광명 등 규제지역 판별과 주택임대차보호법 시행령 제10조 방공제(4구간)를 자동 적용하고,</p>
+          <p class="lede-detail">추가 주택 매수 금지 약정·1금융권과 2금융권 차이까지 2026.12.29 기준으로 정리했습니다.</p>
+          <p class="lede-detail">내 집 마련 전체 대출 비교는 <a href="home-loan-compare.html">내 집 마련 대출 통합 비교</a>에서 이어서 확인하세요.</p>
+      </details>
+      <div class="badges">
+        <span class="badge is-law">금융위 6·27 대책</span>
+        <span class="badge">수도권·규제지역 1억 상한</span>
+        <span class="badge">LTV 40% vs 50%</span>
+        <span class="badge">방공제 4구간</span>
+        <span class="badge">DSR 40%·스트레스 +3.0%p</span>
+        <span class="badge">2026.12.29 기준</span>
+      </div>
+    </div>
+
+    <div class="studio">
+      <section class="panel" aria-labelledby="input-title">
+        <div class="panel-head">
+          <h2 id="input-title">계산 조건</h2>
+          <span class="hint">금액은 만원 단위</span>
+        </div>
+        <div class="panel-body">
+          <div class="presets" role="group" aria-label="예시로 바로 계산해 보기">
+            <span class="presets-label">예시</span>
+            <button class="chip" type="button" aria-pressed="false" data-preset='{"#al-region":"gyeonggiReg","#al-houses":"1","#al-ltvmode":"40","#al-finance":"bank","#al-price":"140,000","#al-senior":"0","#al-deposit":"61,000","#al-bangs":false,"#al-income":"6,000","#al-existing":"0","#al-rate":"5.0","#al-years":"20"}'>광명 14억·전세 6.1억</button>
+            <button class="chip" type="button" aria-pressed="false" data-preset='{"#al-region":"gyeonggiReg","#al-houses":"1","#al-ltvmode":"50","#al-finance":"bank","#al-price":"140,000","#al-senior":"0","#al-deposit":"61,000","#al-bangs":false,"#al-income":"6,000","#al-existing":"0","#al-rate":"5.0","#al-years":"20"}'>광명 · LTV 50% 기준</button>
+            <button class="chip" type="button" aria-pressed="false" data-preset='{"#al-region":"local2500","#al-houses":"1","#al-ltvmode":"40","#al-finance":"bank","#al-price":"50,000","#al-senior":"20,000","#al-deposit":"0","#al-bangs":false,"#al-income":"6,000","#al-existing":"0","#al-rate":"5.0","#al-years":"20"}'>지방 5억·선순위 2억</button>
+            <button class="chip" type="button" aria-pressed="false" data-preset='{"#al-region":"gyeonggiReg","#al-houses":"2","#al-ltvmode":"40","#al-finance":"bank","#al-price":"140,000","#al-senior":"0","#al-deposit":"61,000","#al-bangs":false,"#al-income":"6,000","#al-existing":"0","#al-rate":"5.0","#al-years":"20"}'>규제지역 2주택</button>
+          </div>
+
+          <div class="field-group">
+            <p class="group-label"><span>담보주택</span><span>지역 · 시세 · 임차</span></p>
+
+            <div class="field">
+              <label for="al-region">담보주택 지역</label>
+              <select id="al-region">
+                <option value="seoul" selected>서울특별시 (25개 자치구 전역)</option>
+                <option value="gyeonggiReg">경기 규제지역 15곳 (과천·광명·성남·수원·안양·용인·의왕·하남·화성 동탄·구리)</option>
+                <option value="incheon">인천광역시 (강화·옹진 제외)</option>
+                <option value="gyeonggi4800">경기 비규제 — 과밀억제권역·용인·화성·김포 (방공제 4,800만)</option>
+                <option value="gyeonggi2800">경기 비규제 — 안산·광주·파주·이천·평택 (방공제 2,800만)</option>
+                <option value="gyeonggi2500">경기 비규제 — 그 밖의 시·군 (방공제 2,500만)</option>
+                <option value="sejong">세종특별자치시 (방공제 4,800만)</option>
+                <option value="metro2800">부산·대구·광주·대전·울산 (군 지역 제외 · 방공제 2,800만)</option>
+                <option value="local2500">그 밖의 지방 (군 지역·제주 등 · 방공제 2,500만)</option>
+              </select>
+              <p class="hl-income-out" id="al-region-note">서울특별시 · 규제지역 · 수도권 · 방공제 5,500만원</p>
+              <p class="help" id="al-region-help">서울 25개 자치구 전역이 조정대상지역·투기과열지구입니다.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="al-price">담보평가액 (시세)</label>
+                <div class="input-wrap">
+                  <input id="al-price" type="text" inputmode="numeric" value="100,000" autocomplete="off">
+                  <span class="unit">만원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="al-senior">선순위 채권최고액</label>
+                <div class="input-wrap">
+                  <input id="al-senior" type="text" inputmode="numeric" value="0" autocomplete="off">
+                  <span class="unit">만원</span>
+                </div>
+              </div>
+            </div>
+            <p class="help">선순위 근저당권의 채권최고액(보통 대출금의 110~120%) 또는 실제 대출 잔액. 둘 중 큰 값을 쓰면 보수적입니다.</p>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="al-deposit">임차보증금 <span class="unit-hint">전세·반전세</span></label>
+                <div class="input-wrap">
+                  <input id="al-deposit" type="text" inputmode="numeric" value="0" autocomplete="off">
+                  <span class="unit">만원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="al-houses">주택 수 <span class="unit-hint">수도권·규제지역 기준</span></label>
+                <select id="al-houses">
+                  <option value="1" selected>1주택</option>
+                  <option value="2">2주택 이상</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="check-row" for="al-bangs">
+                <input type="checkbox" id="al-bangs">
+                <span>소액임차보증금(방공제) 자동 적용<small>입력한 임차보증금이 지역별 법정 방공제(서울 5,500만 · 4,800만 · 2,800만 · 2,500만)보다 작으면 방공제를 공제합니다. 세입자 보증금이 더 크면 보증금을 공제합니다.</small></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <p class="group-label"><span>적용 기준</span><span>LTV · 금융권</span></p>
+
+            <div class="field">
+              <label for="al-ltvmode">규제지역 LTV 기준 <span class="unit-hint">비규제는 70%</span></label>
+              <select id="al-ltvmode">
+                <option value="40" selected>40% — 10·15 대책 강화 기준 (기본)</option>
+                <option value="50">50% — 은행업감독규정 별표6 원문</option>
+              </select>
+              <p class="help" id="al-ltvmode-help">규제지역은 40%(10·15 대책)와 50%(감독규정 별표6)를 함께 계산해 비교 카드에 모두 표시합니다.</p>
+            </div>
+
+            <div class="field">
+              <label for="al-finance">금융권</label>
+              <select id="al-finance">
+                <option value="bank" selected>1금융권 은행 — DSR 40%</option>
+                <option value="nonbank">2금융권 (저축은행·보험 등) — DSR 50%</option>
+              </select>
+              <p class="help">수도권·규제지역 1억원 상한과 2주택 이상 취급 금지는 1·2금융권에 모두 적용됩니다.</p>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <p class="group-label"><span>소득·상환</span><span>DSR · 스트레스 금리</span></p>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="al-income">연소득 <span class="unit-hint">세전</span></label>
+                <div class="input-wrap">
+                  <input id="al-income" type="text" inputmode="numeric" value="6,000" autocomplete="off">
+                  <span class="unit">만원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="al-existing">기존 대출 연 원리금</label>
+                <div class="input-wrap">
+                  <input id="al-existing" type="text" inputmode="numeric" value="0" autocomplete="off">
+                  <span class="unit">만원</span>
+                </div>
+              </div>
+            </div>
+            <p class="help">기존 대출 연 원리금은 선순위 주담대·신용대출 등 다른 대출의 연간 원리금입니다. 총대출 1억원 초과 판정과 DSR 한도에서 뺍니다.</p>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="al-rate">참고 금리</label>
+                <div class="input-wrap">
+                  <input id="al-rate" type="text" inputmode="decimal" value="5.0" autocomplete="off">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="al-years">만기</label>
+                <select id="al-years">
+                  <option value="10">10년</option>
+                  <option value="15">15년</option>
+                  <option value="20" selected>20년</option>
+                  <option value="30">30년</option>
+                  <option value="40">40년</option>
+                </select>
+              </div>
+            </div>
+            <p class="help" id="al-years-help">DSR은 입력한 참고 금리에 스트레스 금리를 더해 원리금균등·입력 만기로 계산합니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <article class="report" aria-labelledby="report-title">
+        <div class="report-head">
+          <div>
+            <p class="report-kicker">계산 영수증</p>
+            <h2 class="report-title" id="report-title">후순위 · 생활안정자금 한도 명세</h2>
+          </div>
+          <div class="report-meta">
+            <span class="receipt-badge" id="al-badge">가능 예상</span>
+            <b>2026.12.29 기준</b>
+            금융위 6·27 대책<br>은행업감독규정 별표6
+          </div>
+        </div>
+        <div class="dashed"></div>
+
+        <div class="block-cap"><span>판정 체크리스트</span><b>지역 · 주택 수 · LTV · DSR</b></div>
+        <div class="rows">
+          <ul class="checklist" id="checklist"></ul>
+        </div>
+
+        <div class="rows" id="report-rows"></div>
+
+        <div id="al-ltv-block">
+          <div class="block-cap"><span>LTV 기준별 여력 비교</span><b>규제지역 · 40% vs 50%</b></div>
+          <div class="al-compare-wrap">
+            <div class="compare2" id="al-ltv-compare"></div>
+            <p class="al-compare-sub" id="al-ltv-note"></p>
+          </div>
+        </div>
+
+        <div class="total">
+          <div class="total-cap"><span id="total-cap">예상 후순위 대출 한도</span><span id="total-tag">LTV 40% · 1억 상한 적용</span></div>
+          <p class="total-amount" id="total-amount">100,000,000<span class="won">원</span></p>
+          <p class="total-sub" id="total-sub"></p>
+        </div>
+
+        <div class="verdict" id="verdict"><span class="mark">참고</span><span id="verdict-text"></span></div>
+        <div class="report-note">실제 한도는 금융회사 심사, 감정평가·채권최고액·세입자 확인, 신용도와 기존 대출 상환액에 따라 달라집니다.</div>
+        <div class="report-actions">
+          <button class="btn btn-primary" type="button" data-copy="copy-src">결과 복사</button>
+          <button class="btn" type="button" id="btn-print">인쇄</button>
+        </div>
+        <pre id="copy-src" class="sr-only"></pre>
+      </article>
+    </div>
+
+    <section class="hl-limit-guide" id="limit-guide" aria-labelledby="limit-guide-title">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="limit-guide-title">후순위 한도는 네 값 중 가장 작은 값</h2>
+          <p class="section-desc">취급 조건을 확인한 뒤 <strong>① LTV 여유 ② 1억원 상한 ③ DSR 한도</strong>를 차례로 적용합니다. 하나라도 걸리면 그 값이 최종 한도가 됩니다.</p>
+        </div>
+        <span class="section-count">최소값 적용</span>
+      </div>
+      <div class="hl-limit-grid">
+        <article class="hl-limit-card">
+          <span class="hl-limit-no">①</span>
+          <h3>지역·주택 수 취급 조건</h3>
+          <ul>
+            <li>수도권·규제지역 <b>1주택</b> — 최대 <b>1억원</b> 상한</li>
+            <li>수도권·규제지역 내 <b>2주택 이상</b> — 해당 주택 담보 <b>취급 금지</b></li>
+            <li>보유 수는 수도권·규제지역 내 주택 기준(지방 주택 수 무관)</li>
+            <li>지방(비수도권) 담보 — 1억원 상한 미적용, 금융회사 자율</li>
+          </ul>
+        </article>
+        <article class="hl-limit-card">
+          <span class="hl-limit-no">②</span>
+          <h3>LTV × 담보평가액 − 선순위·임차</h3>
+          <p class="hl-limit-eq">담보평가액 × LTV − 선순위 채권최고액 − 임차보증금(또는 방공제)</p>
+          <ul>
+            <li>비규제지역 <b>LTV 70%</b></li>
+            <li>규제지역 — 10·15 강화 <b>40%</b> / 감독규정 원문 <b>50%</b>를 함께 표시</li>
+            <li>주택구입·생활안정자금 목적 주담대를 <b>합산</b>한 LTV가 기준 이내</li>
+          </ul>
+        </article>
+        <article class="hl-limit-card">
+          <span class="hl-limit-no">③</span>
+          <h3>방공제(소액임차보증금)</h3>
+          <ul>
+            <li>서울 <b>5,500만원</b></li>
+            <li>과밀억제권역(서울 제외)·세종·용인·화성·김포 <b>4,800만원</b></li>
+            <li>광역시(과밀·군 제외)·안산·광주·파주·이천·평택 <b>2,800만원</b></li>
+            <li>그 밖의 지역 <b>2,500만원</b> (주택임대차보호법 시행령 §10)</li>
+          </ul>
+        </article>
+        <article class="hl-limit-card">
+          <span class="hl-limit-no">④</span>
+          <h3>DSR 40% · 스트레스 금리</h3>
+          <ul>
+            <li>총대출 <b>1억원 초과</b> 시 적용 — 은행 <b>40%</b> · 2금융권 <b>50%</b></li>
+            <li>수도권·규제지역 스트레스 <b>+3.0%p</b> · 지방 <b>+0.75%p</b></li>
+            <li>수도권·규제지역 주담대 만기 <b>30년 이내</b> 제한</li>
+          </ul>
+        </article>
+      </div>
+      <div class="hl-limit-formula">
+        <span class="cap">최종 예상 한도 = 최소값</span>
+        min(LTV 여유, 수도권·규제지역 1억원 상한, DSR 한도) — 수도권·규제지역 내 2주택 이상이면 취급 금지
+      </div>
+      <div class="hl-limit-callout">
+        <strong>추가 주택 매수 금지 약정 — 위반하면 기한의 이익 상실</strong>
+        <p>1주택 세대가 생활안정자금 목적 주담대를 받으면 대출기간 동안 다른 신규 주택을 추가로 구입하지 않는 약정을 맺습니다(은행업감독규정 별표6 제9호).</p>
+        <p>약정을 어기고 주택을 구입하면 대출금을 바로 갚아야 하고(기한의 이익 상실), 향후 3년간 주택 관련 대출이 제한될 수 있습니다.</p>
+        <p>2025.6.27까지 금융회사 전산상 대출 신청접수를 완료한 차주 등은 종전 기준이 적용됩니다(공통 경과규정).</p>
+      </div>
+      <div class="help">
+        <p>이 계산기는 입력한 시세·채권최고액·임차보증금과 공개된 기준으로 산출한 참고값입니다.</p>
+        <p>실제 한도는 감정평가·기존 대출 잔액·세입자 확인·신용도·금융회사 여신심사위원회 예외에 따라 달라집니다.</p>
+      </div>
+    </section>
+
+    <section class="related" aria-labelledby="related-h">
+      <div class="related-head">
+        <h2 class="related-title" id="related-h">함께 많이 계산하는 도구</h2>
+        <a class="related-sub" href="index.html">전체 17종 →</a>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="home-loan-compare.html">
+          <span class="related-k">부동산·임대차</span>
+          <span class="related-name">내 집 마련 대출 통합 비교</span>
+          <span class="related-desc">신생아 특례·생애최초 디딤돌·보금자리론·시중은행 주담대의 금리와 월 납입액을 비교합니다.</span>
+          <span class="related-go">계산하기 →</span>
+        </a>
+        <a class="related-card" href="newborn-loan.html">
+          <span class="related-k">부동산·임대차</span>
+          <span class="related-name">신생아 특례대출 자격 · 금리</span>
+          <span class="related-desc">2년 내 출산 가구의 디딤돌·버팀목 자격과 소득별 금리표를 확인합니다.</span>
+          <span class="related-go">계산하기 →</span>
+        </a>
+        <a class="related-card" href="loan-repayment.html">
+          <span class="related-k">근로·생활금융</span>
+          <span class="related-name">대출 상환방식 총이자 비교</span>
+          <span class="related-desc">원리금균등·원금균등·만기일시의 첫 달 납입액과 총이자를 비교합니다.</span>
+          <span class="related-go">계산하기 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="detail" aria-labelledby="d1">
+      <div class="detail-block">
+        <div class="detail-label" id="d1">산출 근거</div>
+        <div class="detail-body">
+          <h3>세 가지 한도 중 가장 작은 값이 후순위 한도입니다</h3>
+          <p>기존 주택을 담보로 추가로 받는 생활안정자금 목적 주택담보대출(후순위)은 지역과 보유 주택 수로 자격을 먼저 보고,</p>
+          <p>그다음 <strong>① LTV 여유 ② 수도권·규제지역 1억원 상한 ③ DSR 한도</strong> 중 가장 작은 금액으로 정해집니다.</p>
+          <p>10·15 대책의 주택가격별 한도(15억원 이하 6억 · 15~25억원 4억 · 25억원 초과 2억원)는 주택구입 목적 주담대에만 적용되고,</p>
+          <p>생활안정자금 목적 주담대에는 적용되지 않습니다(금융위 2025.10.15 FAQ).</p>
+          <div class="formula-box">
+            <span class="cap">예상 LTV 여유</span>
+            담보평가액 × LTV − 선순위 채권최고액(또는 대출 잔액) − 임차보증금(또는 소액임차보증금 방공제)
+          </div>
+          <div class="formula-box">
+            <span class="cap">최종 예상 한도</span>
+            min(LTV 여유, 수도권·규제지역 1억원 상한, DSR 한도)
+            <br><small>수도권·규제지역 내 2주택 이상이면 취급 금지(0원). 지방 비수도권 담보는 1억원 상한을 적용하지 않습니다.</small>
+          </div>
+          <details class="fold" open>
+            <summary><span>적용 계산식 6단계</span><span class="fold-hint">입력값이 식에 그대로 반영됩니다</span></summary>
+            <ol class="steps" id="steps"></ol>
+          </details>
+          <h2 class="q">규제지역 LTV는 40%인가요, 50%인가요?</h2>
+          <p>두 자료가 서로 다른 숫자를 적고 있습니다. <strong>은행업감독규정 [별표 6] 제2호 가목</strong>은 담보인정비율을 70%(규제지역 50%) 이내로 정하고,</p>
+          <p>주택구입 목적과 생활안정자금 목적 주담대를 합산해 이 비율을 넘지 못하게 합니다.</p>
+          <p>반면 <strong>2025.10.15 대책 금융위 FAQ</strong>는 규제지역 주담대 LTV를 70%에서 40%로 강화했다고 답했고(무주택자·처분조건부 1주택자 기준),</p>
+          <p><strong>2026.8.13 금융 종합대책</strong>도 LTV를 규제지역 40%·비규제지역 70%로 유지한다고 밝혔습니다. 규제지역 생활안정자금 대출에 어느 비율을 적용하는지 FAQ가 직접 적지 않아,</p>
+          <p>이 계산기는 <strong>40%(10·15 강화 기준, 기본값)와 50%(감독규정 원문)</strong>을 함께 계산해 비교 카드에 모두 표시합니다.</p>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">실전 예시</div>
+        <div class="detail-body">
+          <h2 class="q">전세 6.1억이 낀 광명 14억 아파트, 후순위가 나오나요?</h2>
+          <p>금융위 6·27 대책 시행(2025.6.28) 이후 기준, 광명시는 규제지역(조정대상지역·투기과열지구)이며 수도권입니다.</p>
+          <p>시세 14억원·전세보증금 6.1억원·1주택·선순위 근저당 0원이면 LTV 40% 기준 5억 6,000만원에서 6억 1,000만원을 빼 <strong>−5,000만원(한도 0원)</strong>이고,</p>
+          <p>은행업감독규정 원문 LTV 50% 기준으로는 7억원에서 6억 1,000만원을 빼 <strong>최대 9,000만원</strong>(1억원 상한 이내)입니다.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>조건별 예상 후순위 한도 (연소득 6,000만원 · 금리 5.0% · 20년 · 1금융권 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">조건</th>
+                  <th scope="col" class="num">LTV 기준</th>
+                  <th scope="col" class="num">LTV 여유</th>
+                  <th scope="col" class="num">최종 예상 한도</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-key">
+                  <td>광명 · 시세 14억 · 전세 6.1억 · 1주택 · 선순위 0</td>
+                  <td class="num">40%</td>
+                  <td class="num">−5,000만원</td>
+                  <td class="num">0원</td>
+                </tr>
+                <tr class="is-key">
+                  <td>광명 · 시세 14억 · 전세 6.1억 · 1주택 · 선순위 0</td>
+                  <td class="num">50%</td>
+                  <td class="num">9,000만원</td>
+                  <td class="num">9,000만원</td>
+                </tr>
+                <tr>
+                  <td>서울 · 시세 10억 · 임차 없음 · 1주택 · 선순위 0</td>
+                  <td class="num">40%</td>
+                  <td class="num">4억원</td>
+                  <td class="num">1억원 (상한)</td>
+                </tr>
+                <tr>
+                  <td>지방 비규제 · 시세 5억 · 선순위 채권최고액 2억 · 1주택</td>
+                  <td class="num">70%</td>
+                  <td class="num">1억 5,000만원</td>
+                  <td class="num">1억 5,000만원</td>
+                </tr>
+                <tr>
+                  <td>수도권·규제지역 내 2주택 이상</td>
+                  <td class="num">—</td>
+                  <td class="num">—</td>
+                  <td class="num">취급 금지</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr><td colspan="4">지방 비규제 사례는 1억원 상한이 적용되지 않으며, DSR 40%(스트레스 +0.75%p) 한도 약 2억 8,500만원이 LTV 여유보다 커서 1억 5,000만원이 됩니다. 실제 결과는 금융회사 심사에 따라 달라집니다.</td></tr>
+              </tfoot>
+            </table>
+          </div>
+          <h2 class="q">전세 세입자가 있는 집은 왜 한도가 줄어드나요?</h2>
+          <p>임차인의 보증금은 담보주택에서 먼저 돌려줘야 하는 돈이라 LTV 한도에서 공제합니다.</p>
+          <p>세입자가 없거나 보증금이 작아도 은행은 소액임차보증금(방공제)을 공제하는 경우가 있어, 위 체크박스로 자동 적용해 확인할 수 있습니다.</p>
+          <p>전세보증금 반환 목적 대출은 별도 심사이며, 1금융권은 전세 세입자가 있는 후순위를 취급하지 않는 사례가 많습니다.</p>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">규제지역 현황</div>
+        <div class="detail-body">
+          <h3>2026.12.29 현재 규제지역 — 서울 25개구 + 경기 15곳</h3>
+          <p>2025.10.15 「주택시장 안정화 대책」으로 서울 전역(25개 자치구)과 경기 12개 지역이 조정대상지역·투기과열지구로 지정됐고(2025.10.16 효력),</p>
+          <p>2026.7.1 화성시 동탄구·용인시 기흥구·구리시가 추가 지정되어 경기 규제지역이 15곳으로 늘었습니다(국토교통부공고 제2026-882호·제2026-883호).</p>
+          <p>2026.12.17 주거정책심의위원회는 수도권 내 규제지역을 유지하고 토지거래허가구역을 연장(서울·경기 12곳 2027.6.30까지, 동탄·기흥·구리 2027.12.31까지)하기로 의결했습니다.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>규제지역 현황 (2026.12.29 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">대상 지역</th>
+                  <th scope="col">시행</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>서울</td>
+                  <td>25개 자치구 전역</td>
+                  <td>2025.10.16~ (유지)</td>
+                </tr>
+                <tr>
+                  <td>경기 12곳</td>
+                  <td>과천시, 광명시, 성남시 분당·수정·중원구, 수원시 영통·장안·팔달구, 안양시 동안구, 용인시 수지구, 의왕시, 하남시</td>
+                  <td>2025.10.16~ (유지)</td>
+                </tr>
+                <tr>
+                  <td>경기 추가 3곳</td>
+                  <td>화성시 동탄구, 용인시 기흥구, 구리시</td>
+                  <td>2026.7.1~ (유지)</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr><td colspan="3">성남·수원·용인·화성·안양은 시·구 일부만 지정된 곳이 있어 실제 주택의 행정구역(동·구)으로 확인해야 합니다. 규제지역은 반기마다 유지 여부를 재검토하므로 계약·대출 신청 전 국토교통부 공고를 다시 확인하세요.</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">1금융 vs 2금융</div>
+        <div class="detail-body">
+          <h3>1금융권과 2금융권, 무엇이 다른가요?</h3>
+          <p>2025.6.27 대책으로 은행의 자율관리 조치가 전 금융권 공통으로 확대되어, <strong>수도권·규제지역 1억원 상한과 2주택 이상 취급 금지는 2금융권에도 적용</strong>됩니다.</p>
+          <p>다만 DSR 규제비율은 은행권 40%, 2금융권 50%로 다르고, 금리 수준과 심사 기준은 금융회사마다 차이가 큽니다.</p>
+          <div class="table-wrap">
+            <table class="data">
+              <caption>1금융권과 2금융권 비교 (2026.12.29 기준)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">1금융권(은행)</th>
+                  <th scope="col">2금융권(저축은행·보험·캐피탈 등)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>DSR</td>
+                  <td>40%</td>
+                  <td>50% (업권별 규정)</td>
+                </tr>
+                <tr>
+                  <td>1억원 상한 · 2주택 이상 금지</td>
+                  <td>적용</td>
+                  <td>적용 (6·27 대책 전 금융권)</td>
+                </tr>
+                <tr>
+                  <td>세입자 확인</td>
+                  <td>임대차계약서·확정일자·대항력·보증금 잔액 확인. 전세 세입자가 있는 후순위는 취급을 꺼리는 경우가 많음</td>
+                  <td>현장 조사·세입자 보증금 확인 필요. 여신심사위원회 예외 인정 가능</td>
+                </tr>
+                <tr>
+                  <td>금리</td>
+                  <td>상대적으로 낮음</td>
+                  <td>신용도·담보에 따라 높은 편</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>세입자의 임대차계약서·확정일자·전입(대항력)·보증금 잔액은 대출 심사에서 직접 확인합니다. 세입자 동의·계좌 확인이 필요할 수 있으므로 미리 준비하세요.</p>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">출처 · 기준일</div>
+        <div class="detail-body">
+          <h3>법령·고시·보도자료 원문 (기준일 2026.12.29)</h3>
+          <p>계산 기준이 되는 공식 자료입니다. 개정이 있으면 아래 원문을 먼저 확인하세요.</p>
+          <ul class="sources">
+            <li><span class="src-name">금융위원회 2025.6.27 보도자료 「긴급 가계부채 점검회의 — 수도권 중심의 가계부채 관리 강화 방안」</span><a href="https://www.fsc.go.kr/no010101/84824" target="_blank" rel="noopener">원문 보기</a></li>
+            <li><span class="src-name">금융위원회 2025.6.27 가계대출 관리 강화 방안 FAQ</span><a href="https://www.fsc.go.kr/po020201/84825" target="_blank" rel="noopener">원문 보기</a></li>
+            <li><span class="src-name">국토교통부 2025.10.15 「주택시장 안정화 대책」 보도자료</span><a href="https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95091308" target="_blank" rel="noopener">원문 보기</a></li>
+            <li><span class="src-name">금융위원회 2025.10.17 「10.15 주택시장 안정화 대책」 FAQ</span><a href="https://www.fsc.go.kr/po020201/85466" target="_blank" rel="noopener">원문 보기</a></li>
+            <li><span class="src-name">금융위원회 2025.10.15 대출수요 관리 방안 FAQ (생활안정자금 목적 주담대는 주택가격별 한도 미적용)</span><a href="https://www.fsc.go.kr/po020201/85518" target="_blank" rel="noopener">원문 보기</a></li>
+            <li><span class="src-name">국토교통부 2026.6.30 보도참고 「투기과열지구 및 조정대상지역 추가 지정」(공고 제2026-882·883호)</span><a href="https://www.molit.go.kr/USR/NEWS/m_72/dtl.jsp?id=95092167" target="_blank" rel="noopener">원문 보기</a></li>
+            <li><span class="src-name">국토교통부 2026.12.18 참고 「수도권 내 규제지역 유지 및 토지거래허가구역 6개월 연장」</span><a href="https://www.molit.go.kr/USR/NEWS/m_71/dtl.jsp?id=95092762" target="_blank" rel="noopener">원문 보기</a></li>
+            <li><span class="src-name">금융위원회 2026.8.13 「부동산 시장 안정을 위한 금융 종합대책」 (LTV 40/70% · DSR 40/50% 유지)</span><a href="https://www.fsc.go.kr/comm/getFile?fileNo=3&amp;fileTy=ATTACH&amp;srvcId=BBSTY1&amp;upperNo=87542" target="_blank" rel="noopener">원문 보기</a></li>
+            <li><span class="src-name">은행업감독규정 [별표 6] 주택 관련 담보대출 등에 대한 리스크관리기준 (2026.1.2 개정)</span><a href="https://www.law.go.kr/LSW/admRulBylInfoPLinkR.do?admRulSeq=2100000285624&amp;bylBrNo=00&amp;bylCls=BE&amp;bylNo=0006" target="_blank" rel="noopener">원문 보기</a></li>
+            <li><span class="src-name">주택임대차보호법 시행령 제10조(보증금 중 일정액의 범위 등 — 방공제)</span><a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1023847897" target="_blank" rel="noopener">원문 보기</a></li>
+            <li><span class="src-name">수도권정비계획법 시행령 [별표 1] 과밀억제권역의 범위</span><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=172069077" target="_blank" rel="noopener">원문 보기</a></li>
+            <li><span class="src-name">국가법령정보센터</span><a href="https://www.law.go.kr/" target="_blank" rel="noopener">원문 보기</a></li>
+          </ul>
+          <p class="help">기준일 2026.12.29 · 법령·고시·공고가 바뀌면 이 페이지의 상수와 기준일을 먼저 갱신합니다.</p>
+        </div>
+      </div>
+
+      <div class="detail-block">
+        <div class="detail-label">자주 묻는 질문</div>
+        <div class="detail-body">
+          <h3>계산 전에 확인하는 7가지</h3>
+          <div class="faq">
+            <details open>
+              <summary><span class="q">Q1</span>전세 세입자가 있는 집도 후순위 생활안정자금 대출이 되나요?</summary>
+              <div class="a">
+                <p>제도상 가능하지만 LTV 여유에서 전세보증금을 빼기 때문에 한도가 크게 줄거나 0원이 될 수 있습니다.</p>
+                <p>광명 14억원·전세 6.1억원·1주택이면 LTV 40% 기준 5억 6,000만원 − 6억 1,000만원 = <strong>−5,000만원(0원)</strong>, 감독규정 원문 50% 기준 7억원 − 6억 1,000만원 = <strong>9,000만원</strong>입니다.</p>
+                <p>1금융권은 전세 세입자가 있는 후순위를 잘 취급하지 않는 경우가 많고, 임대차계약서·확정일자·대항력·보증금 잔액 등 세입자 확인 조사가 필요합니다.</p>
+              </div>
+            </details>
+            <details>
+              <summary><span class="q">Q2</span>수도권·규제지역에서 2주택 이상이면 왜 안 되나요?</summary>
+              <div class="a">
+                <p>2025.6.27 금융위원회 대책으로 2025.6.28부터 수도권·규제지역 내 주택을 2채 이상 보유한 차주에 대해서는 해당 주택들을 담보로 한 생활안정자금 목적 주담대 취급이 금지됩니다.</p>
+                <p>보유 주택 수는 수도권·규제지역 내 주택 기준이며 지방 소재 주택 수는 무관합니다. 다만 금융회사에 따라 전국 보유 수로 심사하는 경우가 있어 기관 확인이 필요합니다.</p>
+              </div>
+            </details>
+            <details>
+              <summary><span class="q">Q3</span>1억원 상한은 어느 지역에 적용되나요?</summary>
+              <div class="a">
+                <p>담보주택이 수도권(서울·인천·경기) 또는 규제지역이면 1주택 최대 1억원이고, 해당 지역 내 2주택 이상이면 취급 금지입니다.</p>
+                <p>지방(비수도권, 규제지역 밖) 소재 주택을 담보로 하면 1억원 상한이 적용되지 않고 금융회사가 자율로 정합니다.</p>
+                <p>10·15 대책의 주택가격별 한도(6억·4억·2억원)는 주택구입 목적 주담대에만 적용되며 생활안정자금 목적 주담대에는 적용되지 않습니다.</p>
+              </div>
+            </details>
+            <details>
+              <summary><span class="q">Q4</span>규제지역 LTV는 40%인가요, 50%인가요?</summary>
+              <div class="a">
+                <p>은행업감독규정 별표6 제2호 가목은 70%(규제지역 50%) 이내로 정하고, 10·15 대책 FAQ와 2026.8.13 금융 종합대책은 규제지역 주담대 LTV 40%를 적용·유지한다고 밝힙니다.</p>
+                <p>생활안정자금 목적 대출에 어느 비율을 적용하는지 FAQ가 직접 적지 않아, 이 계산기는 두 기준을 함께 계산합니다.</p>
+              </div>
+            </details>
+            <details>
+              <summary><span class="q">Q5</span>DSR 40%와 스트레스 금리는 어떻게 적용되나요?</summary>
+              <div class="a">
+                <p>총대출액(신청금액 포함)이 1억원을 초과하면 은행권 DSR 40%, 2금융권 DSR 50% 안에서 취급해야 합니다.</p>
+                <p>수도권·규제지역 주택담보대출은 스트레스 금리 +3.0%p, 지방은 +0.75%p를 더해 상환액을 계산합니다.</p>
+                <p>2025.6.28부터 수도권·규제지역 주택담보대출 만기는 30년 이내로 제한됩니다(선택한 만기가 40년이면 30년으로 계산).</p>
+              </div>
+            </details>
+            <details>
+              <summary><span class="q">Q6</span>대출 후 지켜야 할 약정과 위반 시 불이익은?</summary>
+              <div class="a">
+                <p>1주택 세대는 대출기간 동안 다른 신규 주택을 추가 구입하지 않는 약정을 맺습니다(은행업감독규정 별표6 제9호).</p>
+                <p>약정을 어기면 기한의 이익이 상실되어 대출금을 바로 갚아야 하고, 향후 3년간 주택 관련 대출이 제한될 수 있습니다.</p>
+                <p>2주택 이상 세대의 생활안정자금 대출에도 같은 약정이 붙습니다(별표6 제10호).</p>
+              </div>
+            </details>
+            <details>
+              <summary><span class="q">Q7</span>1금융권과 2금융권은 무엇이 다른가요?</summary>
+              <div class="a">
+                <p>1억원 상한과 2주택 이상 취급 금지는 6·27 대책으로 1·2금융권에 모두 적용됩니다.</p>
+                <p>DSR은 은행권 40%, 2금융권 50%로 다르고, 2금융권은 금리가 높은 편이며 세입자 확인 현장 조사와 여신심사위원회 예외 인정이 이뤄질 수 있습니다.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer" style="border-top:1px solid var(--line); margin-top:8px">
+        <span class="disclaimer-mark">모의 계산</span>
+        <div class="disclaimer-body">
+          <p>이 계산기는 2026.12.29 기준 금융위원회·국토교통부 보도자료, 은행업감독규정 별표6, 주택임대차보호법 시행령 제10조를 바탕으로 산출한 참고값입니다.</p>
+          <p>실제 취급 가능 여부·금리·한도는 금융회사 심사, 감정평가, 기존 대출 잔액, 세입자 확인, 신용도, 여신심사위원회 예외에 따라 달라질 수 있습니다.</p>
+          <p>규제지역·LTV·DSR 기준은 반기마다 변경될 수 있으므로 대출 신청 전 금융회사와 국토교통부 공고를 반드시 확인하세요.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="mbar" id="mbar" data-target=".total" role="region" aria-label="모바일 결과 요약">
+  <div class="wrap mbar-in">
+    <div class="mbar-k">
+      <span class="mbar-label" id="mbar-label">예상 후순위 한도</span>
+      <span class="mbar-v" id="mbar-v">100,000,000원</span>
+    </div>
+    <button class="mbar-go" type="button">명세서 보기 <span aria-hidden="true">↓</span></button>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-in">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="6" fill="#2563EB"/><path d="M6 5.8h8M6 9.2h8M6 12.6h4.6" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span class="brand-text"><span class="brand-name">셈판</span><span class="brand-sub">세무·주거 계산노트</span></span>
+        </a>
+        <p class="footer-note">법령과 고시를 기준으로 산출 과정을 공개하는 실무형 계산 노트. 2026년 귀속·대출 기준 2026.12.29로 관리합니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4>계산기</h4>
+        <a href="sub-loan-limit.html">후순위 · 생활안정자금 대출 한도</a>
+        <a href="home-loan-compare.html">내 집 마련 대출 통합 비교</a>
+        <a href="newborn-loan.html">신생아 특례대출</a>
+        <a href="loan-repayment.html">대출 상환방식</a>
+        <a href="move-in-budget.html">이사 · 입주 필요 현금</a>
+        <a href="index.html">전체 17종 보기</a>
+      </div>
+      <div class="footer-col">
+        <h4>정책·안내</h4>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="terms.html">이용약관</a>
+        <a href="disclaimer.html">모의 계산 면책</a>
+        <a href="sitemap.xml">사이트맵</a>
+      </div>
+      <div class="footer-col">
+        <h4>기준·출처</h4>
+        <a href="https://www.fsc.go.kr/" rel="noopener" target="_blank">금융위원회</a>
+        <a href="https://www.molit.go.kr/" rel="noopener" target="_blank">국토교통부</a>
+        <a href="https://www.law.go.kr/" rel="noopener" target="_blank">국가법령정보센터</a>
+        <a href="https://www.kfb.or.kr/" rel="noopener" target="_blank">은행연합회</a>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <span class="disclaimer-mark">모의 계산</span>
+      <p><strong>본 사이트의 모든 계산 결과는 참고값입니다.</strong> 이용자가 입력한 값과 공개된 법령·고시를 기준으로 산출한 모의 계산이며, 실제 세액·대출 심사·법적 효력은 개별 소득, 계약 조건, 기관 심사에 따라 달라질 수 있습니다. 계약·신고·대출 실행 전에는 반드시 국가법령정보센터의 조문과 금융위원회·금융기관의 최신 기준을 확인하십시오. 본 사이트는 계산 결과의 활용으로 발생한 손해에 대해 법적 책임을 지지 않습니다.</p>
+    </div>
+    <div class="copyright">© 2026 셈판 · 세무·주거 계산노트 · 기준일 2026.12.29</div>
+  </div>
+</footer>
+<script src="data/constants-2026.js"></script>
+<script src="assets/site.js?v=20261225-4"></script>
+<script src="assets/calc-kit.js"></script>
+<script src="assets/sub-loan-calc.js"></script>
+<script src="assets/sub-loan-limit.js"></script>
+</body>
+</html>
