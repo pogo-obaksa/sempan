@@ -8,7 +8,7 @@
   var NL = C.newbornLoan;
 
   function typeNow() {
-    var btn = document.querySelector('.segmented button[aria-selected="true"]');
+    var btn = document.querySelector('.segmented button[data-mode][aria-selected="true"]');
     return btn ? btn.getAttribute('data-mode') : 'didimdol';
   }
 
@@ -52,9 +52,9 @@
 
     var checks = [
       { who: '출산', req: '2년 내 출산 (2023.1.1 이후 출생아)', ok: birth, note: birth ? '출생아 있음' : '출생아 없음' },
-      { who: '소득', req: (dual ? '맞벌이' : '외벌이') + ' ' + S.korean(incomeLimit) + ' 이하', ok: income <= incomeLimit, note: '신청 소득 ' + S.korean(income) },
-      { who: '자산', req: '순자산 ' + S.korean(assetLimit) + ' 이하', ok: asset <= assetLimit, note: '신청 순자산 ' + S.korean(asset) },
-      { who: '주택', req: isD ? '주택가격 9억원 이하' : '보증금 ' + S.korean(priceLimit) + ' 이하', ok: price <= priceLimit, note: (isD ? '주택가격 ' : '보증금 ') + S.korean(price) },
+      { who: '소득', req: (dual ? '맞벌이' : '외벌이') + ' ' + S.korean(incomeLimit) + ' 이하', ok: income > 0 && income <= incomeLimit, note: income > 0 ? '신청 소득 ' + S.korean(income) : '미입력' },
+      { who: '자산', req: '순자산 ' + S.korean(assetLimit) + ' 이하', ok: asset > 0 && asset <= assetLimit, note: asset > 0 ? '신청 순자산 ' + S.korean(asset) : '미입력' },
+      { who: '주택', req: isD ? '주택가격 9억원 이하' : '보증금 ' + S.korean(priceLimit) + ' 이하', ok: price > 0 && price <= priceLimit, note: price > 0 ? (isD ? '주택가격 ' : '보증금 ') + S.korean(price) : '미입력' },
       { who: '무주택', req: '무주택 세대', ok: nohouse, note: nohouse ? '세대 전원 무주택' : '주택 보유' }
     ];
     var okCount = checks.filter(function (c) { return c.ok; }).length;
@@ -109,6 +109,9 @@
       words = '<strong>' + miss.join('·') + '</strong> 요건이 맞지 않아 신청이 어렵습니다. ' +
         '그래도 조건을 바꿨을 때의 금리·상환액은 위와 같이 계산됩니다.';
       K.verdict(words, 'is-note');
+    } else if (loan <= 0) {
+      words = '자격 요건 <strong>' + checks.length + '가지를 모두 충족</strong>합니다. 대출금액을 입력하면 월 상환액과 총 이자를 계산합니다.';
+      K.verdict(words, 'is-ok');
     } else {
       words = '자격 요건 <strong>' + checks.length + '가지를 모두 충족</strong>합니다. 적용 금리 연 ' + rate + '%로 ' + years + '년 원리금균등 상환 시 월 <strong>' +
         S.won(monthly) + '</strong>, 총 이자는 ' + S.won(interest) + '입니다.';
@@ -124,7 +127,7 @@
     $('steps').innerHTML = K.steps([
       { t: '출산·무주택 요건', e: (birth ? '2023.1.1 이후 출생아 <b>충족</b>' : '출생아 <b>없음</b>') + ' · ' + (nohouse ? '무주택 <b>충족</b>' : '무주택 <b>미충족</b>'),
         w: '신생아 특례대출은 2년 내 출산한 무주택 세대가 대상입니다.' },
-      { t: '소득 요건', e: (dual ? '맞벌이 2억' : '외벌이 1.3억') + ' 이하 → ' + S.comma(income) + '원 ' + (income <= incomeLimit ? '<b>충족</b>' : '<b>초과</b>'),
+      { t: '소득 요건', e: (dual ? '맞벌이 2억' : '외벌이 1.3억') + ' 이하 → ' + (income > 0 ? S.comma(income) + '원 ' + (income <= incomeLimit ? '<b>충족</b>' : '<b>초과</b>') : '<b>미입력</b>'),
         w: '맞벌이는 부부 각각 1억 3천만원 이하 조건이 함께 붙습니다.' },
       { t: '자산·주택 요건', e: '순자산 ' + S.comma(assetLimit) + ' · ' + (isD ? '주택가격 9억' : '보증금 ' + S.comma(priceLimit)) + ' 이하',
         w: '디딤돌과 버팀목의 순자산·주택가격 기준이 서로 다릅니다.' },

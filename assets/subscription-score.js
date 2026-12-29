@@ -76,14 +76,17 @@
     gauge('g-account-fill', 'g-account-pct', a, CY.accountMax);
 
     var base = CY.income[household] || CY.income['3'];
-    var incomeLimit = Math.round(base * incomePct / 100);
-    $('income-ref').innerHTML = CY.incomeYear + '년도 도시근로자 월평균소득(가구원 ' + household + '인) ' +
-      S.comma(base) + '원 × ' + incomePct + '% = <strong>월 ' + S.comma(incomeLimit) + '원 이하</strong>';
+    var incomeOver = incomePct > 160;
+    var incomeLimit = Math.round(base * Math.min(incomePct, 160) / 100);
+    $('income-ref').innerHTML = incomeOver
+      ? CY.incomeYear + '년도 도시근로자 월평균소득(가구원 ' + household + '인) ' + S.comma(base) + '원 기준 → <strong>160% 초과 (월 ' + S.comma(incomeLimit) + '원 초과)</strong> · 특별공급 소득 기준 밖'
+      : CY.incomeYear + '년도 도시근로자 월평균소득(가구원 ' + household + '인) ' +
+        S.comma(base) + '원 × ' + incomePct + '% = <strong>월 ' + S.comma(incomeLimit) + '원 이하</strong>';
 
     var married7 = marry === 'married7';
-    var married = marry !== 'single';
-    var incomeOk = incomePct <= 160;
-    var incomeOkPriority = incomePct <= 120;
+    /* 신생아 특공은 혼인 중이거나 미혼 출산(한부모) 가구도 포함 */
+    var married = (marry !== 'single') || baby;
+    var incomeOk = incomePct <= 160;       // 160% 초과 선택지는 기준 밖
 
     var rows = [];
     rows.push('<li><span class="who">신혼부부</span><span class="req">혼인 7년 이내' +
@@ -133,7 +136,9 @@
         w: '6개월 미만 1점, 6개월~1년 2점, 이후 1년마다 1점, 15년 이상 17점.' },
       { t: '가점 합계', e: h + ' + ' + d + ' + ' + a + ' = <b>' + total + '점</b>',
         w: '배우자 통장 가입기간의 50%를 최대 3점까지 더할 수 있습니다(합산 17점 한도).' },
-      { t: '특별공급 소득 기준', e: '월평균소득 ' + S.comma(base) + '원의 <b>' + incomePct + '%</b> = ' + S.comma(incomeLimit) + '원',
+      { t: '특별공급 소득 기준', e: incomeOver
+        ? '월평균소득 ' + S.comma(base) + '원의 160% = ' + S.comma(incomeLimit) + '원 초과 → <b>기준 밖</b>'
+        : '월평균소득 ' + S.comma(base) + '원의 <b>' + incomePct + '%</b> = ' + S.comma(incomeLimit) + '원',
         w: '가구원 수와 비율에 따라 금액이 달라집니다. 모집공고문의 기준 연도를 확인하세요.' }
     ]);
 
@@ -141,7 +146,7 @@
     K.copy('[청약 가점 · ' + C.meta.asOfLabel + ' 기준]\n' +
       '무주택 ' + years + '년 ' + h + '점 · 부양가족 ' + deps + '명 ' + d + '점 · 통장 ' + acc + '년 ' + a + '점\n' +
       '합계 ' + total + ' / ' + CY.max + '점\n' +
-      '특별공급 소득 기준 ' + incomePct + '% = 월 ' + S.comma(incomeLimit) + '원');
+      '특별공급 소득 기준 ' + (incomeOver ? '160% 초과' : incomePct + '% = 월 ' + S.comma(incomeLimit) + '원'));
   }
 
   ['c-homeless', 'c-account'].forEach(function (id) {

@@ -477,10 +477,13 @@
     if (ctx.price > N.priceLimit) fails.push('주택가격 ' + korean(ctx.price) + ' > 9억');
 
     var areaOk = ctx.area > 0 && (ctx.area <= N.areaLimit || (ctx.region === 'local' && ctx.area <= N.areaLimitLocal));
-    if (!areaOk) {
+    if (ctx.area <= 0) {
+      fails.push('전용면적을 입력하세요');
+    } else if (!areaOk) {
       fails.push('전용면적 ' + comma(ctx.area) + '㎡ > 85㎡' + (ctx.region === 'local' ? '' : ' (비수도권 읍·면만 100㎡)'));
     }
     if (ctx.price <= 0) warnings.push('주택가격을 입력하세요');
+    if (ctx.income <= 0) warnings.push('연소득을 입력하세요');
 
     var ltv = (ctx.firstHome && ctx.region === 'local') ? N.ltvFirstLocal : N.ltv;
     var ltvLimit = ctx.price * ltv;
@@ -620,11 +623,14 @@
         + (mode === 'general' && ctx.isSingle ? '(미혼 단독)' : (priceLimit >= D.priceLimitNewlywed ? '(신혼)' : '')));
     }
     var areaOk = ctx.area > 0 && (ctx.area <= areaLimit || (ctx.region === 'local' && ctx.area <= areaLimitLocal));
-    if (!areaOk) {
+    if (ctx.area <= 0) {
+      fails.push('전용면적을 입력하세요');
+    } else if (!areaOk) {
       fails.push('전용면적 ' + comma(ctx.area) + '㎡ > ' + areaLimit + '㎡'
         + (ctx.region === 'local' ? '' : ' (비수도권 읍·면 ' + areaLimitLocal + '㎡까지)'));
     }
     if (ctx.price <= 0) warnings.push('주택가격을 입력하세요');
+    if (ctx.income <= 0) warnings.push('연소득을 입력하세요');
 
     /* 금리 */
     /* 체증식 분할상환은 고정금리만 선택 가능(공식) → 만기까지 고정(+0.30%p) 자동 적용 */
@@ -737,6 +743,7 @@
     }
     if (ctx.price > B.priceLimit) fails.push('주택가격 ' + korean(ctx.price) + ' > 6억');
     if (ctx.price <= 0) warnings.push('주택가격을 입력하세요');
+    if (ctx.income <= 0) warnings.push('연소득을 입력하세요');
 
     var cap = ctx.firstHome ? B.cap.first : B.cap.general;
     /* LTV·DTI: 생애최초·실수요자(무주택·6억 이하·소득 7천 이하)는 규제지역에서도 차감 없음.
@@ -861,6 +868,7 @@
     var maxLoan = floorMan(Math.min(ctx.price, ltvLimit, priceCap, dsrLimit));
 
     if (ctx.price <= 0) warnings.push('주택가격을 입력하세요');
+    if (ctx.income <= 0) warnings.push('연소득을 입력하세요');
     if (ctx.regulated && !ctx.firstHome) warnings.push('규제지역 무주택 LTV 40% 적용');
     if (ctx.regulated && priceCap < Infinity && priceCap <= maxLoan + 1) {
       notes.push('주택가격별 상한 ' + korean(priceCap) + ' 적용(시가 15억 이하 6억·25억 이하 4억·초과 2억)');

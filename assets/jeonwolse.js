@@ -91,7 +91,9 @@
         { t: '시장 전환율 비교', e: S.comma(diff) + ' × ' + market + '% ÷ 12 = <b>' + S.comma(monthlyMarket) + '원</b>', w: '법정 상한과의 차액: 월 ' + S.comma(monthlyDelta) + '원 · 연 ' + S.comma(annualDelta) + '원' }
       ];
 
-      if (dep >= jeonse) {
+      if (jeonse <= 0) {
+        setVerdict('전세보증금을 입력하면 법정 전환율 ' + LEGAL + '% 기준 월세 상한을 계산합니다.', 'is-note');
+      } else if (dep >= jeonse) {
         setVerdict('반전세 보증금이 전세보증금과 같거나 커서 월세로 전환할 금액이 없습니다. 두 보증금을 확인하세요.', 'is-note');
       } else if (monthlyMarket > monthlyLegal) {
         setVerdict('시장 전환율 ' + market + '%로 계산하면 월 ' + S.won(monthlyMarket) + '입니다. 법정 상한보다 월 <strong>' + S.comma(monthlyDelta) + '원</strong>(연 ' + S.won(annualDelta) + ') 높습니다. 법정 상한을 넘는 요구는 효력이 없습니다.');
@@ -221,6 +223,8 @@
     }
 
     $('report-title').textContent = TITLES[state.mode];
+    var metaBadge = document.querySelector('.report-meta .receipt-badge');
+    if (metaBadge) metaBadge.textContent = state.mode === 'renew' ? '갱신 상한' : (state.mode === 'toJeonse' ? '환산 보증금' : '법정 월세');
     $('total-cap').textContent = TOTAL_CAPS[state.mode][0];
     $('total-tag').textContent = renewTag || TOTAL_CAPS[state.mode][1];
     $('total-amount').innerHTML = S.comma(total) + '<span class="won">원</span>';

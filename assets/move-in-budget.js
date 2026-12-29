@@ -72,13 +72,14 @@
     var deal = state.mode === 'monthly' ? price + monthly * mult : price;
 
     var contract = Math.round(price * 0.1);
-    var balance = Math.max(0, deal - contract - loan);
+    /* 잔금은 월세 거래에서도 보증금(price) 기준 — 월세 × 100 환산액은 중개보수 계산에만 쓴다 */
+    var balance = Math.max(0, price - contract - loan);
     var feeInfo = brokerFee(deal, state.mode === 'sale' ? 'sale' : 'lease');
     var vat = Math.round(feeInfo.fee * B.vat);
     var stamp = state.mode === 'sale'
       ? ((state.type === 'house' && price <= C.stamp.housingExemptUpTo) ? 0 : stampTax(price))
       : 0;
-    var deed = state.mode === 'sale' ? Math.round(price * 0.0024 + 300000) : 0;
+    var deed = (state.mode === 'sale' && price > 0) ? Math.round(price * 0.0024 + 300000) : 0;
     var guarantee = insure ? Math.round(price * gRate / 100 * C.guarantee.years) : 0;
     var firstRent = state.mode === 'monthly' ? monthly : 0;
 
@@ -95,7 +96,7 @@
     $('report-rows').innerHTML =
       K.row('거래금액' + (state.mode === 'monthly' ? ' (보증금 + 월세 × ' + mult + ')' : ''), S.comma(deal)) +
       K.row('계약금 (10%)', S.comma(contract)) +
-      K.row('잔금 (거래금액 − 계약금 − 대출)', S.comma(balance)) +
+      K.row('잔금 (' + (state.mode === 'monthly' ? '보증금' : '거래금액') + ' − 계약금 − 대출)', S.comma(balance)) +
       K.row('대출 예정액', '− ' + S.comma(loan), { sub: true }) +
       '<div class="dashed" style="margin:6px 0"></div>' +
       K.row('중개보수 상한 (' + (feeInfo.rate * 100).toFixed(1) + '%' + (feeInfo.capped ? ' · 한도 적용' : '') + ')', S.comma(feeInfo.fee)) +
@@ -119,20 +120,25 @@
     $('cmp-balance-d').textContent = '잔금 ' + S.comma(balance) + ' + 부대비용 ' + S.comma(feeInfo.fee + vat + deed + guarantee + reserve + firstRent);
 
     var words = [];
-    if (state.mode === 'sale' && state.type === 'house') {
-      words.push('취득세(지방교육세 포함) 약 <strong>' + S.won(acquisitionTax(price)) +
-        '</strong>는 잔금일에 별도 납부합니다. 이 계산기의 합계에는 넣지 않았습니다.');
-    } else if (state.mode === 'sale') {
-      words.push('오피스텔 취득세는 주택과 다른 세율(4.6% 등)이 적용될 수 있어 이 계산에 넣지 않았습니다. 잔금 전 세율을 따로 확인하세요.');
+    if (price <= 0 && !(state.mode === 'monthly' && monthly > 0)) {
+      words.push('매매가(또는 보증금)를 입력하면 계약일·잔금일 필요 현금과 중개보수를 계산합니다.');
+      K.verdict(words.join(' '), 'is-note');
     } else {
-      words.push('인지세는 임대차 계약서에 붙지 않습니다. 전세보증금반환보증 보증료는 계약기간 ' +
-        C.guarantee.years + '년치를 한 번에 내는 금액입니다.');
+      if (state.mode === 'sale' && state.type === 'house') {
+        words.push('취득세(지방교육세 포함) 약 <strong>' + S.won(acquisitionTax(price)) +
+          '</strong>은 잔금일에 별도 납부합니다. 이 계산기의 합계에는 넣지 않았습니다.');
+      } else if (state.mode === 'sale') {
+        words.push('오피스텔 취득세는 주택과 다른 세율(4.6% 등)이 적용될 수 있어 이 계산에 넣지 않았습니다. 잔금 전 세율을 따로 확인하세요.');
+      } else {
+        words.push('인지세는 임대차 계약서에 붙지 않습니다. 전세보증금반환보증 보증료는 계약기간 ' +
+          C.guarantee.years + '년치를 한 번에 내는 금액입니다.');
+      }
+      if (feeInfo.capped) {
+        words.push('중개보수는 법정 한도액 ' + S.won(feeInfo.cap) + '이 적용됩니다.');
+      }
+      words.push('중개보수는 상한요율일 뿐이며, 실제 금액은 이 범위 안에서 협의해 정합니다.');
+      K.verdict(words.join(' '), state.mode === 'sale' ? 'is-note' : 'is-ok');
     }
-    if (feeInfo.capped) {
-      words.push('중개보수는 법정 한도액 ' + S.won(feeInfo.cap) + '이 적용됩니다.');
-    }
-    words.push('중개보수는 상한요율일 뿐이며, 실제 금액은 이 범위 안에서 협의해 정합니다.');
-    K.verdict(words.join(' '), state.mode === 'sale' ? 'is-note' : 'is-ok');
 
     $('steps').innerHTML = K.steps([
       { t: '거래금액 확정', e: state.mode === 'monthly'

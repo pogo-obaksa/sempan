@@ -9,6 +9,7 @@
   var RC = C.rentCredit;
 
   function creditRate(salary) {
+    if (!(salary > 0)) return 0;          // 총급여 미입력·0원이면 공제 미반영
     if (salary <= RC.highSalaryLimit) return RC.highRate;
     if (salary <= RC.salaryLimit) return RC.lowRate;
     return 0;
@@ -16,7 +17,9 @@
 
   function render() {
     var jeonse = K.money('j-jeonse');
-    var loan = Math.min(K.money('j-loan'), jeonse);
+    var loanRaw = K.money('j-loan');
+    var loan = Math.min(loanRaw, jeonse);
+    var loanClamped = jeonse > 0 && loanRaw > jeonse;
     var loanRate = K.pct('j-loan-rate', 4.0);
     var deposit = K.money('j-deposit');
     var monthly = K.money('j-monthly');
@@ -83,15 +86,24 @@
     var cheaper = yearlyDiff > 0 ? '반전세' : (yearlyDiff < 0 ? '전세' : '두 조건');
     var diffAbs = Math.abs(Math.round(yearlyDiff));
 
-    if (monthly <= 0 && deposit <= 0) {
-      K.verdict('반전세 조건을 입력하면 전세와의 실질 주거비 차이와 손익분기 월세를 계산합니다.', 'is-note');
+    var extraNote = loanClamped ? ' 전세대출이 전세보증금보다 커서 보증금 전액(' + S.won(jeonse) + ')으로 맞췄습니다.' : '';
+    if (jeonse <= 0) {
+      K.verdict('전세보증금을 입력하면 전세와 반전세의 실질 주거비 차이와 손익분기 월세를 계산합니다.', 'is-note');
+    } else if (monthly <= 0 && deposit <= 0) {
+      K.verdict('반전세 조건을 입력하면 전세와의 실질 주거비 차이와 손익분기 월세를 계산합니다.' + extraNote, 'is-note');
     } else if (Math.abs(yearlyDiff) < 1000) {
-      K.verdict('두 조건의 연 실질 주거비가 사실상 같습니다. 보증금 반환 위험·계약 기간·금리 변동을 함께 보세요.', 'is-note');
+      K.verdict('두 조건의 연 실질 주거비가 사실상 같습니다. 보증금 반환 위험·계약 기간·금리 변동을 함께 보세요.' + extraNote, 'is-note');
+    } else if (breakeven <= 0) {
+      K.verdict('<strong>' + cheaper + '가 연 ' + S.won(diffAbs) + ' (월 ' + S.comma(Math.round(diffAbs / 12)) +
+        '원) 유리</strong>합니다. 반전세 보증금 기회비용(연 ' + S.won(oppWolse) + ')만으로도 전세 연 실질 주거비(연 ' + S.won(Math.round(costJeonse)) +
+        ')를 넘어서, 월세가 붙을수록 전세가 더 유리합니다.' +
+        (useCredit ? ' 월세 세액공제 ' + S.comma(credit) + '원을 반영했습니다.' : '') + extraNote,
+        yearlyDiff > 0 ? 'is-ok' : '');
     } else {
       K.verdict('<strong>' + cheaper + '가 연 ' + S.won(diffAbs) + ' (월 ' + S.comma(Math.round(diffAbs / 12)) +
-        '원) 유리</strong>합니다. 현재 월세 ' + S.won(monthly) + '는 손익분기 월세 ' + S.won(breakeven) +
+        '원) 유리</strong>합니다. 현재 월세 ' + S.won(monthly) + '은 손익분기 월세 ' + S.won(breakeven) +
         (monthly <= breakeven ? '보다 낮습니다.' : '보다 높습니다.') +
-        (useCredit ? ' 월세 세액공제 ' + S.comma(credit) + '원을 반영했습니다.' : ''),
+        (useCredit ? ' 월세 세액공제 ' + S.comma(credit) + '원을 반영했습니다.' : '') + extraNote,
         yearlyDiff > 0 ? 'is-ok' : '');
     }
 
@@ -100,7 +112,7 @@
         w: '대출로 마련한 금액을 뺀, 내 돈이 묶이는 부분입니다.' },
       { t: '전세 연 비용', e: '대출이자 ' + S.comma(interest) + ' + 기회비용 ' + S.comma(oppJeonse) + ' = <b>' + S.comma(costJeonse) + '원</b>',
         w: '기회비용은 자기자본을 다른 곳에 두었다면 받을 수 있었던 수익(연 ' + opp + '%)입니다.' },
-      { t: '월세 세액공제 요건', e: '총급여 ' + S.comma(salary) + '원 → 공제율 <b>' + (rate * 100) + '%</b>',
+      { t: '월세 세액공제 요건', e: salary > 0 ? '총급여 ' + S.comma(salary) + '원 → 공제율 <b>' + (rate * 100) + '%</b>' : '총급여 미입력 → 공제율 <b>0%</b>',
         w: '총급여 5,500만 이하 17%, 8,000만 이하 15%, 초과 0%. 무주택·면적·기준시가 요건은 별도로 충족해야 합니다.' },
       { t: '반전세 연 비용', e: S.comma(annualRent) + ' + ' + S.comma(oppWolse) + ' − 세액공제 ' + S.comma(credit) + ' = <b>' + S.comma(costWolse) + '원</b>',
         w: '월세는 연 1,000만원까지만 공제 대상입니다.' },
