@@ -124,6 +124,8 @@
   var calcEmpty = document.getElementById('calc-empty');
   var currentFilter = 'all';
   if (filters.length && rows.length) {
+    /* 카테고리 별칭 — ?cat=realestate / family 로 들어와도 같은 필터를 켭니다. */
+    var CAT_ALIAS = { all: 'all', realestate: 'realty', realty: 'realty', tax: 'tax', family: 'care', care: 'care', work: 'work' };
     var applyFilter = function (key, btn) {
       currentFilter = key || 'all';
       filters.forEach(function (b) { b.setAttribute('aria-selected', String(b === btn)); });
@@ -148,6 +150,7 @@
         track('filter_click', { page: pageSlug, filter: btn.getAttribute('data-filter') });
       });
     });
+    /* (내비게이션 링크 처리는 아래 applyCatFromUrl·클릭 핸들러에서 합니다.) */
     if (searchInput) {
       searchInput.addEventListener('input', function () {
         var activeBtn = document.querySelector('.filter[aria-selected="true"]') || filters[0];
@@ -155,15 +158,50 @@
       });
     }
 
-    /* 상단 내비게이션의 카테고리 링크(#f-tax 등)로 들어온 경우 해당 필터를 켭니다. */
-    var applyHash = function () {
-      var m = /^#f-([a-z]+)$/.exec(window.location.hash || '');
-      if (!m) return;
-      var target = document.querySelector('.filter[data-filter="' + m[1] + '"]');
-      if (target) applyFilter(m[1], target);
+    /* 상단 내비게이션의 카테고리 링크(?cat=tax#calcs 또는 예전 #f-tax)로 들어오면
+       해당 필터를 켜고 계산기 목록(#calcs)으로 이동합니다. */
+    var scrollToCalcs = function () {
+      var el = document.getElementById('calcs');
+      if (!el) return;
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      catch (e) { el.scrollIntoView(); }
     };
-    applyHash();
-    window.addEventListener('hashchange', applyHash);
+    var catFromUrl = function () {
+      var q = '';
+      try { q = new URLSearchParams(window.location.search).get('cat') || ''; } catch (e) { q = ''; }
+      if (q) return CAT_ALIAS[q.toLowerCase()] || '';
+      var m = /^#f-([a-z]+)$/.exec(window.location.hash || '');
+      return m ? (CAT_ALIAS[m[1]] || '') : '';
+    };
+    var applyCatFromUrl = function (scroll) {
+      var key = catFromUrl();
+      if (!key) return false;
+      var target = document.querySelector('.filter[data-filter="' + key + '"]');
+      if (!target) return false;
+      applyFilter(key, target);
+      if (scroll) scrollToCalcs();
+      return true;
+    };
+    applyCatFromUrl(true);
+    window.addEventListener('hashchange', function () { applyCatFromUrl(true); });
+    window.addEventListener('popstate', function () { applyCatFromUrl(false); });
+
+    /* 홈에서 상단 내비게이션(계산기 전체·카테고리)을 누르면 새로고침 없이 필터를 켜고 목록으로 스크롤합니다. */
+    document.querySelectorAll('a.header-nav .nav-link[href*="cat="], a.crumbs a[href*="cat="]').forEach(function (link) {
+      link.addEventListener('click', function (ev) {
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button > 0) return;
+        var m = /[?&]cat=([a-z]+)/.exec(link.getAttribute('href') || '');
+        if (!m) return;
+        var key = CAT_ALIAS[m[1]] || 'all';
+        var target = document.querySelector('.filter[data-filter="' + key + '"]');
+        if (!target) return;
+        ev.preventDefault();
+        applyFilter(key, target);
+        track('filter_click', { page: pageSlug, filter: key });
+        try { history.pushState(null, '', '?cat=' + key + '#calcs'); } catch (e) {}
+        scrollToCalcs();
+      });
+    });
   }
 
   /* 모바일 2026 기준 요약표 접기/펼치기 */

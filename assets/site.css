@@ -269,22 +269,34 @@ input,
 
 .quick {
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 12px;
   margin-top: 26px;
 }
 
 .quick-label {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  line-height: 44px;
   font-size: 12.5px;
   font-weight: 650;
   color: var(--faint);
-  margin-right: 2px;
+}
+
+/* 라벨과 칩 그룹을 2열로 분리 — 줄바꿈되어도 모든 칩의 왼쪽 시작선이 같습니다. */
+.quick-chips {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .quick-chip {
   display: inline-flex;
   align-items: center;
+  justify-content: space-between;
+  white-space: nowrap;
   gap: 5px;
   font-size: 12.5px;
   font-weight: 550;
@@ -305,6 +317,13 @@ input,
 }
 
 .quick-chip .arrow { color: var(--ghost); font-size: 11px; }
+
+@media (min-width: 761px) and (max-width: 980px) {
+  .quick-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* 상단 내비게이션으로 계산기 목록(#calcs)에 도착할 때 고정 헤더 높이만큼 띄웁니다. */
+#calcs { scroll-margin-top: 78px; }
 
 .hero-note {
   display: flex;
@@ -2107,8 +2126,9 @@ table.data {
   .fact { padding: 13px 15px 14px; }
   .fact .v { font-size: 15px; }
   .masthead-lede { font-size: 14px; }
-  .quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; gap: 8px; }
-  .quick-label { grid-column: 1 / -1; width: auto; margin-bottom: 2px; }
+  .quick { flex-direction: column; align-items: stretch; margin-top: 20px; gap: 8px; }
+  .quick-label { line-height: 1.4; margin-bottom: 2px; }
+  .quick-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .quick-chip { justify-content: space-between; font-size: 12.5px; padding: 9px 13px; }
   .masthead-title { font-size: 31px; letter-spacing: -0.04em; }
   .section-head { flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 22px; }
@@ -3185,4 +3205,21 @@ table.data.example tbody tr.is-note td { color: var(--ghost); }
   .al-compare-wrap { padding: 0 18px 12px; }
   .al-compare-wrap .compare2 .v { font-size: 15px; }
   #al-ltv-block[hidden] { display: none; }
+}
+
+/* 17번 폼 초보자 정리 (2026.12.29) — 지역 요약 배지 여백·테두리, 반 칸 칩그룹 2열, 도움말 가독성 */
+.page-sub-loan .hl-income-out {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border: 0;
+  border-left: 3px solid var(--brand);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+.page-sub-loan .field > .help {
+  margin-top: 7px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.page-sub-loan .field-row .chip-group {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }

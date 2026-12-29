@@ -30,15 +30,16 @@
 <meta property="og:title" content="후순위 · 생활안정자금 대출 한도 계산기 — 규제지역 1억 상한·LTV 40%/50%·방공제·DSR">
 <meta property="og:description" content="전세 세입자가 있는 집, 후순위 생활안정자금 대출이 될까요? 시세·선순위 채권최고액·전세보증금·지역·주택 수로 LTV 여유와 1억원 상한, DSR 40% 한도를 함께 계산합니다. 2026.12.29 기준.">
 <meta property="og:url" content="https://pogo-obaksa.github.io/sempan/sub-loan-limit.html">
-<meta property="og:image" content="https://pogo-obaksa.github.io/sempan/assets/og-image.png">
+<meta property="og:image" content="https://pogo-obaksa.github.io/sempan/assets/og-realestate.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="셈판 — 세무·주거 계산노트">
+<meta property="og:image:alt" content="셈판 — 부동산·임대차 계산기">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="후순위 · 생활안정자금 대출 한도 계산기 | 셈판">
 <meta name="twitter:description" content="시세·선순위 채권최고액·전세보증금·지역·주택 수로 후순위 생활안정자금 대출 한도를 계산합니다. 2026.12.29 기준.">
+<meta name="twitter:image" content="https://pogo-obaksa.github.io/sempan/assets/og-realestate.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/site.css?v=20261229-1">
+<link rel="stylesheet" href="assets/site.css?v=20261229-2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -105,7 +106,7 @@
 }
 </script>
 </head>
-<body>
+<body class="page-sub-loan">
 
 <header class="site-header">
   <div class="wrap header-in">
@@ -117,11 +118,11 @@
       </span>
     </a>
     <nav class="header-nav" aria-label="주요 메뉴">
-      <a class="nav-link" href="index.html">계산기 전체</a>
-      <a class="nav-link is-current" href="index.html#f-realty">부동산·임대차</a>
-      <a class="nav-link" href="index.html#f-tax">연말정산·세금</a>
-      <a class="nav-link" href="index.html#f-care">출산·육아</a>
-      <a class="nav-link" href="index.html#f-work">근로·생활금융</a>
+      <a class="nav-link" href="index.html?cat=all#calcs">계산기 전체</a>
+      <a class="nav-link is-current" href="index.html?cat=realty#calcs">부동산·임대차</a>
+      <a class="nav-link" href="index.html?cat=tax#calcs">연말정산·세금</a>
+      <a class="nav-link" href="index.html?cat=care#calcs">출산·육아</a>
+      <a class="nav-link" href="index.html?cat=work#calcs">근로·생활금융</a>
       <span class="asof"><span class="dot"></span><span>2026.12.29</span> 기준</span>
     </nav>
   </div>
@@ -131,7 +132,7 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="위치">
       <a href="index.html">계산기</a><span class="sep">/</span>
-      <a href="index.html#f-realty">부동산·임대차</a><span class="sep">/</span>
+      <a href="index.html?cat=realty#calcs">부동산·임대차</a><span class="sep">/</span>
       <span>후순위 · 생활안정자금 대출 한도</span>
     </nav>
 
@@ -180,58 +181,59 @@
               <label for="al-region">담보주택 지역</label>
               <select id="al-region">
                 <option value="seoul" selected>서울특별시 (25개 자치구 전역)</option>
-                <option value="gyeonggiReg">경기 규제지역 15곳 (과천·광명·성남·수원·안양·용인·의왕·하남·화성 동탄·구리)</option>
+                <option value="gyeonggiReg">경기 규제지역 15곳 (광명·과천·성남 등)</option>
                 <option value="incheon">인천광역시 (강화·옹진 제외)</option>
-                <option value="gyeonggi4800">경기 비규제 — 과밀억제권역·용인·화성·김포 (방공제 4,800만)</option>
-                <option value="gyeonggi2800">경기 비규제 — 안산·광주·파주·이천·평택 (방공제 2,800만)</option>
-                <option value="gyeonggi2500">경기 비규제 — 그 밖의 시·군 (방공제 2,500만)</option>
+                <option value="gyeonggi4800">경기 비규제 (방공제 4,800만)</option>
+                <option value="gyeonggi2800">경기 비규제 (방공제 2,800만)</option>
+                <option value="gyeonggi2500">경기 비규제 (방공제 2,500만)</option>
                 <option value="sejong">세종특별자치시 (방공제 4,800만)</option>
-                <option value="metro2800">부산·대구·광주·대전·울산 (군 지역 제외 · 방공제 2,800만)</option>
-                <option value="local2500">그 밖의 지방 (군 지역·제주 등 · 방공제 2,500만)</option>
+                <option value="metro2800">부산·대구·광주·대전·울산 (군 제외)</option>
+                <option value="local2500">그 밖의 지방 (군 지역·제주 등)</option>
               </select>
               <p class="hl-income-out" id="al-region-note">서울특별시 · 규제지역 · 수도권 · 방공제 5,500만원</p>
               <p class="help" id="al-region-help">서울 25개 자치구 전역이 조정대상지역·투기과열지구입니다.</p>
             </div>
 
-            <div class="field-row">
-              <div class="field">
-                <label for="al-price">담보평가액 (시세)</label>
-                <div class="input-wrap">
-                  <input id="al-price" type="text" inputmode="numeric" value="100,000" autocomplete="off">
-                  <span class="unit">만원</span>
-                </div>
+            <div class="field">
+              <label for="al-price">집값 (담보평가액)</label>
+              <div class="input-wrap">
+                <input id="al-price" type="text" inputmode="numeric" value="100,000" autocomplete="off">
+                <span class="unit">만원</span>
               </div>
-              <div class="field">
-                <label for="al-senior">선순위 채권최고액</label>
-                <div class="input-wrap">
-                  <input id="al-senior" type="text" inputmode="numeric" value="0" autocomplete="off">
-                  <span class="unit">만원</span>
-                </div>
-              </div>
+              <p class="help">은행이 기준으로 삼는 집값이에요. 아파트는 KB시세 일반가(또는 한국부동산원 시세)를 넣으시면 돼요. 매매가가 아니라 현재 시세 기준이에요.</p>
             </div>
-            <p class="help">선순위 근저당권의 채권최고액(보통 대출금의 110~120%) 또는 실제 대출 잔액. 둘 중 큰 값을 쓰면 보수적입니다.</p>
 
-            <div class="field-row">
-              <div class="field">
-                <label for="al-deposit">임차보증금 <span class="unit-hint">전세·반전세</span></label>
-                <div class="input-wrap">
-                  <input id="al-deposit" type="text" inputmode="numeric" value="0" autocomplete="off">
-                  <span class="unit">만원</span>
-                </div>
+            <div class="field">
+              <label for="al-senior">기존 대출 (선순위 채권최고액)</label>
+              <div class="input-wrap">
+                <input id="al-senior" type="text" inputmode="numeric" value="0" autocomplete="off">
+                <span class="unit">만원</span>
               </div>
-              <div class="field">
-                <label for="al-houses">주택 수 <span class="unit-hint">수도권·규제지역 기준</span></label>
-                <select id="al-houses">
-                  <option value="1" selected>1주택</option>
-                  <option value="2">2주택 이상</option>
-                </select>
+              <p class="help">이 집으로 이미 받은 대출이 있으면 적으세요. 등기부등본의 '채권최고액'(보통 원금의 110~120%)을 적는 게 정확하고, 잘 모르면 남은 대출 원금을 넣으셔도 돼요. 없으면 0원.</p>
+            </div>
+
+            <div class="field">
+              <label for="al-deposit">세입자 보증금 (전세·반전세)</label>
+              <div class="input-wrap">
+                <input id="al-deposit" type="text" inputmode="numeric" value="0" autocomplete="off">
+                <span class="unit">만원</span>
               </div>
+              <p class="help">지금 집을 빌려준 세입자의 보증금이에요. 직접 살고 계시면 0원을 넣으세요.</p>
+            </div>
+
+            <div class="field">
+              <label for="al-houses">주택 수 <span class="unit-hint">수도권·규제지역 기준</span></label>
+              <select id="al-houses">
+                <option value="1" selected>1주택</option>
+                <option value="2">2주택 이상</option>
+              </select>
+              <p class="help">수도권·규제지역 안에 집이 2채 이상이면 추가 생활안정자금 대출이 막혀요.</p>
             </div>
 
             <div class="field">
               <label class="check-row" for="al-bangs">
                 <input type="checkbox" id="al-bangs">
-                <span>소액임차보증금(방공제) 자동 적용<small>입력한 임차보증금이 지역별 법정 방공제(서울 5,500만 · 4,800만 · 2,800만 · 2,500만)보다 작으면 방공제를 공제합니다. 세입자 보증금이 더 크면 보증금을 공제합니다.</small></span>
+                <span>소액임차보증금(방공제) 자동 적용<small>세입자가 없거나 보증금이 아주 적을 때, 법에서 정한 최소 보호금액만큼 한도에서 미리 빼고 계산하는 옵션이에요.</small><small>입력한 임차보증금이 지역별 법정 방공제(서울 5,500만 · 4,800만 · 2,800만 · 2,500만)보다 작으면 방공제를 공제합니다. 세입자 보증금이 더 크면 보증금을 공제합니다.</small></span>
               </label>
             </div>
           </div>
@@ -767,9 +769,9 @@
   </div>
 </footer>
 <script src="data/constants-2026.js"></script>
-<script src="assets/site.js?v=20261225-4"></script>
+<script src="assets/site.js?v=20261229-2"></script>
 <script src="assets/calc-kit.js"></script>
-<script src="assets/sub-loan-calc.js?v=20261229-1"></script>
+<script src="assets/sub-loan-calc.js?v=20261229-2"></script>
 <script src="assets/sub-loan-limit.js?v=20261229-1"></script>
 </body>
 </html>

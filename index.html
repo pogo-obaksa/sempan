@@ -37,8 +37,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="셈판 — 세무·주거 계산노트 17종">
 <meta name="twitter:description" content="적용 법령과 계산기별 기준일, 단계별 산출식을 함께 공개하는 2026년 기준 부동산·세무·출산육아·근로금융 계산기 17종.">
+<meta name="twitter:image" content="https://pogo-obaksa.github.io/sempan/assets/og-image.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/site.css?v=20261229-1">
+<link rel="stylesheet" href="assets/site.css?v=20261229-2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -89,11 +90,11 @@
       </span>
     </a>
     <nav class="header-nav" aria-label="주요 메뉴">
-      <a class="nav-link is-current" href="index.html">계산기 전체</a>
-      <a class="nav-link" href="index.html#f-realty">부동산·임대차</a>
-      <a class="nav-link" href="index.html#f-tax">연말정산·세금</a>
-      <a class="nav-link" href="index.html#f-care">출산·육아</a>
-      <a class="nav-link" href="index.html#f-work">근로·생활금융</a>
+      <a class="nav-link is-current" href="index.html?cat=all#calcs">계산기 전체</a>
+      <a class="nav-link" href="index.html?cat=realty#calcs">부동산·임대차</a>
+      <a class="nav-link" href="index.html?cat=tax#calcs">연말정산·세금</a>
+      <a class="nav-link" href="index.html?cat=care#calcs">출산·육아</a>
+      <a class="nav-link" href="index.html?cat=work#calcs">근로·생활금융</a>
       <span class="asof"><span class="dot"></span><span>2026년 기준</span> · 개별 기준일 표기</span>
     </nav>
   </div>
@@ -124,15 +125,17 @@
 
         <div class="quick" aria-label="많이 찾는 계산">
           <span class="quick-label">바로 계산</span>
-          <a class="quick-chip" href="jeonwolse.html">전월세 전환율 <span class="arrow">→</span></a>
-          <a class="quick-chip" href="card-ratio.html">카드 소득공제 <span class="arrow">→</span></a>
-          <a class="quick-chip" href="newborn-loan.html">신생아 특례대출 <span class="arrow">→</span></a>
-          <a class="quick-chip" href="parental-leave.html">육아휴직 급여 <span class="arrow">→</span></a>
-          <a class="quick-chip" href="severance-tax.html">퇴직금 실수령 <span class="arrow">→</span></a>
-          <a class="quick-chip" href="weekly-holiday-pay.html">주휴수당 <span class="arrow">→</span></a>
-          <a class="quick-chip" href="home-loan-compare.html">내 집 대출 비교 <span class="arrow">→</span></a>
-          <a class="quick-chip" href="loan-repayment.html">대출 상환방식 <span class="arrow">→</span></a>
-          <a class="quick-chip" href="sub-loan-limit.html">후순위 대출 한도 <span class="arrow">→</span></a>
+          <div class="quick-chips">
+            <a class="quick-chip" href="jeonwolse.html">전월세 전환율 <span class="arrow">→</span></a>
+            <a class="quick-chip" href="card-ratio.html">카드 소득공제 <span class="arrow">→</span></a>
+            <a class="quick-chip" href="newborn-loan.html">신생아 특례대출 <span class="arrow">→</span></a>
+            <a class="quick-chip" href="parental-leave.html">육아휴직 급여 <span class="arrow">→</span></a>
+            <a class="quick-chip" href="severance-tax.html">퇴직금 실수령 <span class="arrow">→</span></a>
+            <a class="quick-chip" href="weekly-holiday-pay.html">주휴수당 <span class="arrow">→</span></a>
+            <a class="quick-chip" href="home-loan-compare.html">내 집 대출 비교 <span class="arrow">→</span></a>
+            <a class="quick-chip" href="loan-repayment.html">대출 상환방식 <span class="arrow">→</span></a>
+            <a class="quick-chip" href="sub-loan-limit.html">후순위 대출 한도 <span class="arrow">→</span></a>
+          </div>
         </div>
 
         <p class="hero-note"><span>입력한 값은 브라우저 안에서만 계산되고, <strong>어디에도 저장·전송되지 않습니다.</strong></span></p>
@@ -184,7 +187,7 @@
       </aside>
     </section>
 
-    <section aria-labelledby="dir-title" id="directory">
+    <section aria-labelledby="dir-title" id="calcs">
       <div class="section-head">
         <div>
           <h2 class="section-title" id="dir-title">어떤 계산이 필요하세요?</h2>
@@ -450,6 +453,6 @@
 </footer>
 
 <script src="data/constants-2026.js"></script>
-<script src="assets/site.js?v=20261225-4"></script>
+<script src="assets/site.js?v=20261229-2"></script>
 </body>
 </html>
