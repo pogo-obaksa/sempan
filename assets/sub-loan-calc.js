@@ -60,7 +60,7 @@
     },
     gyeonggi2500: {
       label: '경기 비규제 (방공제 2,500만)',
-      short: '경기 비규제 (방공제 2,500만)', metro: true, regulated: false, bangs: 2500000,
+      short: '경기 비규제 (방공제 2,500만)', metro: true, regulated: false, bangs: 25000000,
       note: '그 밖의 경기 시·군 — 수도권 비규제, LTV 70%, 1억원 상한·2주택 이상 금지·스트레스 +3.0%p 적용.'
     },
     sejong: {
@@ -75,7 +75,7 @@
     },
     local2500: {
       label: '그 밖의 지방 (군 지역·제주 등)', short: '그 밖의 지방',
-      metro: false, regulated: false, bangs: 2500000,
+      metro: false, regulated: false, bangs: 25000000,
       note: '군 지역·제주 등 — 비수도권 비규제, LTV 70%, 1억원 상한 미적용, 스트레스 +0.75%p.'
     }
   };
