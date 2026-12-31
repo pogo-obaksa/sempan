@@ -259,16 +259,16 @@
     }
     $('compare-body').innerHTML =
       line('법정 상한', LEGAL, '기준금리 ' + L.baseRate + '% + 2.0%p', true) +
-      line('시장 전환율<span class="small">직접 입력</span>', market, '입력값 · 기본 6.5%') +
-      line('금융기관 심사 참고<span class="small">HF · HUG</span>', L.loanReviewRate, '전세자금대출 심사 시 적용');
+      line('시장 전환율<span class="small">직접 입력</span>', market, '입력값 · 기본 ' + L.marketRate + '%') +
+      line('HUG 전세보증 심사<span class="small">전월세전환율</span>', L.loanReviewRate, '2027.1.1 이후 신규보증 신청분');
 
     var note = $('compare-note');
     if (note) {
       note.innerHTML = (Math.abs(market - L.loanReviewRate) < 0.001
-        ? '<p>입력한 시장 전환율이 HF·HUG 전세자금대출 심사 참고치(' + L.loanReviewRate + '%)와 같습니다.</p>'
+        ? '<p>입력한 시장 전환율이 HUG 전세보증 전월세전환율(' + L.loanReviewRate + '%)과 같습니다.</p>'
         : '') +
-        '<p>금융기관 심사 기준은 상품·기관 고시에 따라 달라지며,</p>' +
-        '<p>대출 심사에는 시세·담보·보증 조건이 함께 반영됩니다.</p>';
+        '<p>HUG 전세보증(전세반환보증·전세안심보증) 전월세전환율은 2027.1.1 이후 신규보증 신청분부터 ' + L.loanReviewRate + '%이고,</p>' +
+        '<p>다른 보증기관·은행 심사 기준은 상품·기관 고시에 따라 달라집니다. 심사에는 시세·담보·보증 조건이 함께 반영됩니다.</p>';
     }
   }
 

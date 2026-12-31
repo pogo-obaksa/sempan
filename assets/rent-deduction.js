@@ -16,6 +16,7 @@
     var kids3 = K.checked('r-kids3');
     var rural = K.checked('r-rural');
     var weekend = K.checked('r-weekend');
+    var youth = K.checked('r-youth');
 
     var areaLimit = kids3 ? R.areaCap3Kids : (rural ? R.areaCapRural : R.areaCap);
     var incomeOk = salary <= R.salaryLimit;
@@ -24,7 +25,9 @@
     var houseOk = areaOk || priceOk;
     var eligible = incomeOk && noHouse && houseOk;
 
-    var rate = salary <= R.highSalaryLimit ? R.highRate : (salary <= R.salaryLimit ? R.lowRate : 0);
+    var rate = salary <= R.highSalaryLimit ? R.highRate : (salary <= R.salaryLimit ? (youth ? R.youthRate : R.lowRate) : 0);
+    var youthApplied = youth && salary > R.highSalaryLimit && salary <= R.salaryLimit;
+    var capLabel = S.comma(R.annualCap / 10000) + '만';
     var creditBase = Math.min(rent, R.annualCap);
     var credit = eligible && rate > 0 ? Math.round(creditBase * rate) : 0;
     var creditLocal = Math.round(credit * 1.1);
@@ -41,8 +44,8 @@
     var diff = Math.abs(creditNet - cashSave);
 
     $('report-rows').innerHTML =
-      K.row('총급여 ' + S.comma(salary) + '원', (rate * 100) + '% 공제율', { unit: false, sub: true }) +
-      K.row('공제 대상 월세 (연 1,000만 한도)', S.comma(creditBase)) +
+      K.row('총급여 ' + S.comma(salary) + '원', (rate * 100) + '% 공제율' + (youthApplied ? ' (청년 우대)' : ''), { unit: false, sub: true }) +
+      K.row('공제 대상 월세 (연 ' + capLabel + ' 한도)', S.comma(creditBase)) +
       K.row('월세 세액공제액', S.comma(credit)) +
       K.row('지방소득세 효과 (10%)', '+ ' + S.comma(creditLocal - credit), { sub: true }) +
       K.row('표준세액공제 상실', '− ' + S.comma(standardLoss), { sub: true }) +
@@ -93,18 +96,21 @@
       : '<strong>세액공제 요건을 충족하지 못합니다</strong>(' + (reasons.join(' · ') || '요건 미확인') +
         '). 이 경우 월세를 현금영수증(주택임차료)으로 발급받아 소득공제 30%에 넣는 편이 낫습니다.';
     if (weekend) {
-      words += ' 2026년부터 세대주와 다른 시·군·구에 사는 무주택 배우자는 각자 공제받을 수 있고, 부부 합산 한도는 연 1,000만원입니다.';
+      words += ' 2026년부터 세대주와 다른 시·군·구에 사는 무주택 배우자는 각자 공제받을 수 있고, 부부 합산 한도는 2027년 지급분부터 연 ' + capLabel + '원입니다.';
+    }
+    if (youth) {
+      words += ' 청년 우대 17%는 2027년 1월 1일~2029년 12월 31일 지급분에 적용되며, 「청년」의 나이 범위는 대통령령에서 정하는데 아직 시행령 개정 전입니다(정부안 15~34세).';
     }
     K.verdict(words, eligible ? 'is-ok' : 'is-note');
 
     $('steps').innerHTML = K.steps([
-      { t: '소득 요건과 공제율', e: '총급여 ' + S.comma(salary) + ' → <b>' + (rate * 100) + '%</b>',
-        w: '5,500만원 이하 17%, 5,500만 초과~8,000만 이하 15%, 8,000만 초과 0%. 종합소득금액 요건도 함께 봅니다.' },
+      { t: '소득 요건과 공제율', e: '총급여 ' + S.comma(salary) + ' → <b>' + (rate * 100) + '%</b>' + (youthApplied ? ' (청년 우대)' : ''),
+        w: '5,500만원 이하 17%, 5,500만 초과~8,000만 이하 15%, 8,000만 초과 0%. 2027년 1월 1일~2029년 12월 31일 지급분은 청년이면 17%입니다(청년 나이 범위는 시행령 미확정). 종합소득금액 요건도 함께 봅니다.' },
       { t: '주택 요건', e: '전용 ' + area + '㎡ ≤ ' + areaLimit + '㎡ ' + (areaOk ? '충족' : '미달') +
         ' / 기준시가 ' + S.comma(price) + '원 ' + (priceOk ? '충족' : '초과'),
         w: '면적과 기준시가 중 하나만 만족하면 됩니다. 주거용 오피스텔·고시원도 대상입니다.' },
       { t: '공제 대상 월세', e: 'min(' + S.comma(rent) + ', ' + S.comma(R.annualCap) + ') = <b>' + S.comma(creditBase) + '원</b>',
-        w: '관리비·보증금은 제외하고 실제 납부한 월세만 봅니다.' },
+        w: '관리비·보증금은 제외하고 실제 납부한 월세만 봅니다. 2027년 지급분부터 한도가 연 1,000만원에서 1,400만원으로 커졌습니다.' },
       { t: '세액공제액', e: S.comma(creditBase) + ' × ' + (rate * 100) + '% = <b>' + S.comma(credit) + '원</b>',
         w: eligible ? '지방소득세 10%가 함께 줄어 실질 효과는 ' + S.comma(creditLocal) + '원입니다.' : '요건 미충족으로 0원 처리했습니다.' },
       { t: '표준세액공제 상실', e: '13만원 × 1.1 = <b>− ' + S.comma(standardLoss) + '원</b>',
@@ -115,7 +121,7 @@
 
     K.mbar(bestCredit ? '세액공제 순절감' : '현금영수증 절감', S.won(best));
     K.copy('[월세 세액공제 vs 현금영수증 · ' + C.meta.asOfLabel + ' 기준]\n' +
-      '총급여 ' + S.won(salary) + ' · 연 월세 ' + S.won(rent) + ' · 전용 ' + area + '㎡ · 기준시가 ' + S.won(price) + '\n' +
+      '총급여 ' + S.won(salary) + ' · 연 월세 ' + S.won(rent) + ' · 전용 ' + area + '㎡(' + (rural ? '수도권·도시지역 외' : '수도권·도시지역') + ') · 기준시가 ' + S.won(price) + '\n' +
       '요건 ' + (eligible ? '충족' : '미충족') + ' → 세액공제 ' + S.won(credit) + ' (순절감 ' + S.won(creditNet) + ')\n' +
       '현금영수증 소득공제 절감 ' + S.won(cashSave) + '\n' +
       '유리한 쪽: ' + (bestCredit ? '월세 세액공제' : '현금영수증 소득공제'));
@@ -128,7 +134,7 @@
       render();
     });
   });
-  ['r-nohouse', 'r-kids3', 'r-rural', 'r-weekend'].forEach(function (id) {
+  ['r-nohouse', 'r-kids3', 'r-rural', 'r-weekend', 'r-youth'].forEach(function (id) {
     $(id).addEventListener('change', render);
   });
   $('btn-print').addEventListener('click', function () { window.print(); });

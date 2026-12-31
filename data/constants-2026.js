@@ -16,7 +16,7 @@ window.LIFECALC = {
     statutoryAdd: 2.0,       // 시행령 제9조 가산 이율 (%p)
     absoluteCap: 10.0,       // 법정 상한 절대치 (%)
     marketRate: 6.5,         // 시장 전환율 기본값 (%)
-    loanReviewRate: 6.5,     // HF·HUG 전세자금대출 심사 참고 (%)
+    loanReviewRate: 6.7,     // HUG 전세보증(전세반환보증·전세안심보증) 전월세전환율 — 2027.1.1 이후 신규보증 신청분 (%)
     renewalCapRate: 0.05,    // 계약갱신 증액 상한 (5%)
     sources: {
       law: 'https://www.law.go.kr/',
@@ -24,7 +24,9 @@ window.LIFECALC = {
       bok: 'https://www.bok.or.kr/portal/singl/baseRate/list.do?menuNo=200643',
       bokName: '한국은행 기준금리',
       hf: 'https://www.hf.go.kr/',
-      hug: 'https://www.khug.or.kr/'
+      hug: 'https://www.khug.or.kr/',
+      hugNotice: 'https://www.khug.or.kr/khmb/m/cc/nn/ccnn000002.jsp?idx=38831&tabIdx=1',
+      hugNoticeName: 'HUG 공지 · 2027년 상반기 전세보증 전월세전환율 변경 사전 안내 (2026.12.18)'
     }
   },
 
@@ -205,13 +207,22 @@ window.LIFECALC = {
     }
   },
 
-  /* 2026년 귀속 월세 세액공제 (조세특례제한법 §95의2, 시행령 §95) */
+  /* 2027년 지급분 월세 세액공제 (조세특례제한법 §95의2, 시행령 §95)
+   * 2027.1.1. 시행(법률 제22152호, 2026.12.22. 공포): 공제 대상 월세 한도 1,000만→1,400만원(부부 합산 1,400만원)
+   * 청년 근로자 2027.1.1.~2029.12.31. 지급분 17% — 청년 나이 범위는 대통령령 미정(정부안 15~34세)
+   * 2026년 지급분(2027년 초 연말정산)은 종전 한도 1,000만원(부칙 §55)
+   */
   rentCredit: {
+    year: 2027,
     salaryLimit: 80000000,       // 총급여 8,000만 이하
     highRate: 0.17,              // 총급여 5,500만 이하
     highSalaryLimit: 55000000,
     lowRate: 0.15,               // 5,500만 초과 ~ 8,000만 이하
-    annualCap: 10000000,         // 연 1,000만원
+    youthRate: 0.17,             // 2027.1.1.~2029.12.31. 지급분 청년 우대 (나이 범위 시행령 미확정)
+    youthFrom: '2027-01-01',
+    youthTo: '2029-12-31',
+    annualCap: 14000000,         // 연 1,400만원 (2027년 지급분부터, 부부 합산도 1,400만원)
+    annualCap2026: 10000000,     // 2026년 지급분 종전 한도 (부칙 §55)
     areaCap: 85,                 // 국민주택규모: 수도권·도시지역 전용 85㎡
     areaCapRural: 100,           // 수도권·도시지역 외 전용 100㎡
     areaCap3Kids: 100,           // 기본공제 자녀 3명 이상 100㎡
@@ -220,8 +231,8 @@ window.LIFECALC = {
     cashReceiptRate: 0.30,       // 현금영수증 소득공제 30%
     cashReceiptLimit: 3000000,   // 기본한도 300만원 가정
     sources: {
-      law: 'https://www.law.go.kr/',
-      lawName: '국가법령정보센터 · 조세특례제한법 §95의2, 시행령 §95',
+      law: 'https://www.law.go.kr/LSW/lsRvsDocInfoR.do?chrClsCd=010202&lsiSeq=292831',
+      lawName: '국가법령정보센터 · 조세특례제한법 §95의2(법률 제22152호, 2027.1.1. 시행), 시행령 §95',
       nts: 'https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025',
       ntsName: '국세청 월세액 세액공제 안내'
     }
@@ -595,7 +606,7 @@ window.LIFECALC = {
       meta: '소득세법 §50 · §51', href: 'dependent-deduction.html', ready: true },
     { id: 'wolse-credit', no: '07', cat: 'tax', title: '월세 세액공제 vs 현금영수증',
       desc: '요건을 채우지 못한 월세를 현금영수증 소득공제로 돌렸을 때와 비교합니다.',
-      meta: '조특법 §95의2 · 총급여 8,000만 이하', href: 'rent-deduction.html', ready: true },
+      meta: '조특법 §95의2 · 2027 지급분 연 1,400만 한도', href: 'rent-deduction.html', ready: true },
     { id: 'freelancer-33', no: '08', cat: 'tax', title: '프리랜서 3.3%·2.2% 정산',
       desc: '원천징수(2.2%·예외 3.3%)된 기납부세액과 결정세액을 비교해 5월 환급액 또는 추가납부액을 가늠합니다.',
       meta: '소득세법 §127·§129 · 경비율·노란우산공제', href: 'freelancer-tax.html', ready: true },
