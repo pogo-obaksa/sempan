@@ -473,7 +473,7 @@
       fails.push('연소득 ' + korean(ctx.income) + ' > 1.3억');
     }
 
-    if (ctx.assetOver) fails.push('순자산 5억 1,100만원 초과');
+    if (ctx.assetOver) fails.push('순자산 5억 3,900만원 초과');
     if (ctx.price > N.priceLimit) fails.push('주택가격 ' + korean(ctx.price) + ' > 9억');
 
     var areaOk = ctx.area > 0 && (ctx.area <= N.areaLimit || (ctx.region === 'local' && ctx.area <= N.areaLimitLocal));
@@ -617,7 +617,7 @@
         : (mode === 'first' ? '7,000만(생애최초)' : '6,000만');
       fails.push('소득 ' + korean(ctx.income) + ' > ' + limitLabel);
     }
-    if (ctx.assetOver) fails.push('순자산 5억 1,100만원 초과');
+    if (ctx.assetOver) fails.push('순자산 5억 3,900만원 초과');
     if (ctx.price > priceLimit) {
       fails.push('주택가격 ' + korean(ctx.price) + ' > ' + korean(priceLimit)
         + (mode === 'general' && ctx.isSingle ? '(미혼 단독)' : (priceLimit >= D.priceLimitNewlywed ? '(신혼)' : '')));

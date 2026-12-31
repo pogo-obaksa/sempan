@@ -119,9 +119,10 @@
     return 0;
   }
 
-  function pensionAnnual(salary) {
-    var monthly = Math.min(Math.max(salary / 12, C.insurance.pensionFloor), C.insurance.pensionCap);
-    return Math.round(monthly * C.insurance.pension * 12);
+  function pensionAnnual(salary, ins) {
+    ins = ins || C.insurance;
+    var monthly = Math.min(Math.max(salary / 12, ins.pensionFloor), ins.pensionCap);
+    return Math.round(monthly * ins.pension * 12);
   }
 
   /* 근로소득세액공제 간이 추정 (산출세액의 55%, 한도 74만원) */
@@ -129,9 +130,9 @@
     return Math.min(Math.round(tax * 0.55), 740000);
   }
 
-  function salaryBase(salary, dependents, extraDeduction) {
+  function salaryBase(salary, dependents, extraDeduction, ins) {
     var ded = (dependents || 0) * C.dependents.basic + (extraDeduction || 0);
-    return Math.max(0, salary - wageDeduction(salary) - pensionAnnual(salary) - ded);
+    return Math.max(0, salary - wageDeduction(salary) - pensionAnnual(salary, ins) - ded);
   }
 
   /* ---------- 입력 바인딩 ---------- */

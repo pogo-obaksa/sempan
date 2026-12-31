@@ -82,23 +82,24 @@ window.LIFECALC = {
     basicDeduction: 1500000
   },
 
-  /* 2026년 적용 최저임금 (고용노동부고시 제2025-47호) */
+  /* 2027년 적용 최저임금 (고용노동부고시 제2026-60호, 2026.8.5.) */
   wage: {
-    year: 2026,
-    hourly: 10320,
-    daily8: 82560,
-    monthly209: 2156880,      // 주 40시간 + 유급주휴 8시간, 월 209시간
+    year: 2027,
+    hourly: 10700,
+    daily8: 85600,
+    monthly209: 2236300,      // 주 40시간 + 유급주휴 8시간, 월 209시간
     weeklyHolidayMinHours: 15, // 주 소정근로 15시간 이상
     weeksPerMonth: 4.345,     // 365 ÷ 7 ÷ 12
     sources: {
       law: 'https://www.law.go.kr/',
       lawName: '국가법령정보센터 · 근로기준법 제55조, 근로자퇴직급여보장법',
       moel: 'https://www.minimumwage.go.kr/',
-      moelName: '최저임금위원회 · 2026년 적용 최저임금 고시'
+      moelName: '최저임금위원회 · 2027년 적용 최저임금 고시(고용노동부고시 제2026-60호)'
     }
   },
 
-  /* 2026년 4대보험 근로자 부담 (국민연금법 부칙, 건강보험법 시행령 §44, 장기요양보험법 §9) */
+  /* 2026년 4대보험 근로자 부담 (2026년 귀속 연말정산 계산기용 · 2027년 급여는 아래 insurance2027)
+   * 국민연금법 부칙, 건강보험법 시행령 §44, 장기요양보험법 §9 */
   insurance: {
     pension: 0.0475,          // 국민연금 근로자 4.75% (총 9.5%)
     pensionCap: 6590000,      // 기준소득월액 상한 (2026.7~2027.6)
@@ -113,6 +114,28 @@ window.LIFECALC = {
       lawName: '국가법령정보센터 · 국민연금법 부칙 §4, 국민건강보험법 시행령 §44',
       nhis: 'https://www.nhis.or.kr/',
       nhisName: '국민건강보험공단 2026년 보험료율 안내',
+      nps: 'https://www.nps.or.kr/'
+    }
+  },
+
+  /* 2027년 1월분부터 4대보험 근로자 부담
+   * 국민연금법 부칙 §4(2027년 5.0%), 국민건강보험법 시행령 §44(7.19% 동결),
+   * 노인장기요양보험법 시행령 §4(0.9994%, 대통령령 제37003호),
+   * 고용보험 및 산재보험의 보험료징수 등에 관한 법률 시행령 §12(실업급여 2.0%, 대통령령 제37053호, 2027.1.1. 시행) */
+  insurance2027: {
+    pension: 0.05,            // 국민연금 근로자 5.0% (총 10%)
+    pensionCap: 6590000,      // 기준소득월액 상한 (2026.7~2027.6)
+    pensionFloor: 410000,     // 기준소득월액 하한 (2026.7~2027.6)
+    health: 0.03595,          // 건강보험 근로자 3.595% (총 7.19% 동결)
+    healthRate: 7.19,
+    ltcRate: 0.9994,          // 장기요양보험료율 총 0.9994% (건강보험료의 13.90%)
+    employment: 0.01,         // 고용보험 실업급여 근로자 1.0% (총 2.0%)
+    employeeTotal: 0.100947,  // 근로자 부담 합계 약 10.09%
+    sources: {
+      law: 'https://www.law.go.kr/',
+      lawName: '국가법령정보센터 · 국민연금법 부칙 §4, 노인장기요양보험법 시행령 §4, 보험료징수법 시행령 §12',
+      nhis: 'https://www.nhis.or.kr/',
+      nhisName: '국민건강보험공단 2027년 보험료율 안내',
       nps: 'https://www.nps.or.kr/'
     }
   },
@@ -189,7 +212,8 @@ window.LIFECALC = {
     highSalaryLimit: 55000000,
     lowRate: 0.15,               // 5,500만 초과 ~ 8,000만 이하
     annualCap: 10000000,         // 연 1,000만원
-    areaCap: 85,                 // 국민주택규모 전용 85㎡
+    areaCap: 85,                 // 국민주택규모: 수도권·도시지역 전용 85㎡
+    areaCapRural: 100,           // 수도권·도시지역 외 전용 100㎡
     areaCap3Kids: 100,           // 기본공제 자녀 3명 이상 100㎡
     priceCap: 400000000,         // 기준시가 4억 이하
     standardDeduction: 130000,   // 월세 세액공제 적용 시 표준세액공제 13만원 상실
@@ -246,15 +270,23 @@ window.LIFECALC = {
     }
   },
 
-  /* 프리랜서 3.3% 원천징수 · 종합소득세 (소득세법 §127, §55) */
+  /* 프리랜서 원천징수(2027.1.1. 지급분~ 2.2%) · 종합소득세 (소득세법 §127, §129, §55) */
   freelancer: {
-    withholdingIncome: 0.03,
-    withholdingLocal: 0.003,
+    withholdingIncome: 0.02,           // 일반 인적용역 소득세 2% (2027.1.1. 지급분부터)
+    withholdingLocal: 0.002,           // 지방소득세 0.2%
+    withholdingIncomeException: 0.03,  // 의료보건·보험모집·방문판매·음료배달 등 예외 3%
+    withholdingLocalException: 0.003,
     standardCredit: 70000,       // 사업소득 표준세액공제
     simpleExpenseRate: 0.60,     // 단순경비율 예시 (업종별로 다름)
     standardExpenseRate: 0.20,   // 기준경비율 예시
     simpleIncomeLimit: 24000000, // 직전연도 수입금액 기준 (업종별 차이)
-    yellowUmbrellaCap: 5000000,
+    /* 노란우산공제 소득공제 한도 — 조특법 §86의3, 사업소득금액 구간별 */
+    yellowUmbrellaBrackets: [
+      { upTo: 40000000, cap: 6000000 },
+      { upTo: 60000000, cap: 5000000 },
+      { upTo: 100000000, cap: 4000000 },
+      { upTo: Infinity, cap: 2000000 }
+    ],
     sources: {
       law: 'https://www.law.go.kr/',
       lawName: '국가법령정보센터 · 소득세법 §127, §55, 조특법 §86의3',
@@ -321,7 +353,7 @@ window.LIFECALC = {
     birthFrom: '2023-01-01',     // 2년 내 출산 (2023.1.1 이후 출생아)
     incomeLimit: { single: 130000000, dual: 200000000 },
     dualEachLimit: 130000000,
-    assetLimit: { didimdol: 511000000, buteokmok: 345000000 },
+    assetLimit: { didimdol: 539000000, buteokmok: 374000000 }, // 2027.1.1. 접수분부터 (기금 2026.12.15. 공지)
     priceLimit: { didimdol: 900000000, buteokmok: { metro: 500000000, local: 400000000 } },
     loanCap: { didimdol: 400000000, buteokmok: 240000000 },
     rate: {
@@ -401,7 +433,7 @@ window.LIFECALC = {
   homeLoan: {
     asOf: '2026-12-25',
     asOfLabel: '2026.12.25',
-    assetLimit: 511000000,          // 2026년도 순자산 기준 (소득 4분위 평균)
+    assetLimit: 539000000,          // 2027년도 순자산 기준 (소득 4분위 평균, 2027.1.1. 접수분부터)
     localCut: 0.2,                  // 지방(서울·인천·경기 외) 소재 주택 기본금리 인하 (%p)
 
     /* 신생아 특례 디딤돌대출 (구입자금) — 2026.11.26 고시, 특례금리(A) 5년 */
@@ -564,15 +596,15 @@ window.LIFECALC = {
     { id: 'wolse-credit', no: '07', cat: 'tax', title: '월세 세액공제 vs 현금영수증',
       desc: '요건을 채우지 못한 월세를 현금영수증 소득공제로 돌렸을 때와 비교합니다.',
       meta: '조특법 §95의2 · 총급여 8,000만 이하', href: 'rent-deduction.html', ready: true },
-    { id: 'freelancer-33', no: '08', cat: 'tax', title: '프리랜서 3.3% 정산',
-      desc: '원천징수된 기납부세액과 결정세액을 비교해 5월 환급액 또는 추가납부액을 가늠합니다.',
-      meta: '소득세법 §127 · 경비율', href: 'freelancer-tax.html', ready: true },
+    { id: 'freelancer-33', no: '08', cat: 'tax', title: '프리랜서 3.3%·2.2% 정산',
+      desc: '원천징수(2.2%·예외 3.3%)된 기납부세액과 결정세액을 비교해 5월 환급액 또는 추가납부액을 가늠합니다.',
+      meta: '소득세법 §127·§129 · 경비율·노란우산공제', href: 'freelancer-tax.html', ready: true },
     { id: 'parental-leave', no: '09', cat: 'care', title: '2026 육아휴직 급여 · 6+6',
       desc: '월별 수령액과 부부 합산 총수령액을 사후지급금 폐지 기준으로 계산합니다.',
       meta: '고용보험법 시행령 §95', href: 'parental-leave.html', ready: true },
     { id: 'weekly-allowance', no: '10', cat: 'work', title: '주휴수당 · 알바 실수령액',
-      desc: '주 15시간 기준 주휴수당과 4대보험·3.3% 공제 방식별 실수령액을 비교합니다.',
-      meta: '최저임금 10,320원 · 4대보험 9.72%', href: 'weekly-holiday-pay.html', ready: true },
+      desc: '주 15시간 기준 주휴수당과 4대보험·2.2% 공제 방식별 실수령액을 비교합니다.',
+      meta: '2027 최저임금 10,700원 · 4대보험 10.09%', href: 'weekly-holiday-pay.html', ready: true },
     { id: 'newborn-loan', no: '11', cat: 'realty', title: '신생아 특례대출 자격 · 금리',
       desc: '2년 내 출산 가구의 디딤돌·버팀목 자격을 체크하고 적용 금리와 월 상환액을 계산합니다.',
       meta: '주택도시기금 · 소득·순자산·주택가격 요건', href: 'newborn-loan.html', ready: true },

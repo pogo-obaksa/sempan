@@ -89,7 +89,7 @@
         S.won(first) + '은 국민행복카드 바우처로 따로 들어옵니다. 합계 <strong>' + S.won(total) +
         '</strong>이고 월평균 ' + S.won(Math.round(total / 24)) + '입니다.';
     }
-    words += ' 아동수당은 이 기간 이후에도 만 9세 미만까지 계속됩니다.';
+    words += ' 아동수당은 이 기간 이후에도 2027년 기준 만 10세 미만까지 계속됩니다.';
     K.verdict(words, 'is-ok');
 
     $('steps').innerHTML = K.steps([
@@ -98,7 +98,7 @@
       { t: '1세 부모급여', e: S.comma(CH.parent.age1) + ' × 12 = <b>' + S.comma(cash1 * 12 + vouch1 * 12) + '원</b>' + (daycare ? ' (보육료 전환, 현금 0)' : ''),
         w: '만 1세는 월 50만원이며, 어린이집 이용 시 보육료로 전환되어 현금 지급이 없습니다.' },
       { t: '아동수당', e: S.comma(allowance) + ' × 24 = <b>' + S.comma(allowanceTotal) + '원</b>',
-        w: '2026년 만 9세 미만 월 10만원이 기본이고, 거주 지역에 따라 10만 5천~12만원이 적용됩니다.' },
+        w: '2027년 만 10세 미만 월 10만원이 기본이고, 거주 지역에 따라 10만 5천~12만원이 적용됩니다.' },
       { t: '첫만남이용권', e: (order >= 2 ? '둘째 이상 300만' : '첫째 200만') + ' → <b>' + S.comma(first) + '원</b>',
         w: '출생 시 한 번만 지급되는 국민행복카드 바우처입니다. 매달 반복되지 않습니다.' },
       { t: '현금과 바우처 합계', e: '현금 ' + S.comma(cashTotal) + ' + 바우처 ' + S.comma(voucherTotal) + ' = <b>' + S.comma(total) + '원</b>',

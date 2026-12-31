@@ -14,9 +14,10 @@
     var price = K.money('r-price');
     var noHouse = K.checked('r-nohouse');
     var kids3 = K.checked('r-kids3');
+    var rural = K.checked('r-rural');
     var weekend = K.checked('r-weekend');
 
-    var areaLimit = kids3 ? R.areaCap3Kids : R.areaCap;
+    var areaLimit = kids3 ? R.areaCap3Kids : (rural ? R.areaCapRural : R.areaCap);
     var incomeOk = salary <= R.salaryLimit;
     var areaOk = area > 0 && area <= areaLimit;
     var priceOk = price > 0 && price <= R.priceCap;
@@ -78,7 +79,7 @@
     $('elig-body').innerHTML =
       line('무주택 세대주', '12월 31일 기준 세대 전원 무주택', noHouse, noHouse ? '세대주 본인' : '무주택 아님') +
       line('소득', '총급여 8,000만원 이하', incomeOk, S.comma(salary) + '원') +
-      line('면적', '전용 ' + areaLimit + '㎡ 이하' + (kids3 ? ' (자녀 3명 이상)' : ''), areaOk, area + '㎡') +
+      line('면적', '전용 ' + areaLimit + '㎡ 이하' + (kids3 ? ' (자녀 3명 이상)' : (rural ? ' (수도권·도시지역 외)' : ' (수도권·도시지역)')), areaOk, area + '㎡') +
       line('기준시가', '4억원 이하 (면적과 택일)', priceOk, S.comma(price) + '원') +
       line('합계', '소득 · 무주택 · 주택 요건 모두 충족', eligible, eligible ? '세액공제 가능' : '현금영수증 검토');
 
@@ -127,7 +128,7 @@
       render();
     });
   });
-  ['r-nohouse', 'r-kids3', 'r-weekend'].forEach(function (id) {
+  ['r-nohouse', 'r-kids3', 'r-rural', 'r-weekend'].forEach(function (id) {
     $(id).addEventListener('change', render);
   });
   $('btn-print').addEventListener('click', function () { window.print(); });
